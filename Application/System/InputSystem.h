@@ -319,8 +319,8 @@ namespace App
 
 		explicit InputComponent(
 			const ComponentUniqueID& id,
-			ActionManager* manager,
-			RemoveFunc func = {}
+			RemoveFunc func,
+			ActionManager* manager
 		) :
 			manager_{ manager },
 			IComponent{ id,func }
@@ -352,13 +352,16 @@ namespace App
 
 		bool init_system(SystemManager& manager) override
 		{
-			manager_ = manager.get_system<EntityManager>();
-
-			if (manager_)
+			auto* entity = manager.get_system<EntityManager>();
+			if (!entity)
 			{
-				is_init = true;
+				return false;
 			}
-			return is_init;
+
+			entity_ = entity;
+			is_init = true;
+
+			return true;
 		}
 
 		void update_system() override
@@ -379,20 +382,18 @@ namespace App
 			}
 		}
 
-
 		void unlink_component(ComponentUniqueID id)
 		{
 			components_.unlink_component(id);
 		}
 
-
 		void shutdown_system() override
 		{
-			if (manager_ && is_init)
+			if (entity_ && is_init)
 			{
-				if (manager_->has_entitys())
+				if (entity_->has_entitys())
 				{
-					manager_->remove_component_to_all<InputComponent>();
+					entity_->remove_component_to_all<InputComponent>();
 				}
 			}
 		}
@@ -404,13 +405,13 @@ namespace App
 
 	private:
 
-		EntityManager* manager_{};
+		EntityManager* entity_{};
 
 		InputDevice device_{};
 
 		ActionManager action_Manager{ &device_ };
 
-		ComponentManager<InputComponent, ActionManager> components_{};
+		ComponentManager<InputComponent> components_{};
 	};
 
 

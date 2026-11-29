@@ -341,19 +341,19 @@ namespace App
 		core_context->back_buffer_index->update_index();
 		core_context->frame_resource_index->update_index();
 		{
-			auto transforms = transform_components.get_datas();
+			auto transforms = transform_components.get_components();
 
 			for (auto& data : transforms)
 			{
-				data->update_buffer();
+				data->get_transform_item()->update_buffer();
 			}
 		}
 		{
-			auto cameras = camera_components.get_datas();
+			auto cameras = camera_components.get_components();
 
 			for (auto& camera : cameras)
 			{
-				camera->update_camera_object();
+				camera->get_camera()->update_camera_object();
 			}
 		}
 

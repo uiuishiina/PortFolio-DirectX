@@ -5,58 +5,59 @@
 namespace App
 {
 
-	template<typename Component, typename Data>
+	template<typename Component>
 	class ComponentManager final
 	{
 	public:
 
+		template<typename... Args>
 		std::unique_ptr<Component> create_component(
-			Data* data
+			Args&&... args
 		)
 		{
 			const auto id = ++next_id;
 
 			auto component = std::make_unique<Component>(
 				id,
-				data,
 				[this, id]()
 				{
 					if (this)
 					{
 						this->unlink_component(id);
 					}
-				}
+				},
+				std::forward<Args>(args)...
 			);
 
-			return datas_.try_emplace(id, data).second ?
+			return components_.try_emplace(id, component.get()).second ?
 				std::move(component) : nullptr;
 		}
 
 		void unlink_component(ComponentUniqueID id)
 		{
-			if (datas_.contains(id))
+			if (components_.contains(id))
 			{
-				datas_.erase(id);
+				components_.erase(id);
 			}
 		}
 
-		Data* get_data(const ComponentUniqueID& id) const noexcept
+		Component* get_data(const ComponentUniqueID& id) const noexcept
 		{
-			const auto it = datas_.find(id);
-			if (it == datas_.end())
+			const auto it = components_.find(id);
+			if (it == components_.end())
 			{
 				return nullptr;
 			}
 			return it->second;
 		}
 
-		std::vector<Data*> get_datas() const noexcept
+		std::vector<Component*> get_components() const noexcept
 		{
-			std::vector<Data*> vec{};
+			std::vector<Component*> vec{};
 
-			for (auto& [id, data] : datas_)
+			for (auto& [id, component] : components_)
 			{
-				vec.push_back(data);
+				vec.push_back(component);
 			}
 			return vec;
 		}
@@ -65,7 +66,7 @@ namespace App
 
 		ComponentID next_id{};
 
-		std::unordered_map<ComponentUniqueID, Data*> datas_{};
+		std::unordered_map<ComponentUniqueID, Component*> components_{};
 
 	};
 }

@@ -62,7 +62,7 @@ namespace App
 
 		using UpdateAfter = Update;
 
-		using ShutdownAfter = Shutdown;
+		using ShutdownBefore = Shutdown;
 	};
 
 	template<typename T>
@@ -77,7 +77,7 @@ namespace App
 	{
 		std::vector<SystemID> init_after{};
 		std::vector<SystemID> update_after{};
-		std::vector<SystemID> shutdown_after{};
+		std::vector<SystemID> shutdown_before{};
 	};
 
 
@@ -269,7 +269,7 @@ namespace App
 					SystemDependencies{
 						make_system_ids(typename Traits::InitAfter{}),
 						make_system_ids(typename Traits::UpdateAfter{}),
-						make_system_ids(typename Traits::ShutdownAfter{})
+						make_system_ids(typename Traits::ShutdownBefore{})
 					}
 				);
 			}
@@ -466,7 +466,7 @@ namespace App
 			}
 
 			if (!build_order(
-				&SystemDependencies::shutdown_after,
+				&SystemDependencies::shutdown_before,
 				shutdown
 			))
 			{

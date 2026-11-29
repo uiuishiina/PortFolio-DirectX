@@ -25,8 +25,8 @@ namespace App
 
 		explicit MeshComponent(
 			const ComponentUniqueID& id,
-			Mesh* mesh,
-			RemoveFunc func = {}
+			RemoveFunc func,
+			Mesh* mesh
 		) :
 			mesh_{ mesh },
 			IComponent{ id,func }

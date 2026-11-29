@@ -7,7 +7,7 @@
 #include"RendererPipeline/IRendererPipeline.h"
 #include"../Component/RendererComponent/MeshComponent.h"
 #include"../Component/RendererComponent/CameraComponent.h"
-#include"Math/BaseStruct/Transform.h"
+#include"../Component/RendererComponent/TransformComponent.h"
 
 /// <summary>
 /// DirectX名前空間
@@ -19,17 +19,6 @@ namespace DirectX {
 	struct CoreContext;
 	struct ContainerContext;
 
-	namespace ClassModule
-	{
-		class DrawObjectBase;
-		class Mesh;
-
-		namespace DescriptorGroup
-		{
-			template<typename T>
-			class ConstantBufferGroup;
-		}
-	}
 }
 
 namespace App
@@ -40,8 +29,8 @@ namespace App
 
 		explicit RendererComponent(
 			const ComponentUniqueID& id,
-			Entity* entity,
-			RemoveFunc func = {}
+			RemoveFunc func,
+			Entity* entity
 		) :
 			entity_{ entity },
 			IComponent{ id,func }
@@ -55,76 +44,6 @@ namespace App
 	private:
 		Entity* entity_{};
 
-	};
-
-
-	class TransformItem
-	{
-	public:
-		using Transform = HandyItems::Math::Transform;
-		using transform_buffer = DirectX::ClassModule::DescriptorGroup::ConstantBufferGroup<HandyItems::Math::Matrix>;
-
-		TransformItem();
-		~TransformItem();
-
-		bool create_transform_item(
-			DirectX::CoreContext*,
-			DirectX::ContainerContext*
-		);
-
-		Transform& get_transform() noexcept
-		{
-			return transform_;
-		}
-
-		transform_buffer* get_buffer() const noexcept;
-
-		void update_buffer();
-
-	private:
-
-		Transform transform_{};
-		Transform previous_transform{};
-		std::unique_ptr<transform_buffer> buffer_;
-
-		uint32_t index_size{};
-		uint32_t dirty_size{};
-	};
-
-	class TransformComponent final : public IComponent
-	{
-	public:
-		
-		explicit TransformComponent(
-			const ComponentUniqueID& id,
-			TransformItem* transform,
-			RemoveFunc func = {}
-		) :
-			transform_{ transform },
-			IComponent{ id,func }
-		{};
-
-		TransformItem::Transform& get_transform() noexcept
-		{
-			return transform_->get_transform();
-		}
-
-		TransformItem::Transform&operator -> () noexcept
-		{
-			return transform_->get_transform();
-		}
-
-		TransformItem* get_transform_item() noexcept
-		{
-			return transform_;
-		}
-
-	private:
-
-		using IComponent::get_active;
-		using IComponent::set_active;
-
-		TransformItem* transform_;
 	};
 
 	class RendererSystem final : public ISystem
@@ -161,7 +80,7 @@ namespace App
 			if constexpr (std::is_same_v<Component, RendererComponent>)
 			{
 				auto component = target_components.create_component(std::forward<Args>(args)...);
-				target_chasu = target_components.get_datas();
+				target_chasu = get_target_entitys();
 				return component;
 			}
 			else if constexpr (std::is_same_v<Component, TransformComponent>)
@@ -206,7 +125,7 @@ namespace App
 			if constexpr (std::is_same_v<Component, RendererComponent>)
 			{
 				target_components.unlink_component(id);
-				target_chasu = target_components.get_datas();
+				target_chasu = get_target_entitys();
 			}
 			else if constexpr (std::is_same_v<Component, TransformComponent>)
 			{
@@ -244,6 +163,17 @@ namespace App
 
 		std::unique_ptr<CameraComponent> create_camera_component(const std::string& camera_name);
 
+		std::vector<Entity*> get_target_entitys()
+		{
+			std::vector<Entity*> vec{};
+
+			for (auto& component : target_components.get_components())
+			{
+				vec.push_back(component->get_target_entity());
+			}
+			return vec;
+		}
+
 		EntityManager* entity_{};
 		WindowsSystem* main_window{};
 		DebugSystem* debug_{};
@@ -255,14 +185,14 @@ namespace App
 
 		std::vector<std::unique_ptr<IRendererPipeline>> pipelines_{};
 
-		ComponentManager<RendererComponent, Entity> target_components{};
+		ComponentManager<RendererComponent> target_components{};
 		std::vector<Entity*> target_chasu{};
 
-		ComponentManager<TransformComponent, TransformItem> transform_components{};
+		ComponentManager<TransformComponent> transform_components{};
 		std::unordered_map<ComponentUniqueID, std::unique_ptr<TransformItem>> transforms_{};
 
-		ComponentManager<MeshComponent, MeshComponent::Mesh> mesh_components{};
-		ComponentManager<CameraComponent, CameraComponent::Camera> camera_components{};
+		ComponentManager<MeshComponent> mesh_components{};
+		ComponentManager<CameraComponent> camera_components{};
 
 		std::vector<CreateResourceFunc> create_resource_func{};
 	};

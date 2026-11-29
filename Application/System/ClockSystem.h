@@ -17,6 +17,13 @@ namespace App
 	public:
 		using Milliseconds = std::chrono::milliseconds;
 
+		static float cast_Milliseconds(const Milliseconds& milliseconds)
+		{
+			return std::chrono::duration<float>(
+				milliseconds
+			).count();
+		}
+
 		explicit ClockSystem(
 			uint32_t fps
 		):
@@ -120,6 +127,8 @@ namespace App
 
 			return skip;
 		}
+
+
 
 	private:
 

@@ -29,6 +29,8 @@ Application::Application() {
     system_.register_system<ClockSystem>(FPS);
     system_.register_system<WindowsSystem>(Windows::WindowSize{ width,height });
     system_.register_system<RendererSystem>();
+    system_.register_system<PhysicsSystem>();
+
     auto* renderer = system_.get_system<RendererSystem>();
     //renderer->add_pipeline<NormalMeshPipeline>();
     renderer->add_pipeline<TransformMeshPipeline>();
@@ -148,10 +150,16 @@ Application::~Application() {
         player->add_component(
             system_.create_component<TransformComponent>()
         );
+        player->add_component(
+            system_.create_component<PhysicsComponent>(player)
+        );
         auto* transform = player->get_component<TransformComponent>();
         transform->get_transform().translate_world(
             { 0,0,5 }
         );
+
+        auto* physics = player->get_component<PhysicsComponent>();
+        physics->mass_ = 0.01f;
     }
 
     if (camera->add_component(
@@ -194,6 +202,10 @@ Application::~Application() {
     input->get_action_manager().add_action_bind(
         InputAction::keyP,
         InputKeyBoard::P
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::Jump,
+        InputKeyBoard::Space
     );
 
     return true;

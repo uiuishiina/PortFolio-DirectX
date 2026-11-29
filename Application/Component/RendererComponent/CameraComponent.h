@@ -27,8 +27,8 @@ namespace App
 
 		explicit CameraComponent(
 			const ComponentUniqueID& id,
-			Camera* camera,
-			RemoveFunc func = {}
+			RemoveFunc func,
+			Camera* camera
 		) :
 			camera_{ camera },
 			IComponent{ id,func }

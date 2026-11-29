@@ -2,6 +2,7 @@
 #include"System/Entity.h"
 #include"System/InputSystem.h"
 #include"System/RendererSystem.h"
+#include"System/PhysicsSystem.h"
 
 namespace App
 {
@@ -26,6 +27,13 @@ namespace App
 				)
 			{
 				transform_ = p;
+			}
+			if (
+				auto* p = get_component<PhysicsComponent>();
+				p
+				)
+			{
+				physics_ = p;
 			}
 		}
 
@@ -81,6 +89,16 @@ namespace App
 				transform_->get_transform().translate_world(
 					move
 				);
+
+				if (input_->get_action_state(
+					InputAction::Jump
+				) == ActionState::Down)
+				{
+					if(physics_)
+					{
+						physics_->add_impulse({ 0,0.1f,0 });
+					}
+				}
 			}
 		}
 
@@ -93,8 +111,9 @@ namespace App
 
 		float speed_ = 0.05f;
 
-		InputComponent* input_{};
+		InputComponent*		input_{};
 		TransformComponent* transform_{};
+		PhysicsComponent*	physics_{};
 
 	};
 }

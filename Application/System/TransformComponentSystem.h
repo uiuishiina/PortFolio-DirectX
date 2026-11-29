@@ -106,7 +106,7 @@ namespace App
 
 		EntityManager* manager_{};
 
-		ComponentManager<TransformComponent, Transform> components_{};
+		ComponentManager<TransformComponent> components_{};
 		std::unordered_map<ComponentUniqueID, std::unique_ptr<Transform>> transforms_{};
 
 	};
