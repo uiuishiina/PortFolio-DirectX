@@ -5,11 +5,11 @@
 #include"System/WindowsSystem.h"
 #include"System/DebugSystem.h"
 #include"System/RendererSystem.h"
+#include"System/ColliderSystem.h"
 #include"System/PhysicsSystem.h"
 
 namespace App
 {
-
 
 	template<>
 	struct SystemTraits<InputSystem> :
@@ -33,8 +33,17 @@ namespace App
 	struct SystemTraits<PhysicsSystem> :
 		SystemDependency<
 		TypeList<>,
+		TypeList<EntityManager, ColliderSystem>,
+		TypeList<EntityManager,RendererSystem>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<ColliderSystem> :
+		SystemDependency<
+		TypeList<>,
 		TypeList<EntityManager>,
-		TypeList<RendererSystem>
+		TypeList<EntityManager,RendererSystem>
 		>
 	{};
 

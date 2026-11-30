@@ -45,6 +45,7 @@
     <ClInclude Include="..\Application\Application.h" />
     <ClInclude Include="..\Application\ApplicationClock.h" />
     <ClInclude Include="..\Application\ApplicationDataShare.h" />
+    <ClInclude Include="..\Application\Component\ColliderComponent.h" />
     <ClInclude Include="..\Application\Component\Component.h" />
     <ClInclude Include="..\Application\Component\ComponentManager.h" />
     <ClInclude Include="..\Application\Component\PhysicsComponent.h" />
@@ -54,6 +55,7 @@
     <ClInclude Include="..\Application\Player.h" />
     <ClInclude Include="..\Application\SystemComfig.h" />
     <ClInclude Include="..\Application\System\ClockSystem.h" />
+    <ClInclude Include="..\Application\System\ColliderSystem.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CompileShaderFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateCameraFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateMeshFunc.h" />

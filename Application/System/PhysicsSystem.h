@@ -61,6 +61,7 @@ namespace App
 					entity_->remove_component_to_all<PhysicsComponent>();
 				}
 			}
+			is_init = false;
 		}
 
 		template<typename Component>

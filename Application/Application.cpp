@@ -30,6 +30,7 @@ Application::Application() {
     system_.register_system<WindowsSystem>(Windows::WindowSize{ width,height });
     system_.register_system<RendererSystem>();
     system_.register_system<PhysicsSystem>();
+    system_.register_system<ColliderSystem>();
 
     auto* renderer = system_.get_system<RendererSystem>();
     //renderer->add_pipeline<NormalMeshPipeline>();
@@ -59,12 +60,12 @@ Application::Application() {
 
     struct NormalVector {
         float pos[3] = {};
-        float color[4] = {};
+        float color[4] = { 0.8f,  0.8f,  0.8f,  1.0f };
     };
 
     renderer->add_resource_func(
         CreateMeshFunc::create_mesh_func(
-            "NormalMesh",
+            "PlayerMesh",
             CreateMeshFunc::MeshDesc<NormalVector>
             {
                 .vertex_ = {
@@ -74,6 +75,35 @@ Application::Application() {
                 },
                 .index_ = {
                             0,1,2
+                }
+            }
+        )
+    );
+
+    renderer->add_resource_func(
+        CreateMeshFunc::create_mesh_func(
+            "FloarMesh",
+            CreateMeshFunc::MeshDesc<NormalVector>
+            {
+                .vertex_ = {
+                    {{	-0.5f,	-0.5f,	-0.5f}},
+                    {{	-0.5f,	 0.5f,	-0.5f}},
+                    {{	 0.5f,	 0.5f,	-0.5f}},
+                    {{	 0.5f,	-0.5f,	-0.5f}},
+
+                    {{	-0.5f,	-0.5f,	 0.5f}},
+                    {{	-0.5f,	 0.5f,	 0.5f}},
+
+                    {{	 0.5f,	-0.5f,	 0.5f}},
+                    {{	 0.5f,	 0.5f,	 0.5f}}
+                },
+                .index_ = {
+                        0,1,2,0,2,3,	//正面
+                        4,5,1,4,1,0,	//左面
+                        6,7,5,6,5,4,	//後面
+                        3,2,7,3,7,6,	//右面
+                        1,5,7,1,7,2,	//上面
+                        3,6,4,3,4,0,	//下面
                 }
             }
         )
@@ -136,13 +166,15 @@ Application::~Application() {
     auto* entity = system_.get_system<EntityManager>();
     auto* player = entity->create_entity<Player>("Player");
     auto* camera = entity->create_entity("Camera");
+
+    auto* floar = entity->create_entity("Floar");
     
     if (player->add_component(
         system_.create_component<RendererComponent>(player)
     ))
     {
         player->add_component(
-            system_.create_component<MeshComponent>("NormalMesh")
+            system_.create_component<MeshComponent>("PlayerMesh")
         );
         player->add_component(
             system_.create_component<InputComponent>()
@@ -173,9 +205,32 @@ Application::~Application() {
             camera_component->get_camera()
         );
 
-        camera_component->get_camera()->get_camera_transform().translate_world(
-            { 0,0,-5 }
+        auto& transform = camera_component->get_camera()->get_camera_transform();
+
+        auto look = HandyItems::Math::MathF::look_at({ 0,3,-5 }, { 0,0,5 }, { 0,1,0 });
+
+        camera_component->get_camera()->set_view_matrix(look);
+
+    }
+
+    if (floar->add_component(
+        system_.create_component<RendererComponent>(floar)
+    ))
+    {
+        floar->add_component(
+            system_.create_component<MeshComponent>("FloarMesh")
         );
+        floar->add_component(
+            system_.create_component<TransformComponent>()
+        );
+        
+        auto* transform = floar->get_component<TransformComponent>();
+        transform->get_transform().translate_world(
+            { 0,-1,5 }
+        );
+        transform->get_transform().scale_ = {
+            10,1,10
+        };
     }
 
     auto* input = system_.get_system<InputSystem>();

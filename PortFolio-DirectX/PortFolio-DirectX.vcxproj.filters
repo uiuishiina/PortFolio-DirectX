@@ -686,6 +686,12 @@
     <ClInclude Include="..\Application\Component\PhysicsComponent.h">
       <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
     </ClInclude>
+    <ClInclude Include="..\Application\System\ColliderSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\ColliderComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">

@@ -142,6 +142,22 @@ namespace DirectX {
 					list_->RSSetScissorRects(1, &scissor_rect);
 				}
 
+				void set_view_matrix(const Matrix& matrix)
+				{
+					auto inverse = matrix.inverse();
+					if (!inverse.has_value())
+					{
+						return;
+					}
+
+					view_.translate_world(
+						HandyItems::Math::MathF::translation_from_matrix(inverse.value())
+					);
+					view_.rotate_world(
+						HandyItems::Math::MathF::quaternion_from_matrix(inverse.value())
+					);
+				}
+
 				[[nodiscard]] Transform& get_camera_transform() {
 					return view_;
 				}
