@@ -85,6 +85,17 @@ namespace HandyItems {
 				return bit_.any();
 			}
 
+
+			[[nodiscard]] bool any(
+				const BitEnumFlag<T>& bit
+			) const {
+
+				auto copy = bit_;
+
+				copy &= bit.bit_;
+				return copy.any();
+			}
+
 			/// <summary>
 			/// 全ビット [ false ] 判定関数
 			/// </summary>

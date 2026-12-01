@@ -69,9 +69,9 @@ Application::Application() {
             CreateMeshFunc::MeshDesc<NormalVector>
             {
                 .vertex_ = {
-                    {{	-0.5f,	-0.5f,	0.5f},{ 1,  0,  0,  1}},
-                    {{		0,	 0.5f,	0.5f},{ 0,  1,  0,  1}},
-                    {{	 0.5f,	-0.5f,	0.5f},{ 0,  0,  1,  1}}
+                    {{	-1.0f,	-1.0f,	1.0f},{ 1,  0,  0,  1}},
+                    {{		0,	 1.0f,	1.0f},{ 0,  1,  0,  1}},
+                    {{	 1.0f,	-1.0f,	1.0f},{ 0,  0,  1,  1}}
                 },
                 .index_ = {
                             0,1,2
@@ -86,16 +86,16 @@ Application::Application() {
             CreateMeshFunc::MeshDesc<NormalVector>
             {
                 .vertex_ = {
-                    {{	-0.5f,	-0.5f,	-0.5f}},
-                    {{	-0.5f,	 0.5f,	-0.5f}},
-                    {{	 0.5f,	 0.5f,	-0.5f}},
-                    {{	 0.5f,	-0.5f,	-0.5f}},
+                    {{	-1.0f,	-1.0f,	-1.0f}},
+                    {{	-1.0f,	 1.0f,	-1.0f}},
+                    {{	 1.0f,	 1.0f,	-1.0f}},
+                    {{	 1.0f,	-1.0f,	-1.0f}},
 
-                    {{	-0.5f,	-0.5f,	 0.5f}},
-                    {{	-0.5f,	 0.5f,	 0.5f}},
+                    {{	-1.0f,	-1.0f,	 1.0f}},
+                    {{	-1.0f,	 1.0f,	 1.0f}},
 
-                    {{	 0.5f,	-0.5f,	 0.5f}},
-                    {{	 0.5f,	 0.5f,	 0.5f}}
+                    {{	 1.0f,	-1.0f,	 1.0f}},
+                    {{	 1.0f,	 1.0f,	 1.0f}}
                 },
                 .index_ = {
                         0,1,2,0,2,3,	//正面
@@ -185,13 +185,22 @@ Application::~Application() {
         player->add_component(
             system_.create_component<PhysicsComponent>(player)
         );
+        player->add_component(
+            system_.create_component<SphereCollider>(player)
+        );
         auto* transform = player->get_component<TransformComponent>();
         transform->get_transform().translate_world(
             { 0,0,5 }
         );
+        transform->get_transform().scale_ *= 0.5f;
 
         auto* physics = player->get_component<PhysicsComponent>();
         physics->mass_ = 0.01f;
+
+        auto* sphere = player->get_component<SphereCollider>();
+        sphere->layer_.set(ColliderFlags::Player);
+        sphere->mask_.set(ColliderFlags::Floor);
+
     }
 
     if (camera->add_component(
@@ -223,7 +232,10 @@ Application::~Application() {
         floar->add_component(
             system_.create_component<TransformComponent>()
         );
-        
+        floar->add_component(
+            system_.create_component<BoxCollider>(floar)
+        );
+
         auto* transform = floar->get_component<TransformComponent>();
         transform->get_transform().translate_world(
             { 0,-1,5 }
@@ -231,6 +243,11 @@ Application::~Application() {
         transform->get_transform().scale_ = {
             10,1,10
         };
+
+        auto* sphere = floar->get_component<BoxCollider>();
+        sphere->layer_.set(ColliderFlags::Floor);
+        sphere->mask_.set(ColliderFlags::Player);
+
     }
 
     auto* input = system_.get_system<InputSystem>();

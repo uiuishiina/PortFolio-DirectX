@@ -8,9 +8,9 @@ namespace App
 	class PhysicsComponent final : public IComponent
 	{
 	public:
-		using Vector3 = HandyItems::Math::Float3;
-		using Transform = HandyItems::Math::Transform;
-		using Quaternion = HandyItems::Math::Quaternion;
+		using Vector3 = TransformItem::Vector3;
+		using Transform = TransformItem::Transform;
+		using Quaternion = TransformItem::Quaternion;
 
 		explicit PhysicsComponent(
 			const ComponentUniqueID& id,
@@ -36,7 +36,7 @@ namespace App
 			}
 
 			linear_velocity += force_ * inverse_mass() * delta_time;
-			angular_velocity += torque_ * inverse_mass() * delta_time;
+			angular_velocity += torque_ * inverse_inertia() * delta_time;
 
 			auto drag = HandyItems::Math::MathF::max_value(0.0f, 1.0f - drag_ * delta_time);
 
@@ -104,7 +104,7 @@ namespace App
 				return;
 			}
 
-			angular_velocity += impulse * inverse_mass();
+			angular_velocity += impulse * inverse_inertia();
 		}
 
 		void add_force_at_position(
@@ -129,6 +129,58 @@ namespace App
 
 		}
 
+		void resolve_position(
+			const Vector3& normal,
+			float penetration
+		)
+		{
+			if (is_kinematic_)
+			{
+				return;
+			}
+
+			component_->get_transform().translate_world(
+				normal * penetration
+			);
+		}
+
+		float inverse_mass() const 
+		{
+			if (is_kinematic_)
+			{
+				return 0;
+			}
+			return mass_ > 0.0f ? 1.0f / mass_ : 0.0f;
+		}
+
+		Vector3 inverse_inertia() const
+		{
+			return {
+				inertia_.x_ > 0.0f ? 1.0f / inertia_.x_ : 0.0f,
+				inertia_.y_ > 0.0f ? 1.0f / inertia_.y_ : 0.0f,
+				inertia_.z_ > 0.0f ? 1.0f / inertia_.z_ : 0.0f
+			};
+		}
+
+		void set_linear_velocity(const Vector3& vec)
+		{
+			linear_velocity = vec;
+		}
+
+		void set_angular_velocity(const Vector3& vec)
+		{
+			angular_velocity = vec;
+		}
+
+		Vector3 get_linear_velocity() const noexcept
+		{
+			return linear_velocity;
+		}
+		Vector3 get_angular_velocity() const noexcept
+		{
+			return angular_velocity;
+		}
+
 		bool use_gravity = true;
 		bool is_kinematic_ = false;
 
@@ -151,19 +203,6 @@ namespace App
 		Vector3 torque_{};
 
 		static constexpr float gravity_ = 9.8f;
-
-		float inverse_mass() const 
-		{
-			return mass_ > 0.0f ? 1.0f / mass_ : 0.0f;
-		}
-		Vector3 inverse_inertia() const
-		{
-			return {
-				inertia_.x_ > 0.0f ? 1.0f / inertia_.x_ : 0.0f,
-				inertia_.y_ > 0.0f ? 1.0f / inertia_.y_ : 0.0f,
-				inertia_.z_ > 0.0f ? 1.0f / inertia_.z_ : 0.0f
-			};
-		}
 
 	};
 }

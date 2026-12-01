@@ -10,14 +10,14 @@ namespace App
 	{
 	public:
 
-		template<typename... Args>
-		std::unique_ptr<Component> create_component(
+		template<typename T = Component,typename... Args>
+		std::unique_ptr<T> create_component(
 			Args&&... args
 		)
 		{
 			const auto id = ++next_id;
 
-			auto component = std::make_unique<Component>(
+			auto component = std::make_unique<T>(
 				id,
 				[this, id]()
 				{
@@ -41,7 +41,7 @@ namespace App
 			}
 		}
 
-		Component* get_data(const ComponentUniqueID& id) const noexcept
+		Component* get_component(const ComponentUniqueID& id) const noexcept
 		{
 			const auto it = components_.find(id);
 			if (it == components_.end())

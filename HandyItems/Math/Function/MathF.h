@@ -142,6 +142,14 @@ namespace HandyItems {
 			}
 
 
+			[[nodiscard]] inline float squared(
+				float value
+			) {
+
+				return value * value;
+			}
+
+
 			/* ===== 数値制限 ===== */
 
 			/// <summary>
@@ -158,6 +166,12 @@ namespace HandyItems {
 				return left < right ? left : right;
 			}
 
+			template<typename T,typename...Args>
+			[[nodiscard]] inline float min_value(const T& t, Args&&... args)
+			{
+				return min_value(t, min_value(args...));
+			}
+
 			/// <summary>
 			/// 最大値取得関数
 			/// </summary>
@@ -172,6 +186,12 @@ namespace HandyItems {
 				return left > right ? left : right;
 			}
 
+			template<typename T, typename...Args>
+			[[nodiscard]] inline float max_value(const T& t, Args&&... args)
+			{
+				return max_value(t, max_value(args...));
+			}
+
 			/// <summary>
 			/// Clamp関数
 			/// </summary>
@@ -183,6 +203,24 @@ namespace HandyItems {
 				float value,
 				float min = 0.0f,
 				float max = 1.0f
+			) {
+
+				if (min <= value && value <= max) {
+					return value;
+				}
+				else if (value < min) {
+					return min;
+				}
+				else {
+					return max;
+				}
+			}
+
+			template<typename T>
+			[[nodiscard]] inline T clamp(
+				T value,
+				T min,
+				T max
 			) {
 
 				if (min <= value && value <= max) {

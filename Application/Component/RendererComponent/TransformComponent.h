@@ -31,6 +31,8 @@ namespace App
 	{
 	public:
 		using Transform = HandyItems::Math::Transform;
+		using Vector3 = HandyItems::Math::Float3;
+		using Quaternion = HandyItems::Math::Quaternion;
 		using transform_buffer = DirectX::ClassModule::DescriptorGroup::ConstantBufferGroup<HandyItems::Math::Matrix>;
 
 		TransformItem();
