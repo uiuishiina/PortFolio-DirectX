@@ -71,6 +71,33 @@ namespace HandyItems {
 				};
 			}
 
+			[[nodiscard]] inline Float3 to_axis_angle(
+				Quaternion quaternion,
+				float& angle
+			) {
+
+				quaternion.normalize();
+
+				const float sin_half = MathF::sqrt(
+					quaternion.x_ * quaternion.x_ +
+					quaternion.y_ * quaternion.y_ +
+					quaternion.z_ * quaternion.z_
+				);
+
+				if (sin_half < 1e-6f) {
+					angle = 0.0f;
+					return { 1.0f, 0.0f, 0.0f };
+				}
+
+				angle = 2.0f * MathF::atan2(sin_half, quaternion.w_);
+
+				return {
+					quaternion.x_ / sin_half,
+					quaternion.y_ / sin_half,
+					quaternion.z_ / sin_half
+				};
+			}
+
 			/// <summary>
 			/// クォータニオン作成関数
 			/// </summary>

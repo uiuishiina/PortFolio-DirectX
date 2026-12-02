@@ -1,0 +1,86 @@
+#pragma once
+
+#include"System/ClockSystem.h"
+#include"System/InputSystem.h"
+#include"System/WindowsSystem.h"
+#include"System/DebugSystem.h"
+#include"System/RendererSystem.h"
+#include"System/ColliderSystem.h"
+#include"System/PhysicsSystem.h"
+
+namespace App
+{
+
+	template<>
+	struct SystemTraits<InputSystem> :
+		SystemDependency<
+		TypeList<EntityManager>,
+		TypeList<>,
+		TypeList<EntityManager>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<RendererSystem> :
+		SystemDependency<
+		TypeList<EntityManager,WindowsSystem,DebugSystem>,
+		TypeList<WindowsSystem, PhysicsSystem>,
+		TypeList<EntityManager>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<PhysicsSystem> :
+		SystemDependency<
+		TypeList<>,
+		TypeList<EntityManager, ColliderSystem>,
+		TypeList<EntityManager,RendererSystem>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<ColliderSystem> :
+		SystemDependency<
+		TypeList<>,
+		TypeList<EntityManager>,
+		TypeList<EntityManager,RendererSystem>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<WindowsSystem> :
+		SystemDependency<
+		TypeList<>,
+		TypeList<>,
+		TypeList<>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<ClockSystem> :
+		SystemDependency<
+		TypeList<>,
+		TypeList<>,
+		TypeList<>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<DebugSystem> :
+		SystemDependency<
+		TypeList<>,
+		TypeList<>,
+		TypeList<>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<EntityManager> :
+		SystemDependency<
+		TypeList<DebugSystem>,
+		TypeList<>,
+		TypeList<DebugSystem>
+		>
+	{};
+
+}

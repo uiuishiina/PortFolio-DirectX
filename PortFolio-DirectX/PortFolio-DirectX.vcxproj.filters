@@ -130,6 +130,21 @@
     <Filter Include="ヘッダー ファイル\DirectX\ClassModule\DrawPath">
       <UniqueIdentifier>{f036751c-319f-4cdd-99de-4adfed59e808}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダー ファイル\Applicaton\System">
+      <UniqueIdentifier>{82ff6654-980a-466d-bf30-126ea0cb14e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Applicaton\Component">
+      <UniqueIdentifier>{a47f6b7c-8e43-4247-b81a-0af390e8b6b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Applicaton\System\RendererPipeline">
+      <UniqueIdentifier>{e7f99de3-68cd-4a98-b8a2-14c0c9dad161}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Applicaton\Component\RendererComponent">
+      <UniqueIdentifier>{43296659-2471-433d-88ae-80e5d2c4e5e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Applicaton\System\CreateResourceFunc">
+      <UniqueIdentifier>{abc89930-52e1-4d14-8d99-00d8bf1c1fc1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Entry\Entry.cpp">
@@ -182,6 +197,18 @@
     </ClCompile>
     <ClCompile Include="..\DirectX\Initializer\InitializeLog.cpp">
       <Filter>ソース ファイル\DirectX\Initializer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Application\System\InputSystem.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Application\System\DebugSystem.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Application\System\RendererSystem.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Application\System\System.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -583,6 +610,87 @@
     </ClInclude>
     <ClInclude Include="..\Application\ApplicationClock.h">
       <Filter>ヘッダー ファイル\Applicaton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\Entity.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\System.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\TransformComponentSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\Component.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\ComponentManager.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\ClockSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\InputSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\WindowsSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\LoopManager.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\DebugSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\RendererSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\SystemComfig.h">
+      <Filter>ヘッダー ファイル\Applicaton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\CoreContext.h">
+      <Filter>ヘッダー ファイル\DirectX</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ContainerContext.h">
+      <Filter>ヘッダー ファイル\DirectX</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\RendererPipeline\IRendererPipeline.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\RendererPipeline</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\RendererPipeline\MeshPipeline.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\RendererPipeline</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\MeshComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CompileShaderFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateMeshFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\CameraComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateCameraFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Player.h">
+      <Filter>ヘッダー ファイル\Applicaton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\PhysicsSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\TransformComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\PhysicsComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\ColliderSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\ColliderComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

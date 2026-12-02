@@ -94,7 +94,7 @@ namespace DirectX {
 				std::size_t size
 			) {
 
-				upload_.reserve(size);
+				upload_.reserve(upload_.size() + size);
 				for (std::size_t i = 0;i < size;i++) {
 					auto ins = Microsoft::WRL::ComPtr<ID3D12Resource>();
 					upload_.emplace_back(ins);

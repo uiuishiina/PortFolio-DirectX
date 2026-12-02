@@ -328,6 +328,19 @@ namespace HandyItems {
 				return !(*this == right);
 			}
 
+			[[nodiscard]] bool operator < (
+				const Float3& right
+				) const
+			{
+				return (x_ + y_ + z_) < (right.x_ + right.y_ + right.z_);
+			}
+
+			[[nodiscard]] bool operator <= (
+				const Float3& right
+				) const
+			{
+				return (x_ + y_ + z_) <= (right.x_ + right.y_ + right.z_);
+			}
 
 			/* ===== その他 ===== */
 

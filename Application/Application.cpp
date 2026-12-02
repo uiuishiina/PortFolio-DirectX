@@ -3,8 +3,13 @@
 
 #include"Application.h"
 #include"Debug/DebugLogSystem.h"
+#include"SystemComfig.h"
+#include"System/RendererPipeline/MeshPipeline.h"
+#include"System/CreateResourceFunc/CompileShaderFunc.h"
+#include"System/CreateResourceFunc/CreateMeshFunc.h"
+#include"System/CreateResourceFunc/CreateCameraFunc.h"
 
-#include"ApplicationClock.h"
+#include"Player.h"
 
 using namespace App;
 
@@ -15,18 +20,102 @@ using namespace App;
 /// </summary>
 Application::Application() {
 
-    const std::uint32_t FPS = 100;    //  ミリ秒換算
-    
-    clock_ = std::make_unique<ApplicationClock>(1000 / FPS);
+    const std::uint32_t FPS = 60;    //  ミリ秒換算
+    const std::uint32_t width = 1280;
+    const std::uint32_t height = 720;
 
-    DEBUG_LOG("Application :: Application()");
+
+    system_.register_systems<EntityManager, InputSystem, DebugSystem>();
+    system_.register_system<ClockSystem>(FPS);
+    system_.register_system<WindowsSystem>(Windows::WindowSize{ width,height });
+    system_.register_system<RendererSystem>();
+    system_.register_system<PhysicsSystem>();
+    system_.register_system<ColliderSystem>();
+
+    auto* renderer = system_.get_system<RendererSystem>();
+    //renderer->add_pipeline<NormalMeshPipeline>();
+    renderer->add_pipeline<TransformMeshPipeline>();
+
+    D3D12_VIEWPORT viewport{};
+    viewport.TopLeftX = 0;
+    viewport.TopLeftY = 0;
+    viewport.Width = width;
+    viewport.Height = height;
+    viewport.MinDepth = 0;
+    viewport.MaxDepth = 1;
+
+    D3D12_RECT scissorRect{};
+    scissorRect.left = 0;
+    scissorRect.top = 0;
+    scissorRect.right = width;
+    scissorRect.bottom = height;
+
+    renderer->add_resource_func(
+        CreateCameraFunc::create_camera_func(
+            "MainCamera",
+            viewport,
+            scissorRect
+        )
+    );
+
+    struct NormalVector {
+        float pos[3] = {};
+        float color[4] = { 0.8f,  0.8f,  0.8f,  1.0f };
+    };
+
+    renderer->add_resource_func(
+        CreateMeshFunc::create_mesh_func(
+            "PlayerMesh",
+            CreateMeshFunc::MeshDesc<NormalVector>
+            {
+                .vertex_ = {
+                    {{	-1.0f,	-1.0f,	1.0f},{ 1,  0,  0,  1}},
+                    {{		0,	 1.0f,	1.0f},{ 0,  1,  0,  1}},
+                    {{	 1.0f,	-1.0f,	1.0f},{ 0,  0,  1,  1}}
+                },
+                .index_ = {
+                            0,1,2
+                }
+            }
+        )
+    );
+
+    renderer->add_resource_func(
+        CreateMeshFunc::create_mesh_func(
+            "FloarMesh",
+            CreateMeshFunc::MeshDesc<NormalVector>
+            {
+                .vertex_ = {
+                    {{	-1.0f,	-1.0f,	-1.0f}},
+                    {{	-1.0f,	 1.0f,	-1.0f}},
+                    {{	 1.0f,	 1.0f,	-1.0f}},
+                    {{	 1.0f,	-1.0f,	-1.0f}},
+
+                    {{	-1.0f,	-1.0f,	 1.0f}},
+                    {{	-1.0f,	 1.0f,	 1.0f}},
+
+                    {{	 1.0f,	-1.0f,	 1.0f}},
+                    {{	 1.0f,	 1.0f,	 1.0f}}
+                },
+                .index_ = {
+                        0,1,2,0,2,3,	//正面
+                        4,5,1,4,1,0,	//左面
+                        6,7,5,6,5,4,	//後面
+                        3,2,7,3,7,6,	//右面
+                        1,5,7,1,7,2,	//上面
+                        3,6,4,3,4,0,	//下面
+                }
+            }
+        )
+    );
+
 }
 
 /// <summary>
 /// デストラクタ
 /// </summary>
 Application::~Application() {
-    DEBUG_LOG("Application :: ~Application()");
+
 }
 
 /* ===== 初期化関数 ===== */
@@ -58,60 +147,140 @@ Application::~Application() {
 /// <returns>初期化の成否</returns>
 [[nodiscard]] bool Application::initialize_app() {
 
-    DEBUG_LOG(
-        HandyItems::Debug::const_str::LineBreak,
-        "========== initialize =========="
+    if (!system_.init_systems())
+    {
+        return false;
+    }
+
+    if (
+        auto* debug = system_.get_system<DebugSystem>();
+        debug
+        )
+    {
+        debug->debug_log(
+            HandyItems::Debug::const_str::LineBreak,
+            "========== initialize_app =========="
+        );
+    }
+
+    auto* entity = system_.get_system<EntityManager>();
+    auto* player = entity->create_entity<Player>("Player");
+    auto* camera = entity->create_entity("Camera");
+
+    auto* floar = entity->create_entity("Floar");
+    
+    if (player->add_component(
+        system_.create_component<RendererComponent>(player)
+    ))
+    {
+        player->add_component(
+            system_.create_component<MeshComponent>("PlayerMesh")
+        );
+        player->add_component(
+            system_.create_component<InputComponent>()
+        );
+        player->add_component(
+            system_.create_component<TransformComponent>()
+        );
+        player->add_component(
+            system_.create_component<PhysicsComponent>(player)
+        );
+        player->add_component(
+            system_.create_component<SphereCollider>(player)
+        );
+        auto* transform = player->get_component<TransformComponent>();
+        transform->get_transform().translate_world(
+            { 0,0,5 }
+        );
+        transform->get_transform().scale_ *= 0.5f;
+
+        auto* physics = player->get_component<PhysicsComponent>();
+        physics->mass_ = 0.01f;
+
+        auto* sphere = player->get_component<SphereCollider>();
+        sphere->layer_.set(ColliderFlags::Player);
+        sphere->mask_.set(ColliderFlags::Floor);
+
+    }
+
+    if (camera->add_component(
+        system_.create_component<CameraComponent>("MainCamera")
+    ))
+    {
+        auto* camera_component = camera->get_component<CameraComponent>();
+
+        auto* renderer = system_.get_system<RendererSystem>();
+        renderer->set_main_camera(
+            camera_component->get_camera()
         );
 
-    if (!initialize_window(Windows::WindowSize{ 1280,720 })) {
-        return false;
+        auto& transform = camera_component->get_camera()->get_camera_transform();
+
+        auto look = HandyItems::Math::MathF::look_at({ 0,3,-5 }, { 0,0,5 }, { 0,1,0 });
+
+        camera_component->get_camera()->set_view_matrix(look);
+
     }
-    if (!initialize_renderer()) {
-        return false;
+
+    if (floar->add_component(
+        system_.create_component<RendererComponent>(floar)
+    ))
+    {
+        floar->add_component(
+            system_.create_component<MeshComponent>("FloarMesh")
+        );
+        floar->add_component(
+            system_.create_component<TransformComponent>()
+        );
+        floar->add_component(
+            system_.create_component<BoxCollider>(floar)
+        );
+
+        auto* transform = floar->get_component<TransformComponent>();
+        transform->get_transform().translate_world(
+            { 0,-1,5 }
+        );
+        transform->get_transform().scale_ = {
+            10,1,10
+        };
+
+        auto* sphere = floar->get_component<BoxCollider>();
+        sphere->layer_.set(ColliderFlags::Floor);
+        sphere->mask_.set(ColliderFlags::Player);
+
     }
+
+    auto* input = system_.get_system<InputSystem>();
+    input->get_action_manager().add_action_bind(
+        InputAction::MoveUp,
+        InputKeyBoard::UpArrow
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::MoveLeft,
+        InputKeyBoard::LeftArrow
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::MoveDown,
+        InputKeyBoard::DownArrow
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::MoveRight,
+        InputKeyBoard::RightArrow
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::keyO,
+        InputKeyBoard::O
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::keyP,
+        InputKeyBoard::P
+    );
+    input->get_action_manager().add_action_bind(
+        InputAction::Jump,
+        InputKeyBoard::Space
+    );
 
     return true;
-}
-
-/// <summary>
-/// ウィンドウ初期化関数
-/// </summary>
-/// <param name="size">ウィンドウサイズ</param>
-/// <returns>初期化の成否</returns>
-[[nodiscard]] bool Application::initialize_window(
-    const Windows::WindowSize& size
-) {
-
-    const auto value = main_window.initialize_window(
-        size,
-        &data_share
-    );
-    if (!value) {
-        DEBUG_LOG("Window :: initialize_window() = false");
-    }
-
-    return value;
-}
-
-/// <summary>
-/// 描画機能初期化関数
-/// </summary>
-/// <returns>初期化の成否</returns>
-[[nodiscard]] bool Application::initialize_renderer() {
-
-    const auto [w, h] = main_window.get_size();
-
-    const auto value = main_renderer.initialize_renderer(
-        main_window.get_hwnd(),
-        w,
-        h,
-        &data_share
-    );
-    if (!value) {
-        DEBUG_LOG("DirectXRenderer :: initialize_renderer() = false");
-    }
-
-    return value;
 }
 
 /* ===== 実行関数 ===== */
@@ -121,53 +290,18 @@ Application::~Application() {
 /// </summary>
 void Application::run_app() {
 
-    DEBUG_LOG(
-        HandyItems::Debug::const_str::LineBreak,
-        "========== run =========="
-    );
-
-    bool foucs_{};
-
-    clock_->initialize_clock();
-
-    while (true)
+    if (
+        auto* debug = system_.get_system<DebugSystem>();
+        debug
+        )
     {
-        data_share.get_input()->update_frame();
-
-        main_window.pull_event();
-
-        if (data_share.get_input()->is_down(HandyItems::input::InputKeyBoard::Esc)) {
-            main_window.close_window();
-        }
-
-        if (main_window.get_closed()) {
-            break;
-        }
-
-        const auto skip = clock_->wait_fixed_to_skip(5);
-        if (skip > 1) {
-            DEBUG_LOG("clock_ skip = ", skip);
-        }
-        if (clock_->alredy_second()) {
-            main_window.set_text(std::wstring{ L"FPS = " + std::to_wstring(fps_count) }.c_str());
-            fps_count = 0;
-        }
-
-        ++fps_count;
-
-        {
-            auto foucs = main_window.get_focus();
-            if (foucs_ != foucs) {
-                DEBUG_LOG("Window Foucs = ", (foucs ? "ON" : "OFF"));
-                foucs_ = foucs;
-            }
-            if (!foucs) {
-                continue;
-            }
-        }
-
-        main_renderer.update_renderer();
+        debug->debug_log(
+            HandyItems::Debug::const_str::LineBreak,
+            "========== run_app =========="
+        );
     }
+
+    loop_.run();
 }
 
 /* ===== 終了時関数 ===== */
@@ -177,14 +311,14 @@ void Application::run_app() {
 /// </summary>
 void Application::end_app() {
 
-    DEBUG_LOG(
-        HandyItems::Debug::const_str::LineBreak,
-        "========== end =========="
-    );
-
-    do {
-        main_window.pull_event();
-    } while (!main_window.completed_destroy());
-
-    main_renderer.end_renderer();
+    if (
+        auto* debug = system_.get_system<DebugSystem>();
+        debug
+        )
+    {
+        debug->debug_log(
+            HandyItems::Debug::const_str::LineBreak,
+            "========== end_app =========="
+        );
+    }
 }
