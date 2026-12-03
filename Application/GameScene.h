@@ -210,13 +210,13 @@ namespace App
                 sphere->layer_.set(ColliderFlags::Floor);
                 sphere->mask_.set(ColliderFlags::Player);
 
-                sphere->on_trigger_enter = [&, floar](const CollisionInfo& info) {
+                sphere->on_trigger_enter = [&, floar, system](const CollisionInfo& info) {
 
                     if (info.other_->get_entity()->get_name() == "Player")
                     {
                         system->get_system<EntityManager>()->delete_entity(floar->get_id());
                     }
-                    };
+                };
 
             }
 
