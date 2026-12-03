@@ -414,13 +414,12 @@ namespace App
 			return component;
 		}
 
-		void unlink_component(ComponentUniqueID id)
+	private:
+
+		void unlink_component(const ComponentUniqueID& id)
 		{
-			collider_components.unlink_component(id);
 			collider_chasu = collider_components.get_components();
 		}
-
-	private:
 
 		bool collision_enable(IColliderConponent* a, IColliderConponent* b) const
 		{
@@ -454,8 +453,14 @@ namespace App
 
 		CollisionFilterMode filter_mode{};
 
-		ComponentManager<IColliderConponent> collider_components{};
 		std::vector<IColliderConponent*> collider_chasu{};
+		ComponentManager<IColliderConponent> collider_components{ 
+			[this](const ComponentUniqueID& id) 
+			{
+				unlink_component(id);
+			}
+		};
+
 	};
 
 	template<>

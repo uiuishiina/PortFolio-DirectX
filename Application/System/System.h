@@ -41,13 +41,13 @@ namespace App
 
 		const char* get_name() const noexcept
 		{
-			return name_;
+			return name_.c_str();
 		}
 
 	protected:
 
 		bool is_init = false;
-		const char* name_{};
+		std::string name_{};
 
 	};
 
@@ -90,8 +90,8 @@ namespace App
 			ISystem::name_ = "EntityManager";
 		}
 
-		bool init_system(SystemManager& manager) override 
-		{ 
+		bool init_system(SystemManager& manager) override
+		{
 			is_init = true;
 			return is_init;
 		}
@@ -147,14 +147,17 @@ namespace App
 			const EntityID& id
 		)
 		{
-			if (entitys_.contains(id))
-			{
-				auto it = entitys_.find(id);
+			auto func = [&, id]() {
+				if (entitys_.contains(id))
+				{
+					auto it = entitys_.find(id);
 
-				it->second->ondestroy();
+					it->second->ondestroy();
 
-				entitys_.erase(id);
-			}
+					entitys_.erase(id);
+				}
+			};
+			delete_funcs.push_back(func);
 		}
 
 		void delete_entity(
@@ -190,6 +193,15 @@ namespace App
 			{
 				entity->update();
 			}
+
+			if (!delete_funcs.empty())
+			{
+				for (auto& func : delete_funcs)
+				{
+					func();
+				}
+				delete_funcs.clear();
+			}
 		}
 
 		void clear_entitys()
@@ -222,6 +234,8 @@ namespace App
 		std::unordered_map<EntityName, EntityID> entity_names{};
 		std::unordered_map<EntityID, std::unique_ptr<Entity>> entitys_{};
 		std::vector<Entity*> new_entitys{};
+
+		std::vector<std::function<void()>> delete_funcs{};
 
 	};
 

@@ -1,0 +1,226 @@
+#pragma once
+#include"SystemComfig.h"
+#include"Player.h"
+#include"System/CreateResourceFunc/CompileShaderFunc.h"
+#include"System/CreateResourceFunc/CreateMeshFunc.h"
+#include"System/CreateResourceFunc/CreateCameraFunc.h"
+
+namespace App
+{
+
+	class GameScene : public IScene
+	{
+	public:
+
+		explicit GameScene()
+			:
+			IScene{ "GameScene" }
+		{
+		}
+
+        void create_resource(SystemManager* system) override 
+        {
+            auto* window = system->get_system<WindowsSystem>();
+            auto* renderer = system->get_system<RendererSystem>();
+
+            if (
+                !window ||
+                !renderer
+                )
+            {
+                return ;
+            }
+
+            const auto& [width, height] = window->get_window_size();
+
+            D3D12_VIEWPORT viewport{};
+            viewport.TopLeftX = 0;
+            viewport.TopLeftY = 0;
+            viewport.Width = width;
+            viewport.Height = height;
+            viewport.MinDepth = 0;
+            viewport.MaxDepth = 1;
+
+            D3D12_RECT scissorRect{};
+            scissorRect.left = 0;
+            scissorRect.top = 0;
+            scissorRect.right = width;
+            scissorRect.bottom = height;
+
+            renderer->add_resource_func(
+                CreateCameraFunc::create_camera_func(
+                    "MainCamera",
+                    viewport,
+                    scissorRect
+                )
+            );
+
+            struct NormalVector {
+                float pos[3] = {};
+                float color[4] = { 0.8f,  0.8f,  0.8f,  1.0f };
+            };
+
+            renderer->add_resource_func(
+                CreateMeshFunc::create_mesh_func(
+                    "PlayerMesh",
+                    CreateMeshFunc::MeshDesc<NormalVector>
+            {
+                .vertex_ = {
+                    { { -1.0f,	-1.0f,	1.0f },{ 1,  0,  0,  1 } },
+                    { { 0,	 1.0f,	1.0f },{ 0,  1,  0,  1 } },
+                    { { 1.0f,	-1.0f,	1.0f },{ 0,  0,  1,  1 } }
+                },
+                    .index_ = {
+                                0,1,2
+                }
+            }
+                )
+            );
+
+            renderer->add_resource_func(
+                CreateMeshFunc::create_mesh_func(
+                    "FloarMesh",
+                    CreateMeshFunc::MeshDesc<NormalVector>
+            {
+                .vertex_ = {
+                    { { -1.0f,	-1.0f,	-1.0f } },
+                    { { -1.0f,	 1.0f,	-1.0f } },
+                    { { 1.0f,	 1.0f,	-1.0f } },
+                    { { 1.0f,	-1.0f,	-1.0f } },
+
+                    { { -1.0f,	-1.0f,	 1.0f } },
+                    { { -1.0f,	 1.0f,	 1.0f } },
+
+                    { { 1.0f,	-1.0f,	 1.0f } },
+                    { { 1.0f,	 1.0f,	 1.0f } }
+                },
+                    .index_ = {
+                            0,1,2,0,2,3,	//正面
+                            4,5,1,4,1,0,	//左面
+                            6,7,5,6,5,4,	//後面
+                            3,2,7,3,7,6,	//右面
+                            1,5,7,1,7,2,	//上面
+                            3,6,4,3,4,0,	//下面
+                }
+            }
+                )
+            );
+
+        };
+
+    protected:
+
+        bool init_resource(SystemManager* system, EntityManager* entity) override
+        {
+            return true;
+        }
+
+        bool init_entity(SystemManager* system, EntityManager* entity) override
+        {
+            auto* player = entity->create_entity<Player>("Player");
+            auto* camera = entity->create_entity("Camera");
+            auto* floar = entity->create_entity("Floar");
+
+            if (
+                !player ||
+                !camera ||
+                !floar
+                )
+            {
+                return false;
+            }
+
+            objects_.push_back(player);
+            objects_.push_back(camera);
+            objects_.push_back(floar);
+
+            if (player->add_component(
+                system->create_component<RendererComponent>(player)
+            ))
+            {
+                player->add_component(
+                    system->create_component<MeshComponent>("PlayerMesh")
+                );
+                player->add_component(
+                    system->create_component<InputComponent>()
+                );
+                player->add_component(
+                    system->create_component<TransformComponent>()
+                );
+                player->add_component(
+                    system->create_component<PhysicsComponent>(player)
+                );
+                player->add_component(
+                    system->create_component<SphereCollider>(player)
+                );
+                auto* transform = player->get_component<TransformComponent>();
+                transform->get_transform().translate_world(
+                    { 0,0,5 }
+                );
+                transform->get_transform().scale_ *= 0.5f;
+
+                auto* sphere = player->get_component<SphereCollider>();
+                sphere->layer_.set(ColliderFlags::Player);
+                sphere->mask_.set(ColliderFlags::Floor);
+
+            }
+
+            if (camera->add_component(
+                system->create_component<CameraComponent>("MainCamera")
+            ))
+            {
+                auto* camera_component = camera->get_component<CameraComponent>();
+
+                auto* renderer = system->get_system<RendererSystem>();
+                renderer->set_main_camera(
+                    camera_component->get_camera()
+                );
+
+                auto& transform = camera_component->get_camera()->get_camera_transform();
+
+                auto look = HandyItems::Math::MathF::look_at({ 0,3,-5 }, { 0,0,5 }, { 0,1,0 });
+
+                camera_component->get_camera()->set_view_matrix(look);
+
+            }
+
+            if (floar->add_component(
+                system->create_component<RendererComponent>(floar)
+            ))
+            {
+                floar->add_component(
+                    system->create_component<MeshComponent>("FloarMesh")
+                );
+                floar->add_component(
+                    system->create_component<TransformComponent>()
+                );
+                floar->add_component(
+                    system->create_component<BoxCollider>(floar)
+                );
+
+                auto* transform = floar->get_component<TransformComponent>();
+                transform->get_transform().translate_world(
+                    { 0,-1,5 }
+                );
+                transform->get_transform().scale_ = {
+                    10,1,10
+                };
+
+                auto* sphere = floar->get_component<BoxCollider>();
+                sphere->layer_.set(ColliderFlags::Floor);
+                sphere->mask_.set(ColliderFlags::Player);
+
+                sphere->on_trigger_enter = [&, floar](const CollisionInfo& info) {
+
+                    if (info.other_->get_entity()->get_name() == "Player")
+                    {
+                        system->get_system<EntityManager>()->delete_entity(floar->get_id());
+                    }
+                    };
+
+            }
+
+            return true;
+        }
+	};
+}

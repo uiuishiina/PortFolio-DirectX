@@ -236,11 +236,6 @@ namespace App
 			}
 		}
 
-		void unlink_component(ComponentUniqueID id)
-		{
-			physics_components.unlink_component(id);
-		}
-
 		void add_collision_info(const CollisionInfo& info)
 		{
 			if (
@@ -284,6 +279,7 @@ namespace App
 
 		ComponentManager<PhysicsComponent> physics_components{};
 		std::vector<CollisionPhysicsInfo> infos_{};
+		
 	};
 
 	template<>

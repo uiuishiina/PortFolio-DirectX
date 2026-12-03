@@ -118,33 +118,6 @@ namespace App
 				return nullptr;
 			}
 		}
-
-		template<typename Component>
-		void unlink_component(ComponentUniqueID id)
-		{
-			if constexpr (std::is_same_v<Component, RendererComponent>)
-			{
-				target_components.unlink_component(id);
-				target_chasu = get_target_entitys();
-			}
-			else if constexpr (std::is_same_v<Component, TransformComponent>)
-			{
-				transform_components.unlink_component(id);
-				if (transforms_.contains(id))
-				{
-					transforms_.erase(id);
-				}
-			}
-			else if constexpr (std::is_same_v<Component, MeshComponent>)
-			{
-				mesh_components.unlink_component(id);
-			}
-			else if constexpr (std::is_same_v<Component, CameraComponent>)
-			{
-				camera_components.unlink_component(id);
-			}
-		}
-
 		void add_resource_func(
 			const CreateResourceFunc& func
 		)
@@ -158,6 +131,30 @@ namespace App
 		}
 
 	private:
+
+		template<typename Component>
+		void unlink_component(ComponentUniqueID id)
+		{
+			if constexpr (std::is_same_v<Component, RendererComponent>)
+			{
+				target_chasu = get_target_entitys();
+			}
+			else if constexpr (std::is_same_v<Component, TransformComponent>)
+			{
+				if (transforms_.contains(id))
+				{
+					transforms_.erase(id);
+				}
+			}
+			else if constexpr (std::is_same_v<Component, MeshComponent>)
+			{
+				
+			}
+			else if constexpr (std::is_same_v<Component, CameraComponent>)
+			{
+				
+			}
+		}
 
 		std::unique_ptr<MeshComponent> create_mesh_component(const std::string& mesh_name);
 
@@ -185,13 +182,24 @@ namespace App
 
 		std::vector<std::unique_ptr<IRendererPipeline>> pipelines_{};
 
-		ComponentManager<RendererComponent> target_components{};
 		std::vector<Entity*> target_chasu{};
+		ComponentManager<RendererComponent> target_components{ 
+			[this](const ComponentUniqueID& id)
+			{
+				unlink_component<RendererComponent>(id);
+			}
+		};
 
-		ComponentManager<TransformComponent> transform_components{};
 		std::unordered_map<ComponentUniqueID, std::unique_ptr<TransformItem>> transforms_{};
+		ComponentManager<TransformComponent> transform_components{
+			[this](const ComponentUniqueID& id)
+			{
+				unlink_component<TransformComponent>(id);
+			}
+		};
 
 		ComponentManager<MeshComponent> mesh_components{};
+
 		ComponentManager<CameraComponent> camera_components{};
 
 		std::vector<CreateResourceFunc> create_resource_func{};

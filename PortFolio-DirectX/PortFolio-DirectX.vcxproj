@@ -52,6 +52,7 @@
     <ClInclude Include="..\Application\Component\RendererComponent\CameraComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\MeshComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\TransformComponent.h" />
+    <ClInclude Include="..\Application\GameScene.h" />
     <ClInclude Include="..\Application\Player.h" />
     <ClInclude Include="..\Application\SystemComfig.h" />
     <ClInclude Include="..\Application\System\ClockSystem.h" />
@@ -67,8 +68,8 @@
     <ClInclude Include="..\Application\System\RendererPipeline\IRendererPipeline.h" />
     <ClInclude Include="..\Application\System\RendererPipeline\MeshPipeline.h" />
     <ClInclude Include="..\Application\System\RendererSystem.h" />
+    <ClInclude Include="..\Application\System\SceneManager.h" />
     <ClInclude Include="..\Application\System\System.h" />
-    <ClInclude Include="..\Application\System\TransformComponentSystem.h" />
     <ClInclude Include="..\Application\System\WindowsSystem.h" />
     <ClInclude Include="..\DirectX\ClassModule\BackBufferIndex.h" />
     <ClInclude Include="..\DirectX\ClassModule\CurrentIndexBase.h" />

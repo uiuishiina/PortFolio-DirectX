@@ -7,6 +7,7 @@
 #include"System/RendererSystem.h"
 #include"System/ColliderSystem.h"
 #include"System/PhysicsSystem.h"
+#include"System/SceneManager.h"
 
 namespace App
 {
@@ -21,9 +22,18 @@ namespace App
 	{};
 
 	template<>
+	struct SystemTraits<SceneManager> :
+		SystemDependency<
+		TypeList<EntityManager,WindowsSystem>,
+		TypeList<>,
+		TypeList<EntityManager>
+		>
+	{};
+
+	template<>
 	struct SystemTraits<RendererSystem> :
 		SystemDependency<
-		TypeList<EntityManager,WindowsSystem,DebugSystem>,
+		TypeList<EntityManager,WindowsSystem,DebugSystem, SceneManager>,
 		TypeList<WindowsSystem, PhysicsSystem>,
 		TypeList<EntityManager>
 		>
@@ -78,7 +88,7 @@ namespace App
 	struct SystemTraits<EntityManager> :
 		SystemDependency<
 		TypeList<DebugSystem>,
-		TypeList<>,
+		TypeList<SceneManager>,
 		TypeList<DebugSystem>
 		>
 	{};

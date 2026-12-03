@@ -617,9 +617,6 @@
     <ClInclude Include="..\Application\System\System.h">
       <Filter>ヘッダー ファイル\Applicaton\System</Filter>
     </ClInclude>
-    <ClInclude Include="..\Application\System\TransformComponentSystem.h">
-      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
-    </ClInclude>
     <ClInclude Include="..\Application\Component\Component.h">
       <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
     </ClInclude>
@@ -691,6 +688,12 @@
     </ClInclude>
     <ClInclude Include="..\Application\Component\ColliderComponent.h">
       <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\SceneManager.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\GameScene.h">
+      <Filter>ヘッダー ファイル\Applicaton</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

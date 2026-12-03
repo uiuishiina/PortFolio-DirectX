@@ -411,7 +411,12 @@ namespace App
 
 		ActionManager action_Manager{ &device_ };
 
-		ComponentManager<InputComponent> components_{};
+		ComponentManager<InputComponent> components_{
+			[this](const ComponentUniqueID& id)
+			{
+				unlink_component(id);
+			}
+		};
 	};
 
 
