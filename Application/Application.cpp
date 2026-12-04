@@ -35,6 +35,7 @@ Application::Application() {
 
     auto* scene = system_.get_system<SceneManager>();
     scene->register_scene<GameScene>();
+    scene->register_scene<Game2Scene>();
 
 }
 

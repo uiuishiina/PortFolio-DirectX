@@ -7,6 +7,8 @@
 #include"PhysicsSystem.h"
 #include"RendererSystem.h"
 
+#include<unordered_set>
+
 namespace App
 {
 	using SceneID = std::uint64_t;
@@ -20,8 +22,7 @@ namespace App
 			const SceneName& name
 		)
 			:scene_name{ name }
-		{
-		}
+		{}
 
 		virtual ~IScene() = default;
 
@@ -48,15 +49,47 @@ namespace App
 			{
 				return;
 			}
-			for (auto& obj : objects_)
+			for (auto& id : erase_objects)
 			{
-				entity->delete_entity(obj->get_id());
+				entity->delete_entity(id);
 			}
 		}
 
 		SceneName get_scene_name() const
 		{
 			return scene_name;
+		}
+
+		void add_erase_entity(const EntityID& id)
+		{
+			erase_objects.emplace(id);
+		}
+
+		void add_erase_entity(Entity* entity)
+		{
+			if (!entity)
+			{
+				return;
+			}
+			const auto id = entity->get_id();
+
+			add_erase_entity(id);
+		}
+
+		void remove_erase_entity(const EntityID& id)
+		{
+			erase_objects.erase(id);
+		}
+
+		void remove_erase_entity(Entity* entity)
+		{
+			if (!entity)
+			{
+				return;
+			}
+			const auto id = entity->get_id();
+
+			remove_erase_entity(id);
 		}
 
 	protected:
@@ -66,7 +99,7 @@ namespace App
 
 		SceneName scene_name{};
 
-		std::vector<Entity*> objects_{};
+		std::unordered_set<EntityID> erase_objects{};
 	};
 
 
@@ -182,6 +215,68 @@ namespace App
 			is_init = false;
 		}
 
+		void add_dont_destroy(const EntityID& id)
+		{
+			dont_destroys.emplace(id);
+			if (now_scene)
+			{
+				now_scene->remove_erase_entity(id);
+			}
+		}
+
+		void add_dont_destroy(Entity* entity)
+		{
+			if (!entity)
+			{
+				return;
+			}
+
+			const auto id = entity->get_id();
+			add_dont_destroy(id);
+		}
+
+		void add_dont_destroy(const EntityName& name)
+		{
+			if (
+				auto* entity = entity_->get_entity(name);
+				entity
+				)
+			{
+				add_dont_destroy(entity);
+			}
+		}
+
+		void remove_dont_destroy(const EntityID& id)
+		{
+			dont_destroys.erase(id);
+			if (now_scene)
+			{
+				now_scene->add_erase_entity(id);
+			}
+		}
+
+		void remove_dont_destroy(Entity* entity)
+		{
+			if (!entity)
+			{
+				return;
+			}
+
+			const auto id = entity->get_id();
+			remove_dont_destroy(id);
+		}
+
+		void remove_dont_destroy(const EntityName& name)
+		{
+			if (
+				auto* entity = entity_->get_entity(name);
+				entity
+				)
+			{
+				remove_dont_destroy(entity);
+			}
+		}
+
 	private:
 
 		SystemManager* manager_{};
@@ -195,6 +290,8 @@ namespace App
 
 		std::unordered_map<SceneID, std::unique_ptr<IScene>> scenes_{};
 		std::unordered_map<IScene::SceneName, SceneID> scene_names{};
+
+		std::unordered_set<EntityID> dont_destroys{};
 
 	};
 

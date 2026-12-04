@@ -130,9 +130,9 @@ namespace App
                 return false;
             }
 
-            objects_.push_back(player);
-            objects_.push_back(camera);
-            objects_.push_back(floar);
+            add_erase_entity(player);
+            add_erase_entity(camera);
+            add_erase_entity(floar);
 
             if (player->add_component(
                 system->create_component<RendererComponent>(player)
@@ -214,13 +214,75 @@ namespace App
 
                     if (info.other_->get_entity()->get_name() == "Player")
                     {
-                        system->get_system<EntityManager>()->delete_entity(floar->get_id());
+                        //system->get_system<EntityManager>()->delete_entity(floar->get_id());
+                        system->get_system<SceneManager>()->register_load_scene("Game2Scene");
                     }
                 };
 
             }
 
+            system->get_system<SceneManager>()->add_dont_destroy(
+                camera
+            );
+
             return true;
         }
 	};
+
+
+    class Game2Scene : public IScene
+    {
+    public:
+
+        explicit Game2Scene()
+            :
+            IScene{ "Game2Scene" }
+        {}
+
+    protected:
+
+        bool init_resource(SystemManager* system, EntityManager* entity) override
+        {
+            return true;
+        }
+
+        bool init_entity(SystemManager* system, EntityManager* entity) override
+        {
+
+            auto* player = entity->create_entity<Player>("Player");
+            
+            if (
+                !player
+                )
+            {
+                return false;
+            }
+
+            add_erase_entity(player);
+
+            if (player->add_component(
+                system->create_component<RendererComponent>(player)
+            ))
+            {
+                player->add_component(
+                    system->create_component<MeshComponent>("PlayerMesh")
+                );
+                player->add_component(
+                    system->create_component<InputComponent>()
+                );
+                player->add_component(
+                    system->create_component<TransformComponent>()
+                );
+                auto* transform = player->get_component<TransformComponent>();
+                transform->get_transform().translate_world(
+                    { 0,0,5 }
+                );
+                transform->get_transform().scale_ *= 0.5f;
+
+            }
+
+            return true;
+        }
+
+    };
 }
