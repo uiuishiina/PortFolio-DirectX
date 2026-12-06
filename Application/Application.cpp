@@ -29,7 +29,7 @@ Application::Application() {
     system_.register_system<ColliderSystem>();
 
     auto* renderer = system_.get_system<RendererSystem>();
-    //renderer->add_pipeline<NormalMeshPipeline>();
+    renderer->add_pipeline<RectTransformMeshPipeline>();
     renderer->add_pipeline<TransformMeshPipeline>();
 
     auto* scene = system_.get_system<SceneManager>();

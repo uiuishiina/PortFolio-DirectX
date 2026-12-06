@@ -172,7 +172,7 @@ namespace App
 		}
 	};
 
-	class NormalMeshPipeline final : public MeshRedererPipelineBase
+	class RectTransformMeshPipeline final : public MeshRedererPipelineBase
 	{
 	public:
 
@@ -182,8 +182,8 @@ namespace App
 			DebugSystem* debug
 		) override
 		{
-			const auto& vertex = DirectX::Resource::Shaders::NormalVertex;
-			const auto& pixel = DirectX::Resource::Shaders::NormalPixel;
+			const auto& vertex = DirectX::Resource::Shaders::ColorVertex;
+			const auto& pixel = DirectX::Resource::Shaders::ColorPixel;
 
 			MeshRedererPipelineBase::pipelineRef ref{ core ,container ,debug };
 
@@ -193,7 +193,7 @@ namespace App
 			}
 
 			//	既存定義を活用
-			const auto& root_desc = DirectX::Resource::RootSignatures::Normal;
+			const auto& root_desc = DirectX::Resource::RootSignatures::Color;
 
 			if (!create_root(ref, root_desc))
 			{
@@ -205,14 +205,14 @@ namespace App
 			);
 
 			//	既存定義を活用
-			const auto& pipline_desc = DirectX::Resource::PiplineStates::Normal;
+			const auto& pipline_desc = DirectX::Resource::PiplineStates::Color;
 
 			if (!create_pipline(ref, pipline_desc))
 			{
 				return false;
 			}
 
-			const auto& [name, refName, desc] = DirectX::Resource::PiplineStates::Normal;
+			const auto& [name, refName, desc] = pipline_desc;
 
 			pipeline_ = container->pipline_state_container.get_pipline_state(
 				DirectX::Container::PiplineStateKey{ name.c_str() }
@@ -222,14 +222,14 @@ namespace App
 			if (!list_) {
 				if (debug)
 				{
-					debug->debug_error_log("Get CommandList Failed : class Name = NormalMeshPipeline");
+					debug->debug_error_log("Get CommandList Failed : class Name = RectTransformMeshPipeline");
 				}
 				return false;
 			}
 			
 			if (debug)
 			{
-				debug->debug_log("Create Pipeline SUCCEEDED : Name = NormalMeshPipeline");
+				debug->debug_log("Create Pipeline SUCCEEDED : Name = RectTransformMeshPipeline");
 			}
 
 			return true;
@@ -240,14 +240,26 @@ namespace App
 			const std::span<Entity*> entitys
 		) override
 		{
-			std::vector<MeshComponent*> vec{};
+			std::vector<
+				std::tuple<
+				ITransformItem*,
+				MeshComponent*
+				>
+			> vec{};
 
 			for (auto& entity : entitys)
 			{
-				auto* component = entity->get_component<MeshComponent>();
-				if (component)
+				auto* renderer = entity->get_component<RendererComponent>();
+				auto* mesh = entity->get_component<MeshComponent>();
+				auto* rect = entity->get_component<RectTransformComponent>();
+				if (renderer && mesh && rect)
 				{
-					vec.push_back(component);
+					vec.push_back(
+						std::make_tuple(
+							renderer->get_item(),
+							mesh
+						)
+					);
 				}
 			}
 
@@ -262,9 +274,9 @@ namespace App
 
 			camera->set_view_port(list_->get());
 			
-			for (auto& component : vec)
+			for (auto& [item, mesh] : vec)
 			{
-				component->get_mesh()->draw(list_->get());
+				mesh->get_mesh()->draw(list_->get());
 			}
 		}
 

@@ -576,6 +576,7 @@ namespace App
 	):
 		component_{component}
 	{
+		buffer_ = std::make_unique<RectTransformItem::rect_buffer>();
 	}
 
 	RectTransformItem::~RectTransformItem() = default;

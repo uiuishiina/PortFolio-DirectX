@@ -52,6 +52,10 @@ namespace App
 			{
 				return transform_components.create_component();
 			}
+			else if constexpr (std::is_same_v<Component, RectTransformComponent>)
+			{
+				return rect_components.create_component();
+			}
 			else
 			{
 				return nullptr;
@@ -63,11 +67,18 @@ namespace App
 		EntityManager* entity_{};
 
 		ComponentManager<TransformComponent> transform_components{};
+		ComponentManager<RectTransformComponent> rect_components{};
 
 	};
 
 	template<>
 	struct ComponentTraits<TransformComponent>
+	{
+		using System = TransformSystem;
+	};
+
+	template<>
+	struct ComponentTraits<RectTransformComponent>
 	{
 		using System = TransformSystem;
 	};

@@ -106,6 +106,28 @@ namespace App
                 )
             );
 
+            struct IconVector {
+                float pos[3] = {};
+                float color[4] = { 0.8f,  0.8f,  0.8f,  1.0f };
+            };
+
+            renderer->add_resource_func(
+                CreateMeshFunc::create_mesh_func(
+                    "IconMesh",
+                    CreateMeshFunc::MeshDesc<IconVector>
+            {
+                .vertex_ = {
+                    { { -1.0f,	-1.0f,	1.0f },{ 1,  0,  0,  1 } },
+                    { {     0,	 1.0f,	1.0f },{ 0,  1,  0,  1 } },
+                    { { 1.0f,	-1.0f,	1.0f },{ 0,  0,  1,  1 } }
+                },
+                    .index_ = {
+                                0,1,2
+                }
+            }
+                )
+            );
+
         };
 
     protected:
@@ -120,11 +142,13 @@ namespace App
             auto* player = entity->create_entity<Player>("Player");
             auto* camera = entity->create_entity("Camera");
             auto* floar = entity->create_entity("Floar");
+            auto* icon = entity->create_ui_entity("Icon");
 
             if (
                 !player ||
                 !camera ||
-                !floar
+                !floar  ||
+                !icon
                 )
             {
                 return false;
@@ -133,6 +157,7 @@ namespace App
             add_erase_entity(player);
             add_erase_entity(camera);
             add_erase_entity(floar);
+            add_erase_entity(icon);
 
             if (player->add_component(
                 system->create_component<RendererComponent>(player)
@@ -175,9 +200,11 @@ namespace App
 
                 auto& transform = camera_component->get_camera()->get_camera_transform();
 
-                auto look = HandyItems::Math::MathF::look_at({ 0,3,-5 }, { 0,0,5 }, { 0,1,0 });
+                auto look = HandyItems::Math::MathF::look_at({ 0,6,-10 }, { 0,0,5 }, { 0,1,0 });
 
                 camera_component->get_camera()->set_view_matrix(look);
+
+                transform.set_parent(player->get_component<TransformComponent>()->get_transform());
 
             }
 
@@ -213,6 +240,15 @@ namespace App
                     }
                 };
 
+            }
+
+            if (icon->add_component(
+                system->create_component<RendererComponent>(icon)
+            ))
+            {
+                icon->add_component(
+                    system->create_component<MeshComponent>("IconMesh")
+                );
             }
 
             system->get_system<SceneManager>()->add_dont_destroy(
@@ -254,6 +290,8 @@ namespace App
 
             add_erase_entity(player);
 
+            auto* camera = entity->get_entity("MainCamera");
+
             if (player->add_component(
                 system->create_component<RendererComponent>(player)
             ))
@@ -272,6 +310,12 @@ namespace App
                     { 0,0,5 }
                 );
                 transform->get_transform().scale_ *= 0.5f;
+
+                if (camera)
+                {
+                    camera->get_component<CameraComponent>()->get_camera()->
+                        get_camera_transform().set_parent(transform->get_transform());
+                }
 
             }
 
