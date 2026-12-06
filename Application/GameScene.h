@@ -145,9 +145,6 @@ namespace App
                     system->create_component<InputComponent>()
                 );
                 player->add_component(
-                    system->create_component<TransformComponent>()
-                );
-                player->add_component(
                     system->create_component<PhysicsComponent>(player)
                 );
                 player->add_component(
@@ -190,9 +187,6 @@ namespace App
             {
                 floar->add_component(
                     system->create_component<MeshComponent>("FloarMesh")
-                );
-                floar->add_component(
-                    system->create_component<TransformComponent>()
                 );
                 floar->add_component(
                     system->create_component<BoxCollider>(floar)

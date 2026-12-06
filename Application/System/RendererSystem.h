@@ -7,7 +7,7 @@
 #include"RendererPipeline/IRendererPipeline.h"
 #include"../Component/RendererComponent/MeshComponent.h"
 #include"../Component/RendererComponent/CameraComponent.h"
-#include"../Component/RendererComponent/TransformComponent.h"
+#include"../Component/RendererComponent/TransformItem.h"
 
 /// <summary>
 /// DirectX名前空間
@@ -30,9 +30,11 @@ namespace App
 		explicit RendererComponent(
 			const ComponentUniqueID& id,
 			RemoveFunc func,
-			Entity* entity
+			Entity* entity,
+			ITransformItem* item
 		) :
 			entity_{ entity },
+			item_{ item },
 			IComponent{ id,func }
 		{}
 
@@ -41,11 +43,16 @@ namespace App
 			return entity_;
 		}
 
+		ITransformItem* get_item() const noexcept
+		{
+			return item_;
+		}
+
 	private:
 		Entity* entity_{};
-
+		ITransformItem* item_{};
 	};
-
+	
 	class RendererSystem final : public ISystem
 	{
 	public:
@@ -79,31 +86,7 @@ namespace App
 		{
 			if constexpr (std::is_same_v<Component, RendererComponent>)
 			{
-				auto component = target_components.create_component(std::forward<Args>(args)...);
-				target_chasu = get_target_entitys();
-				return component;
-			}
-			else if constexpr (std::is_same_v<Component, TransformComponent>)
-			{
-				auto transform = std::make_unique<TransformItem>();
-				if (!transform->create_transform_item(
-					core_context.get(),
-					container_context.get()
-				))
-				{
-					return nullptr;
-				}
-
-				auto component = transform_components.create_component(transform.get());
-				if (component)
-				{
-					transforms_.emplace(
-						component->get_unique_id(),
-						std::move(transform)
-					);
-				}
-
-				return component;
+				return create_renderer_component(std::forward<Args>(args)...);
 			}
 			else if constexpr (std::is_same_v<Component, MeshComponent>)
 			{
@@ -118,6 +101,7 @@ namespace App
 				return nullptr;
 			}
 		}
+
 		void add_resource_func(
 			const CreateResourceFunc& func
 		)
@@ -131,6 +115,84 @@ namespace App
 		}
 
 	private:
+
+		template<typename... Args>
+		std::unique_ptr<RendererComponent> create_renderer_component(
+			Entity* entity,
+			Args&&... args
+		)
+		{
+			if (
+				auto* transform = entity->get_component<TransformComponent>();
+				transform
+				)
+			{
+				auto item = std::make_unique<TransformItem>(transform);
+				if (!item->create_item(
+					core_context.get(),
+					container_context.get()
+				))
+				{
+					return nullptr;
+				}
+
+				auto* pItem = item.get();
+
+				auto component = target_components.create_component(
+					entity,
+					pItem,
+					std::forward<Args>(args)...
+
+				);
+				if (component)
+				{
+					transforms_.emplace(
+						component->get_unique_id(),
+						std::move(item)
+					);
+				}
+
+				target_chasu = get_target_entitys();
+				return component;
+			}
+			else if (
+				auto* rect = entity->get_component<RectTransformComponent>();
+				rect
+				)
+			{
+				auto item = std::make_unique<RectTransformItem>(rect);
+				if (!item->create_item(
+					core_context.get(),
+					container_context.get()
+				))
+				{
+					return nullptr;
+				}
+
+				auto* pItem = item.get();
+
+				auto component = target_components.create_component(
+					entity,
+					pItem,
+					std::forward<Args>(args)...
+				);
+				if (component)
+				{
+					transforms_.emplace(
+						component->get_unique_id(),
+						std::move(item)
+					);
+				}
+
+				target_chasu = get_target_entitys();
+				return component;
+			}
+			else
+			{
+				return nullptr;
+			}
+		}
+
 
 		template<typename Component>
 		void unlink_component(ComponentUniqueID id)
@@ -187,28 +249,20 @@ namespace App
 			[this](const ComponentUniqueID& id)
 			{
 				unlink_component<RendererComponent>(id);
+				if (transforms_.contains(id))
+				{
+					transforms_.erase(id);
+				}
 			}
 		};
 
-		std::unordered_map<ComponentUniqueID, std::unique_ptr<TransformItem>> transforms_{};
-		ComponentManager<TransformComponent> transform_components{
-			[this](const ComponentUniqueID& id)
-			{
-				unlink_component<TransformComponent>(id);
-			}
-		};
-
+		std::unordered_map<ComponentUniqueID, std::unique_ptr<ITransformItem>> transforms_{};
+		
 		ComponentManager<MeshComponent> mesh_components{};
 
 		ComponentManager<CameraComponent> camera_components{};
 
 		std::vector<CreateResourceFunc> create_resource_func{};
-	};
-
-	template<>
-	struct ComponentTraits<TransformComponent>
-	{
-		using System = RendererSystem;
 	};
 
 	template<>

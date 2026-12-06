@@ -53,7 +53,7 @@ namespace App
 			info.is_collition = true;
 			info.info_.penetration_depth = HandyItems::Math::MathF::sqrt(radius_ - length);
 			info.info_.normal_ = distance > 0.0f
-				? length_vec / distance : TransformItem::Vector3{ 1.0f, 0.0f, 0.0f };
+				? length_vec / distance : TransformComponent::Vector3{ 1.0f, 0.0f, 0.0f };
 
 
 			return info;
@@ -62,7 +62,7 @@ namespace App
 
 	class OBB final
 	{
-		using Vector3 = TransformItem::Vector3;
+		using Vector3 = TransformComponent::Vector3;
 	public:
 		struct OBBData
 		{
@@ -156,7 +156,7 @@ namespace App
 	{
 		using Sphere = ColliderInfo<SphereCollider>;
 		using Box = ColliderInfo<BoxCollider>;
-		using Vector3 = TransformItem::Vector3;
+		using Vector3 = TransformComponent::Vector3;
 	public:
 
 		static CollitionAlgorithmInfo check(
@@ -319,7 +319,7 @@ namespace App
 				{
 					auto* a = collider_chasu[i];
 					auto* b = collider_chasu[j];
-
+					
 					if (collision_enable(a, b))
 					{
 						auto infoA = a->get_collider_info();

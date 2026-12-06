@@ -21,10 +21,9 @@ Application::Application() {
     const std::uint32_t width = 1280;
     const std::uint32_t height = 720;
 
-
-    system_.register_systems<EntityManager, InputSystem, DebugSystem, SceneManager>();
+    system_.register_systems<EntityManager, InputSystem, DebugSystem, SceneManager, TransformSystem>();
     system_.register_system<ClockSystem>(FPS);
-    system_.register_system<WindowsSystem>(Windows::WindowSize{ width,height });
+    system_.register_system<WindowsSystem>(WindowSize{ width,height });
     system_.register_system<RendererSystem>();
     system_.register_system<PhysicsSystem>();
     system_.register_system<ColliderSystem>();

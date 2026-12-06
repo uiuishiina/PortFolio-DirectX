@@ -1,6 +1,6 @@
 #pragma once
 
-#include"RendererComponent/TransformComponent.h"
+#include"../System/TransformSystem.h"
 #include"../System/ClockSystem.h"
 
 namespace App
@@ -8,9 +8,9 @@ namespace App
 	class PhysicsComponent final : public IComponent
 	{
 	public:
-		using Vector3 = TransformItem::Vector3;
-		using Transform = TransformItem::Transform;
-		using Quaternion = TransformItem::Quaternion;
+		using Vector3 = TransformComponent::Vector3;
+		using Transform = TransformComponent::Transform;
+		using Quaternion = TransformComponent::Quaternion;
 
 		explicit PhysicsComponent(
 			const ComponentUniqueID& id,

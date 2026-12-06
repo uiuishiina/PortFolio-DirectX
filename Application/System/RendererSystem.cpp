@@ -341,11 +341,9 @@ namespace App
 		core_context->back_buffer_index->update_index();
 		core_context->frame_resource_index->update_index();
 		{
-			auto transforms = transform_components.get_components();
-
-			for (auto& data : transforms)
+			for (auto& [id,item] : transforms_)
 			{
-				data->get_transform_item()->update_buffer();
+				item->update_buffer();
 			}
 		}
 		{
@@ -520,42 +518,44 @@ namespace App
 		return component;
 	}
 
-	TransformItem::TransformItem()
+	TransformItem::TransformItem(
+		TransformComponent* component
+	) :
+		component_{ component }
 	{
 		buffer_ = std::make_unique<TransformItem::transform_buffer>();
 	}
+
 	TransformItem::~TransformItem() = default;
 
-	bool TransformItem::create_transform_item(
+	bool TransformItem::create_item(
 		DirectX::CoreContext* core,
 		DirectX::ContainerContext* container
 	)
 	{
+		const auto transform = component_->get_transform();
+
 		const auto hr = buffer_->create_constant_buffer_group(
 			core->device_.get(),
 			container->heap_container.get_heap_allocator(
 				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
 			),
 			core->frame_resource_index.get(),
-			transform_.get_matrix()
+			transform.get_matrix()
 		);
 
-		previous_transform = transform_;
+		previous_transform = transform;
 		index_size = core->frame_resource_index->get_size();
 
 		return FAILED(hr) ? false : true;
 	}
 
-	TransformItem::transform_buffer* TransformItem::get_buffer() const noexcept
-	{
-		return buffer_.get();
-	}
-
 	void TransformItem::update_buffer()
 	{
-		if (transform_ != previous_transform)
+		const auto transform = component_->get_transform();
+		if (transform != previous_transform)
 		{
-			previous_transform = transform_;
+			previous_transform = transform;
 			dirty_size = index_size;
 		}
 
@@ -565,7 +565,60 @@ namespace App
 		}
 
 		buffer_->update_buffer(
-			transform_.get_matrix()
+			transform.get_matrix()
+		);
+
+		--dirty_size;
+	}
+
+	RectTransformItem::RectTransformItem(
+		RectTransformComponent* component
+	):
+		component_{component}
+	{
+	}
+
+	RectTransformItem::~RectTransformItem() = default;
+
+
+	bool RectTransformItem::create_item(
+		DirectX::CoreContext* core,
+		DirectX::ContainerContext* container
+	)
+	{
+		const auto rect = component_->get_transform();
+
+		const auto hr = buffer_->create_constant_buffer_group(
+			core->device_.get(),
+			container->heap_container.get_heap_allocator(
+				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
+			),
+			core->frame_resource_index.get(),
+			rect
+		);
+
+		previous_transform = rect;
+		index_size = core->frame_resource_index->get_size();
+
+		return FAILED(hr) ? false : true;
+	}
+
+	void RectTransformItem::update_buffer()
+	{
+		const auto rect = component_->get_transform();
+		if (rect != previous_transform)
+		{
+			previous_transform = rect;
+			dirty_size = index_size;
+		}
+
+		if (dirty_size <= 0)
+		{
+			return;
+		}
+
+		buffer_->update_buffer(
+			rect
 		);
 
 		--dirty_size;

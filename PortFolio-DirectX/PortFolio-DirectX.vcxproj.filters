@@ -210,6 +210,9 @@
     <ClCompile Include="..\Application\System\System.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="..\Application\System\WIndowsSystem.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Application\Application.h">
@@ -677,7 +680,7 @@
     <ClInclude Include="..\Application\System\PhysicsSystem.h">
       <Filter>ヘッダー ファイル\Applicaton\System</Filter>
     </ClInclude>
-    <ClInclude Include="..\Application\Component\RendererComponent\TransformComponent.h">
+    <ClInclude Include="..\Application\Component\RendererComponent\TransformItem.h">
       <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
     </ClInclude>
     <ClInclude Include="..\Application\Component\PhysicsComponent.h">
@@ -694,6 +697,15 @@
     </ClInclude>
     <ClInclude Include="..\Application\GameScene.h">
       <Filter>ヘッダー ファイル\Applicaton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\UISystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\TransformSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\TransformComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

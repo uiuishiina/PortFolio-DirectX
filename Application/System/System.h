@@ -1,6 +1,7 @@
 #pragma once
 
 #include"../Component/Component.h"
+#include"../Component/TransformComponent.h"
 #include"Entity.h"
 
 #include<queue>
@@ -92,6 +93,8 @@ namespace App
 
 		bool init_system(SystemManager& manager) override
 		{
+			manager_ = &manager;
+
 			is_init = true;
 			return is_init;
 		}
@@ -99,32 +102,12 @@ namespace App
 		template<typename T = Entity>
 		T* create_entity(
 			const std::string& name
-		)
-		{
-			const auto id = ++next_id;
-			auto entity = std::make_unique<T>(
-				id,
-				name
-			);
+		);
 
-			if (entitys_.try_emplace(
-				id,
-				std::move(entity)
-			).second)
-			{
-				entity_names.emplace(
-					name,
-					id
-				);
-
-				auto* pEntity = entitys_[id].get();
-				new_entitys.push_back(pEntity);
-
-				return static_cast<T*>(pEntity);
-			}
-
-			return nullptr;
-		}
+		template<typename T = Entity>
+		T* create_ui_entity(
+			const std::string& name
+		);
 
 		Entity* get_entity(
 			const EntityID& id
@@ -230,6 +213,8 @@ namespace App
 		}
 
 		EntityID next_id{};
+
+		SystemManager* manager_{};
 
 		std::unordered_map<EntityName, EntityID> entity_names{};
 		std::unordered_map<EntityID, std::unique_ptr<Entity>> entitys_{};
@@ -511,4 +496,79 @@ namespace App
 		std::vector<SystemID> shutdown_order{};
 
 	};
+
+
+
+
+	template<typename T>
+	T* EntityManager::create_entity(
+		const std::string& name
+	)
+	{
+		const auto id = ++next_id;
+		auto entity = std::make_unique<T>(
+			id,
+			name
+		);
+
+		if (entitys_.try_emplace(
+			id,
+			std::move(entity)
+		).second)
+		{
+			entity_names.emplace(
+				name,
+				id
+			);
+
+			auto* pEntity = entitys_[id].get();
+			new_entitys.push_back(pEntity);
+
+			if (pEntity->add_component(
+				manager_->create_component<TransformComponent>()
+			))
+			{
+				return static_cast<T*>(pEntity);
+			}
+		}
+
+		return nullptr;
+	}
+
+	template<typename T>
+	T* EntityManager::create_ui_entity(
+		const std::string& name
+	)
+	{
+		const auto id = ++next_id;
+		auto entity = std::make_unique<T>(
+			id,
+			name
+		);
+
+		if (entitys_.try_emplace(
+			id,
+			std::move(entity)
+		).second)
+		{
+			entity_names.emplace(
+				name,
+				id
+			);
+
+			auto* pEntity = entitys_[id].get();
+			new_entitys.push_back(pEntity);
+
+			if (pEntity->add_component(
+				manager_->create_component<RectTransformComponent>()
+			))
+			{
+				return static_cast<T*>(pEntity);
+			}
+		}
+
+		return nullptr;
+	}
+
+
 }

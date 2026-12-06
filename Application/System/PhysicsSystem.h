@@ -81,11 +81,11 @@ namespace App
 
 				const auto velocityA = info.a_physics
 					? info.a_physics->get_linear_velocity()
-					: TransformItem::Vector3{};
+					: TransformComponent::Vector3{};
 
 				const auto velocityB = info.b_physics
 					? info.b_physics->get_linear_velocity()
-					: TransformItem::Vector3{};
+					: TransformComponent::Vector3{};
 
 				// 相対速度
 				const auto relative_velocity = velocityB - velocityA;
@@ -156,7 +156,7 @@ namespace App
 								dynamicA * dynamicB
 							);
 
-						TransformItem::Vector3 friction_impulse{};
+						TransformComponent::Vector3 friction_impulse{};
 
 						// 静止摩擦 or 動摩擦
 						if (HandyItems::Math::MathF::abs(jt)

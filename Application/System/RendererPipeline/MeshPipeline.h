@@ -343,21 +343,22 @@ namespace App
 		{
 			std::vector<
 				std::tuple<
-				MeshComponent*,
-				TransformComponent*
+				ITransformItem*,
+				MeshComponent*
 				>
 			> vec{};
 
 			for (auto& entity : entitys)
 			{
+				auto* renderer = entity->get_component<RendererComponent>();
 				auto* mesh = entity->get_component<MeshComponent>();
 				auto* transform = entity->get_component<TransformComponent>();
-				if (mesh && transform)
+				if (renderer && mesh && transform)
 				{
 					vec.push_back(
 						std::make_tuple(
-							mesh, 
-							transform
+							renderer->get_item(),
+							mesh
 						)
 					);
 				}
@@ -382,9 +383,10 @@ namespace App
 
 			for (auto& component : vec)
 			{
-				auto& [mesh, transform] = component;
+				auto& [item, mesh] = component;
 
-				transform->get_transform_item()->get_buffer()->get_current_instance()
+				auto transform = static_cast<TransformItem*>(item);
+				transform->get_buffer()->get_current_instance()
 					->set_constant_buffer(
 					1,
 					list

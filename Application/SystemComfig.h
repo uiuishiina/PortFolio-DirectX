@@ -8,6 +8,7 @@
 #include"System/ColliderSystem.h"
 #include"System/PhysicsSystem.h"
 #include"System/SceneManager.h"
+#include"System/TransformSystem.h"
 
 namespace App
 {
@@ -16,6 +17,15 @@ namespace App
 	struct SystemTraits<InputSystem> :
 		SystemDependency<
 		TypeList<EntityManager>,
+		TypeList<>,
+		TypeList<EntityManager>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<TransformSystem> :
+		SystemDependency<
+		TypeList<>,
 		TypeList<>,
 		TypeList<EntityManager>
 		>

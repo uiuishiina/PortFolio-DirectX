@@ -3,7 +3,7 @@
 #include"Component.h"
 #include<functional>
 #include<variant>
-#include"RendererComponent/TransformComponent.h"
+#include"../System/TransformSystem.h"
 
 #include"Bit/BitFlag.h"
 
@@ -23,15 +23,15 @@ namespace App
 	template<>
 	struct ColliderInfo<SphereCollider>
 	{
-		TransformItem::Transform transform_{};
+		TransformComponent::Transform transform_{};
 		float radius_{};
 	};
 
 	template<>
 	struct ColliderInfo<BoxCollider>
 	{
-		TransformItem::Transform transform_{};
-		TransformItem::Vector3 half_size{};
+		TransformComponent::Transform transform_{};
+		TransformComponent::Vector3 half_size{};
 	};
 
 	using ColliderVariant = std::variant<
@@ -66,8 +66,8 @@ namespace App
 		IColliderConponent* self_{};
 		IColliderConponent* other_{};
 
-		TransformItem::Vector3 normal_{};
-		TransformItem::Vector3 contact_point{};
+		TransformComponent::Vector3 normal_{};
+		TransformComponent::Vector3 contact_point{};
 
 		float penetration_depth{};
 	};
@@ -277,7 +277,7 @@ namespace App
 			};
 		}
 
-		TransformItem::Vector3 size_{ 1,1,1 };
+		TransformComponent::Vector3 size_{ 1,1,1 };
 
 	};
 
