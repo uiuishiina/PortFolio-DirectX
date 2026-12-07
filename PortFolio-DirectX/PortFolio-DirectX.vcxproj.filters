@@ -145,6 +145,18 @@
     <Filter Include="ヘッダー ファイル\Applicaton\System\CreateResourceFunc">
       <UniqueIdentifier>{abc89930-52e1-4d14-8d99-00d8bf1c1fc1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper">
+      <UniqueIdentifier>{6d2522ca-e783-4e27-ba83-5995d5b4b075}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include">
+      <UniqueIdentifier>{5a6bf74b-bf2c-4111-b54d-5130fa228061}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include\Custom">
+      <UniqueIdentifier>{31a14769-ed92-4d8a-96b1-8454d3c8c405}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include\Official">
+      <UniqueIdentifier>{b3e09466-5688-42c1-abbc-da28a41b8da5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Entry\Entry.cpp">
@@ -706,6 +718,45 @@
     </ClInclude>
     <ClInclude Include="..\Application\Component\TransformComponent.h">
       <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_barriers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_barriers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_check_feature_support.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_core.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_default.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_pipeline_state_stream.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_property_format_table.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_render_pass.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_resource_helpers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_root_signature.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_state_object.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
