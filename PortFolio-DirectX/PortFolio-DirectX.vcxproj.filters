@@ -775,31 +775,29 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <FxCompile Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantPixel.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ColorVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ConstantPixel.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
+    </CopyFileToFolders>
   </ItemGroup>
 </Project>
