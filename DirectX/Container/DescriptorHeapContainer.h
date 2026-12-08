@@ -46,7 +46,7 @@ namespace DirectX {
 		/// <summary>
 		/// ディスクリプターヒープ保存キー
 		/// </summary>
-		struct DescriptorHeapKeyEncodeKey : public HandyItems::container::handle::EncodedKey {};
+		struct DescriptorHeapEncodeKey : public HandyItems::container::handle::EncodedKey {};
 
 
 		/* ========== コンテナ ========== */
@@ -57,7 +57,7 @@ namespace DirectX {
 		class DescriptorHeapContainer : HandyItems::container::UniqueptrKeyMap
 			<
 			DescriptorHeapKey,
-			DescriptorHeapKeyEncodeKey,
+			DescriptorHeapEncodeKey,
 			ClassModule::DescriptorHeapAllocator
 			>
 		{

@@ -85,11 +85,6 @@ namespace DirectX {
 			D3D12_VERTEX_BUFFER_VIEW vertex_buffer_view{};
 
 			/// <summary>
-			/// バッファデータメモリサイズ
-			/// </summary>
-			UINT64 buffer_size{};
-
-			/// <summary>
 			/// バッファデータ型メモリサイズ
 			/// </summary>
 			UINT class_size{};

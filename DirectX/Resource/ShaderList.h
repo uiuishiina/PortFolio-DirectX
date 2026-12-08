@@ -71,6 +71,24 @@ namespace DirectX {
 				}
 			};
 
+			const UsingShader ConstantPixel{
+				"ConstantPixel",
+				{
+					L"../DirectX/Resource/HLSL/ConstantPixel.hlsl",
+					"main",
+					"ps_5_0"
+				}
+			};
+
+			const UsingShader UIVertex{
+				"UIVertex",
+				{
+					L"../DirectX/Resource/HLSL/UIVertex.hlsl",
+					"main",
+					"vs_5_0"
+				}
+			};
+
 		}
 	}
 

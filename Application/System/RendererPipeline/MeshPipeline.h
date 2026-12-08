@@ -6,6 +6,8 @@
 #include"../../../DirectX/ContainerContext.h"
 #include"../../../DirectX/Resource/ShaderList.h"
 #include"../../../DirectX/Resource/PiplineStateList.h"
+
+#include"../CreateResourceFunc/CreateStaticConstantBufferFunc.h"
 #include"../DebugSystem.h"
 
 namespace App
@@ -174,7 +176,21 @@ namespace App
 
 	class RectTransformMeshPipeline final : public MeshRedererPipelineBase
 	{
+		struct ScreenData
+		{
+			HandyItems::Math::Float2 screen_size = { 1280,720 };
+		};
 	public:
+
+		std::vector<CreateResourceFunc> get_resource_order() override
+		{
+			auto func = CreateStaticConstnatBufferFunc::create_static_constant_buffer_func(
+				"ScreenData",
+				ScreenData{}
+			);
+
+			return { func };
+		}
 
 		bool init_pipeline(
 			DirectX::CoreContext* core,
@@ -182,8 +198,19 @@ namespace App
 			DebugSystem* debug
 		) override
 		{
-			const auto& vertex = DirectX::Resource::Shaders::ColorVertex;
-			const auto& pixel = DirectX::Resource::Shaders::ColorPixel;
+			
+			auto* data = container->static_resource_container.get_static_resource(
+				DirectX::Container::StaticResourceKey("ScreenData")
+			);
+			if (!data)
+			{
+				return false;
+			}
+
+			screen_data = dynamic_cast<CreateStaticConstnatBufferFunc::StaitcConstantBuffer<ScreenData>*>(data);
+
+			const auto& vertex = DirectX::Resource::Shaders::UIVertex;
+			const auto& pixel = DirectX::Resource::Shaders::ConstantPixel;
 
 			MeshRedererPipelineBase::pipelineRef ref{ core ,container ,debug };
 
@@ -193,7 +220,7 @@ namespace App
 			}
 
 			//	既存定義を活用
-			const auto& root_desc = DirectX::Resource::RootSignatures::Color;
+			const auto& root_desc = DirectX::Resource::RootSignatures::UI;
 
 			if (!create_root(ref, root_desc))
 			{
@@ -205,7 +232,7 @@ namespace App
 			);
 
 			//	既存定義を活用
-			const auto& pipline_desc = DirectX::Resource::PiplineStates::Color;
+			const auto& pipline_desc = DirectX::Resource::PiplineStates::UI;
 
 			if (!create_pipline(ref, pipline_desc))
 			{
@@ -242,7 +269,7 @@ namespace App
 		{
 			std::vector<
 				std::tuple<
-				ITransformItem*,
+				RendererComponent*,
 				MeshComponent*
 				>
 			> vec{};
@@ -256,7 +283,7 @@ namespace App
 				{
 					vec.push_back(
 						std::make_tuple(
-							renderer->get_item(),
+							renderer,
 							mesh
 						)
 					);
@@ -268,17 +295,40 @@ namespace App
 				return;
 			}
 
-			list_->get()->SetGraphicsRootSignature(root_->get());
+			auto* list = list_->get();
 
-			list_->get()->SetPipelineState(pipeline_->get());
+			list->SetGraphicsRootSignature(root_->get());
 
-			camera->set_view_port(list_->get());
-			
-			for (auto& [item, mesh] : vec)
+			list->SetPipelineState(pipeline_->get());
+
+			camera->set_view_port(list);
+
+			screen_data->set_constant_buffer(
+				1,
+				list
+			);
+			/*
+				セットするレジスター番号は、統一ではなく
+				詰めて指定する必要があることが分かった
+			*/
+			for (auto& [renderer, mesh] : vec)
 			{
-				mesh->get_mesh()->draw(list_->get());
+				auto data = renderer->get_buffer();
+				data->get_current_instance()->set_constant_buffer(
+					0,
+					list
+				);
+				auto rect_item = static_cast<RectTransformItem*>(renderer->get_transform_item());
+				rect_item->get_buffer()->get_current_instance()->set_constant_buffer(
+					2,
+					list
+				);
+				mesh->get_mesh()->draw(list);
 			}
 		}
+
+	private:
+		CreateStaticConstnatBufferFunc::StaitcConstantBuffer<ScreenData>* screen_data{};
 
 	};
 
@@ -296,7 +346,7 @@ namespace App
 		{
 
 			const auto& vertex = DirectX::Resource::Shaders::ConstantVertex;
-			const auto& pixel = DirectX::Resource::Shaders::ColorPixel;
+			const auto& pixel = DirectX::Resource::Shaders::ConstantPixel;
 
 			MeshRedererPipelineBase::pipelineRef ref{ core ,container ,debug };
 
@@ -355,7 +405,7 @@ namespace App
 		{
 			std::vector<
 				std::tuple<
-				ITransformItem*,
+				RendererComponent*,
 				MeshComponent*
 				>
 			> vec{};
@@ -369,7 +419,7 @@ namespace App
 				{
 					vec.push_back(
 						std::make_tuple(
-							renderer->get_item(),
+							renderer,
 							mesh
 						)
 					);
@@ -395,12 +445,17 @@ namespace App
 
 			for (auto& component : vec)
 			{
-				auto& [item, mesh] = component;
+				auto& [renderer, mesh] = component;
 
-				auto transform = static_cast<TransformItem*>(item);
-				transform->get_buffer()->get_current_instance()
-					->set_constant_buffer(
+				auto transform_item = static_cast<TransformItem*>(renderer->get_transform_item());
+				transform_item->get_buffer()->get_current_instance()->set_constant_buffer(
 					1,
+					list
+				);
+
+				auto data = renderer->get_buffer();
+				data->get_current_instance()->set_constant_buffer(
+					2,
 					list
 				);
 				mesh->get_mesh()->draw(list);

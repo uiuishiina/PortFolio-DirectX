@@ -36,16 +36,16 @@ namespace App
             D3D12_VIEWPORT viewport{};
             viewport.TopLeftX = 0;
             viewport.TopLeftY = 0;
-            viewport.Width = width;
-            viewport.Height = height;
+            viewport.Width = (float)width;
+            viewport.Height = (float)height;
             viewport.MinDepth = 0;
             viewport.MaxDepth = 1;
 
             D3D12_RECT scissorRect{};
             scissorRect.left = 0;
             scissorRect.top = 0;
-            scissorRect.right = width;
-            scissorRect.bottom = height;
+            scissorRect.right = (long)width;
+            scissorRect.bottom = (long)height;
 
             renderer->add_resource_func(
                 CreateCameraFunc::create_camera_func(
@@ -57,23 +57,22 @@ namespace App
 
             struct NormalVector {
                 float pos[3] = {};
-                float color[4] = { 0.8f,  0.8f,  0.8f,  1.0f };
             };
 
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "PlayerMesh",
                     CreateMeshFunc::MeshDesc<NormalVector>
-            {
-                .vertex_ = {
-                    { { -1.0f,	-1.0f,	1.0f },{ 1,  0,  0,  1 } },
-                    { { 0,	 1.0f,	1.0f },{ 0,  1,  0,  1 } },
-                    { { 1.0f,	-1.0f,	1.0f },{ 0,  0,  1,  1 } }
-                },
-                    .index_ = {
-                                0,1,2
+                {
+                    .vertex_ = {
+                        {   -1.0f,	-1.0f,	1.0f },
+                        {       0,	 1.0f,	1.0f },
+                        {    1.0f,	-1.0f,	1.0f }
+                    },
+                        .index_ = {
+                                    0,1,2
+                    }
                 }
-            }
                 )
             );
 
@@ -83,16 +82,16 @@ namespace App
                     CreateMeshFunc::MeshDesc<NormalVector>
             {
                 .vertex_ = {
-                    { { -1.0f,	-1.0f,	-1.0f } },
-                    { { -1.0f,	 1.0f,	-1.0f } },
-                    { { 1.0f,	 1.0f,	-1.0f } },
-                    { { 1.0f,	-1.0f,	-1.0f } },
+                     { -1.0f,	-1.0f,	-1.0f } ,
+                     { -1.0f,	 1.0f,	-1.0f } ,
+                     { 1.0f,	 1.0f,	-1.0f } ,
+                     { 1.0f,	-1.0f,	-1.0f } ,
 
-                    { { -1.0f,	-1.0f,	 1.0f } },
-                    { { -1.0f,	 1.0f,	 1.0f } },
+                     { -1.0f,	-1.0f,	 1.0f } ,
+                     { -1.0f,	 1.0f,	 1.0f } ,
 
-                    { { 1.0f,	-1.0f,	 1.0f } },
-                    { { 1.0f,	 1.0f,	 1.0f } }
+                     { 1.0f,	-1.0f,	 1.0f } ,
+                     { 1.0f,	 1.0f,	 1.0f } 
                 },
                     .index_ = {
                             0,1,2,0,2,3,	//正面
@@ -108,23 +107,24 @@ namespace App
 
             struct IconVector {
                 float pos[3] = {};
-                float color[4] = { 0.8f,  0.8f,  0.8f,  1.0f };
             };
 
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "IconMesh",
                     CreateMeshFunc::MeshDesc<IconVector>
-            {
-                .vertex_ = {
-                    { { -1.0f,	-1.0f,	1.0f },{ 1,  0,  0,  1 } },
-                    { {     0,	 1.0f,	1.0f },{ 0,  1,  0,  1 } },
-                    { { 1.0f,	-1.0f,	1.0f },{ 0,  0,  1,  1 } }
-                },
+                {
+                    .vertex_ = {
+                        {   -1.0f,	-1.0f,	0.0f },
+                        {   -1.0f,	 1.0f,	0.0f },
+                        {    1.0f,	 1.0f,	0.0f },
+                        {    1.0f,	-1.0f,	0.0f }
+                    },
                     .index_ = {
-                                0,1,2
+                        0,1,2,
+                        0,2,3
+                    }
                 }
-            }
                 )
             );
 
@@ -175,6 +175,10 @@ namespace App
                 player->add_component(
                     system->create_component<SphereCollider>(player)
                 );
+
+                auto* renderer = player->get_component<RendererComponent>();
+                renderer->get_data().color_ = { 1,0,0,1 };
+
                 auto* transform = player->get_component<TransformComponent>();
                 transform->get_transform().translate_world(
                     { 0,0,5 }
@@ -204,7 +208,7 @@ namespace App
 
                 camera_component->get_camera()->set_view_matrix(look);
 
-                transform.set_parent(player->get_component<TransformComponent>()->get_transform());
+                //transform.set_parent(player->get_component<TransformComponent>()->get_transform());
 
             }
 
@@ -218,6 +222,9 @@ namespace App
                 floar->add_component(
                     system->create_component<BoxCollider>(floar)
                 );
+
+                auto* renderer = floar->get_component<RendererComponent>();
+                renderer->get_data().color_ = { 0,0.9f,0.3f,1 };
 
                 auto* transform = floar->get_component<TransformComponent>();
                 transform->get_transform().translate_world(
@@ -249,6 +256,18 @@ namespace App
                 icon->add_component(
                     system->create_component<MeshComponent>("IconMesh")
                 );
+
+                auto* renderer = icon->get_component<RendererComponent>();
+                renderer->get_data().color_ = { 0.5f,0.5f,1.0f,1 };
+
+                auto* rect = icon->get_component<RectTransformComponent>();
+                rect->get_transform().size_ = {
+                    400,100
+                };
+                rect->get_transform().position_ = {
+                    -800,600
+                };
+
             }
 
             system->get_system<SceneManager>()->add_dont_destroy(

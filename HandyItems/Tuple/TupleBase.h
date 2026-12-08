@@ -26,7 +26,7 @@ namespace HandyItems {
 			/// <returns>取得した値</returns>InputKeyBoard
 			template<typename T>
 			[[nodiscard]] T& get_value() noexcept {
-				return std::get<T>(data_);
+				return std::get<T>(buffer_);
 			}
 
 			/// <summary>
@@ -36,7 +36,7 @@ namespace HandyItems {
 			/// <returns>取得した値</returns>
 			template<typename T>
 			[[nodiscard]] const T& get_value()const noexcept {
-				return std::get<T>(data_);
+				return std::get<T>(buffer_);
 			}
 
 			/// <summary>
@@ -46,7 +46,7 @@ namespace HandyItems {
 			/// <returns>取得した値</returns>
 			template<typename T>
 			[[nodiscard]] T get_value_copy() {
-				return std::get<T>(data_);
+				return std::get<T>(buffer_);
 			}
 
 		private:
@@ -54,7 +54,7 @@ namespace HandyItems {
 			/// <summary>
 			/// タプル変数
 			/// </summary>
-			std::tuple<Args...> data_;
+			std::tuple<Args...> buffer_;
 
 		};
 	}

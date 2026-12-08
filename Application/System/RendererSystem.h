@@ -23,18 +23,29 @@ namespace DirectX {
 
 namespace App
 {
+
+	struct RendererData final
+	{
+		using Float4 = HandyItems::Math::Float4;
+
+		Float4 color_ = { 1,1,1,1 };
+	};
+
 	class RendererComponent final : public IComponent
 	{
 	public:
+		using RendererBuffer = DirectX::ClassModule::DescriptorGroup::ConstantBufferGroup<RendererData>;
 
 		explicit RendererComponent(
 			const ComponentUniqueID& id,
 			RemoveFunc func,
 			Entity* entity,
-			ITransformItem* item
+			ITransformItem* item,
+			RendererBuffer* data
 		) :
 			entity_{ entity },
 			item_{ item },
+			buffer_{ data },
 			IComponent{ id,func }
 		{}
 
@@ -43,14 +54,34 @@ namespace App
 			return entity_;
 		}
 
-		ITransformItem* get_item() const noexcept
+		ITransformItem* get_transform_item() const noexcept
 		{
 			return item_;
 		}
 
+		RendererBuffer* get_buffer() const noexcept
+		{
+			return buffer_;
+		}
+
+		RendererData& get_data()
+		{
+			return data_;
+		}
+
+		const RendererData& get_data() const
+		{
+			return data_;
+		}
+
+		void update();
+
 	private:
+		RendererData data_{};
+
 		Entity* entity_{};
 		ITransformItem* item_{};
+		RendererBuffer* buffer_{};
 	};
 	
 	class RendererSystem final : public ISystem
@@ -136,11 +167,19 @@ namespace App
 					return nullptr;
 				}
 
+				auto data = create_data();
+				if (!data)
+				{
+					return nullptr;
+				}
+
 				auto* pItem = item.get();
+				auto* pData = data.get();
 
 				auto component = target_components.create_component(
 					entity,
 					pItem,
+					pData,
 					std::forward<Args>(args)...
 
 				);
@@ -149,6 +188,10 @@ namespace App
 					transforms_.emplace(
 						component->get_unique_id(),
 						std::move(item)
+					);
+					datas_.emplace(
+						component->get_unique_id(),
+						std::move(data)
 					);
 				}
 
@@ -169,11 +212,19 @@ namespace App
 					return nullptr;
 				}
 
+				auto data = create_data();
+				if (!data)
+				{
+					return nullptr;
+				}
+
 				auto* pItem = item.get();
+				auto* pData = data.get();
 
 				auto component = target_components.create_component(
 					entity,
 					pItem,
+					pData,
 					std::forward<Args>(args)...
 				);
 				if (component)
@@ -181,6 +232,10 @@ namespace App
 					transforms_.emplace(
 						component->get_unique_id(),
 						std::move(item)
+					);
+					datas_.emplace(
+						component->get_unique_id(),
+						std::move(data)
 					);
 				}
 
@@ -233,6 +288,8 @@ namespace App
 			return vec;
 		}
 
+		std::unique_ptr<RendererComponent::RendererBuffer> create_data();
+
 		EntityManager* entity_{};
 		WindowsSystem* main_window{};
 		DebugSystem* debug_{};
@@ -253,10 +310,15 @@ namespace App
 				{
 					transforms_.erase(id);
 				}
+				if (datas_.contains(id))
+				{
+					datas_.erase(id);
+				}
 			}
 		};
 
 		std::unordered_map<ComponentUniqueID, std::unique_ptr<ITransformItem>> transforms_{};
+		std::unordered_map<ComponentUniqueID, std::unique_ptr<RendererComponent::RendererBuffer>> datas_{};
 		
 		ComponentManager<MeshComponent> mesh_components{};
 

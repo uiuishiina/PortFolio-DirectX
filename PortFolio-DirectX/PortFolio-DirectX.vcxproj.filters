@@ -157,6 +157,9 @@
     <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include\Official">
       <UniqueIdentifier>{b3e09466-5688-42c1-abbc-da28a41b8da5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダー ファイル\DirectX\ClassModule\StaticDescriptor">
+      <UniqueIdentifier>{038accf4-93ce-4c3a-878b-6eb37b51ff16}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Entry\Entry.cpp">
@@ -758,6 +761,18 @@
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_state_object.h">
       <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
     </ClInclude>
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticConstantBuffer.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassObject\GPUResource</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticConstantBufferResource.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassModule\StaticDescriptor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateStaticConstantBufferFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\Container\StaticResourceContainer.h">
+      <Filter>ヘッダー ファイル\DirectX\Container</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
@@ -778,6 +793,12 @@
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
     </FxCompile>
     <FxCompile Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </FxCompile>
+    <FxCompile Include="..\DirectX\Resource\HLSL\ConstantPixel.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </FxCompile>
+    <FxCompile Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
     </FxCompile>
   </ItemGroup>

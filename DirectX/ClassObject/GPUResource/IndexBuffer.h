@@ -84,11 +84,6 @@ namespace DirectX {
 			D3D12_INDEX_BUFFER_VIEW	index_buffer_view{};
 
 			/// <summary>
-			/// バッファデータメモリサイズ
-			/// </summary>
-			UINT64 buffer_size{};
-
-			/// <summary>
 			/// インデックスバッファビューフォーマット\
 			/// </summary>
 			DXGI_FORMAT format_{};

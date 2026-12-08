@@ -41,6 +41,28 @@ cbuffer ObjectTransform : register(b1)
     row_major matrix obj_transform;
 };
 
+cbuffer RendererData : register(b2)
+{
+    float4 color_;
+};
+
+cbuffer ScreenData : register(b3)
+{
+    float2 screen_size;
+};
+
+cbuffer UITransform : register(b4)
+{
+    float2 position_;
+    float2 size_;
+
+    float2 pivot_;
+    float rotation_;
+    
+    
+    float padding;
+};
+
 /*
     Pixel
 */

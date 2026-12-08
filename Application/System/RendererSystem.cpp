@@ -276,7 +276,7 @@ namespace App
 			{
 				{ 0, 1, 0, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, D3D12_DESCRIPTOR_HEAP_FLAG_NONE },
 				{ 0, 1, 0, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, D3D12_DESCRIPTOR_HEAP_FLAG_NONE },
-				{ 0, 0, 20, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE }
+				{ 10, 0, 20, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE }
 			}
 		))
 		{
@@ -298,6 +298,15 @@ namespace App
 		//	コマンドリストリセット
 		core_context->graphic_list.reset_list(allocator.get());
 
+		for (auto& pipeline : pipelines_)
+		{
+			auto func_vec = pipeline->get_resource_order();
+			for (auto& func : func_vec)
+			{
+				create_resource_func.push_back(func);
+			}
+		}
+
 		//	リソース初期化
 		if (!create_resource_func.empty())
 		{
@@ -313,14 +322,24 @@ namespace App
 		}
 
 		//	ここでpipeline初期化
-		for (auto& pipeline : pipelines_)
-		{
-			pipeline->init_pipeline(
-				core_context.get(),
-				container_context.get(),
-				debug_
-			);
-		}
+		pipelines_.erase(
+			std::remove_if(
+				pipelines_.begin(),
+				pipelines_.end(),
+				[&](auto& pipeline)
+				{
+					return !pipeline->init_pipeline(
+						core_context.get(),
+						container_context.get(),
+						debug_
+					);
+				}
+			),
+			pipelines_.end()
+		);
+
+
+		
 
 		//	コマンドリストをクローズ
 		core_context->graphic_list->Close();
@@ -341,9 +360,9 @@ namespace App
 		core_context->back_buffer_index->update_index();
 		core_context->frame_resource_index->update_index();
 		{
-			for (auto& [id,item] : transforms_)
+			for (auto& component : target_components.get_components())
 			{
-				item->update_buffer();
+				component->update();
 			}
 		}
 		{
@@ -518,6 +537,26 @@ namespace App
 		return component;
 	}
 
+	std::unique_ptr<RendererComponent::RendererBuffer> RendererSystem::create_data()
+	{
+		auto data = std::make_unique<RendererComponent::RendererBuffer>();
+
+		const auto hr = data->create_constant_buffer_group(
+			core_context->device_.get(),
+			container_context->heap_container.get_heap_allocator(
+				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
+			),
+			core_context->frame_resource_index.get(),
+			RendererData{}
+		);
+		if (FAILED(hr))
+		{
+			return nullptr;
+		}
+
+		return data;
+	}
+
 	TransformItem::TransformItem(
 		TransformComponent* component
 	) :
@@ -533,7 +572,7 @@ namespace App
 		DirectX::ContainerContext* container
 	)
 	{
-		const auto transform = component_->get_transform();
+		const auto& transform = component_->get_transform();
 
 		const auto hr = buffer_->create_constant_buffer_group(
 			core->device_.get(),
@@ -623,6 +662,12 @@ namespace App
 		);
 
 		--dirty_size;
+	}
+
+	void RendererComponent::update()
+	{
+		item_->update_buffer();
+		buffer_->update_buffer(data_);
 	}
 
 }

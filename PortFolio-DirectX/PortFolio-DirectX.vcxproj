@@ -62,6 +62,7 @@
     <ClInclude Include="..\Application\System\CreateResourceFunc\CompileShaderFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateCameraFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateMeshFunc.h" />
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateStaticConstantBufferFunc.h" />
     <ClInclude Include="..\Application\System\DebugSystem.h" />
     <ClInclude Include="..\Application\System\Entity.h" />
     <ClInclude Include="..\Application\System\InputSystem.h" />
@@ -94,6 +95,7 @@
     <ClInclude Include="..\DirectX\ClassModule\FrameContext.h" />
     <ClInclude Include="..\DirectX\ClassModule\FrameResource.h" />
     <ClInclude Include="..\DirectX\ClassModule\FrameResourceIndex.h" />
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticConstantBufferResource.h" />
     <ClInclude Include="..\DirectX\ClassModule\UploadResources.h" />
     <ClInclude Include="..\DirectX\ClassObject\CommandAllocator.h" />
     <ClInclude Include="..\DirectX\ClassObject\CommandList.h" />
@@ -109,6 +111,7 @@
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\RenderTarget.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\RenderTarget\BackBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\ResourceBarrier.h" />
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticConstantBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticResourceBase.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\UploadResourceBase.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\VertexBuffer.h" />
@@ -124,6 +127,7 @@
     <ClInclude Include="..\DirectX\Container\PiplineStateContainer.h" />
     <ClInclude Include="..\DirectX\Container\RootSignatureContainer.h" />
     <ClInclude Include="..\DirectX\Container\ShaderContainer.h" />
+    <ClInclude Include="..\DirectX\Container\StaticResourceContainer.h" />
     <ClInclude Include="..\DirectX\CoreContext.h" />
     <ClInclude Include="..\DirectX\DirectXContext.h" />
     <ClInclude Include="..\DirectX\DirectXEnder.h" />
@@ -242,6 +246,13 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </FxCompile>
+    <FxCompile Include="..\DirectX\Resource\HLSL\ConstantPixel.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
     <FxCompile Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
@@ -265,6 +276,13 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </FxCompile>
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -305,11 +323,9 @@
   <PropertyGroup>
     <D3DX12_COMPAT_MODE>AUTO</D3DX12_COMPAT_MODE>
   </PropertyGroup>
-
   <ImportGroup Label="PropertySheets">
     <Import Project="$(ProjectDir)..\My-d3dx12-helper\msbuild\Helper.Props" />
   </ImportGroup>
-
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <ImportGroup Label="Shared">
