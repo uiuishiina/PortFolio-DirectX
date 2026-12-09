@@ -96,11 +96,13 @@ namespace App
 		RendererSystem();
 		~RendererSystem();
 
-		template<typename pipeline>
-		void add_pipeline()
+		template<typename pipeline,typename... Args>
+		void add_pipeline(
+			Args&&... args
+		)
 		{
 			pipelines_.push_back(
-				std::make_unique<pipeline>()
+				std::make_unique<pipeline>(std::forward<Args>(args)...)
 			);
 		}
 

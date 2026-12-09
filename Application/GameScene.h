@@ -65,12 +65,19 @@ namespace App
                     CreateMeshFunc::MeshDesc<NormalVector>
                 {
                     .vertex_ = {
+                        {   -1.0f,	-1.0f,	-1.0f },
+                        {       0,	 1.0f,	0.0f },
+                        {    1.0f,	-1.0f,  -1.0f },
                         {   -1.0f,	-1.0f,	1.0f },
-                        {       0,	 1.0f,	1.0f },
-                        {    1.0f,	-1.0f,	1.0f }
+                        {    1.0f,	-1.0f,  1.0f }
                     },
-                        .index_ = {
-                                    0,1,2
+                    .index_ = {
+                        0,1,2,
+                        3,1,0,
+                        4,1,3,
+                        2,1,4,
+                        2,4,0,
+                        0,4,3
                     }
                 }
                 )
@@ -111,7 +118,7 @@ namespace App
 
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
-                    "IconMesh",
+                    "UISquare",
                     CreateMeshFunc::MeshDesc<IconVector>
                 {
                     .vertex_ = {
@@ -142,13 +149,15 @@ namespace App
             auto* player = entity->create_entity<Player>("Player");
             auto* camera = entity->create_entity("Camera");
             auto* floar = entity->create_entity("Floar");
-            auto* icon = entity->create_ui_entity("Icon");
+            auto* hpbar = entity->create_ui_entity("HPBar");
+            auto* menu = entity->create_ui_entity("Menu");
 
             if (
                 !player ||
                 !camera ||
                 !floar  ||
-                !icon
+                !hpbar  ||
+                !menu
                 )
             {
                 return false;
@@ -157,7 +166,8 @@ namespace App
             add_erase_entity(player);
             add_erase_entity(camera);
             add_erase_entity(floar);
-            add_erase_entity(icon);
+            add_erase_entity(hpbar);
+            add_erase_entity(menu);
 
             if (player->add_component(
                 system->create_component<RendererComponent>(player)
@@ -204,11 +214,11 @@ namespace App
 
                 auto& transform = camera_component->get_camera()->get_camera_transform();
 
-                auto look = HandyItems::Math::MathF::look_at({ 0,6,-10 }, { 0,0,5 }, { 0,1,0 });
+                auto look = HandyItems::Math::MathF::look_at({ 0,6,-20 }, { 0,0,5 }, { 0,1,0 });
 
                 camera_component->get_camera()->set_view_matrix(look);
 
-                //transform.set_parent(player->get_component<TransformComponent>()->get_transform());
+                transform.set_parent(player->get_component<TransformComponent>()->get_transform());
 
             }
 
@@ -242,32 +252,51 @@ namespace App
 
                     if (info.other_->get_entity()->get_name() == "Player")
                     {
-                        //system->get_system<EntityManager>()->delete_entity(floar->get_id());
+                        system->get_system<EntityManager>()->delete_entity(floar->get_id());
                         system->get_system<SceneManager>()->register_load_scene("Game2Scene");
                     }
                 };
 
             }
 
-            if (icon->add_component(
-                system->create_component<RendererComponent>(icon)
+            if (hpbar->add_component(
+                system->create_component<RendererComponent>(hpbar)
             ))
             {
-                icon->add_component(
-                    system->create_component<MeshComponent>("IconMesh")
+                hpbar->add_component(
+                    system->create_component<MeshComponent>("UISquare")
                 );
 
-                auto* renderer = icon->get_component<RendererComponent>();
+                auto* renderer = hpbar->get_component<RendererComponent>();
                 renderer->get_data().color_ = { 0.5f,0.5f,1.0f,1 };
 
-                auto* rect = icon->get_component<RectTransformComponent>();
+                auto* rect = hpbar->get_component<RectTransformComponent>();
                 rect->get_transform().size_ = {
                     400,100
                 };
                 rect->get_transform().position_ = {
                     -800,600
                 };
+            }
 
+            if (menu->add_component(
+                system->create_component<RendererComponent>(menu)
+            ))
+            {
+                menu->add_component(
+                    system->create_component<MeshComponent>("UISquare")
+                );
+
+                auto* renderer = menu->get_component<RendererComponent>();
+                renderer->get_data().color_ = { 0.8f,0.2f,0.8f,1 };
+
+                auto* rect = menu->get_component<RectTransformComponent>();
+                rect->get_transform().size_ = {
+                    200,150
+                };
+                rect->get_transform().position_ = {
+                    1030,-520
+                };
             }
 
             system->get_system<SceneManager>()->add_dont_destroy(

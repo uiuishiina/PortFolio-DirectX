@@ -176,17 +176,24 @@ namespace App
 
 	class RectTransformMeshPipeline final : public MeshRedererPipelineBase
 	{
+	public:
 		struct ScreenData
 		{
 			HandyItems::Math::Float2 screen_size = { 1280,720 };
 		};
-	public:
+
+		explicit RectTransformMeshPipeline(
+			const ScreenData& data
+		) :
+			data_{ data }
+		{
+		}
 
 		std::vector<CreateResourceFunc> get_resource_order() override
 		{
 			auto func = CreateStaticConstnatBufferFunc::create_static_constant_buffer_func(
 				"ScreenData",
-				ScreenData{}
+				data_
 			);
 
 			return { func };
@@ -328,6 +335,8 @@ namespace App
 		}
 
 	private:
+
+		ScreenData data_{};
 		CreateStaticConstnatBufferFunc::StaitcConstantBuffer<ScreenData>* screen_data{};
 
 	};
