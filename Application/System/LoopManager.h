@@ -151,7 +151,6 @@ namespace App
 					clock->update_clock();
 					const auto& delta_time = clock->get_delta_time();
 
-					debug->debug_log(delta_time);
 					loop_time += delta_time;
 					clock->wait_fixed_to_skip(5);
 
