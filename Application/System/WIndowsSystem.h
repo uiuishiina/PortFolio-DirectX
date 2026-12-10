@@ -127,6 +127,11 @@ namespace App
 			return is_focus;
 		}
 
+		bool get_window_moving() const noexcept
+		{
+			return is_moving;
+		}
+
 		bool is_window_closed() const noexcept
 		{
 			return is_closed;
@@ -152,6 +157,8 @@ namespace App
 		/// ウィンドウフォーカスフラグ
 		/// </summary>
 		bool is_focus = true;
+
+		bool is_moving = false;
 
 		/// <summary>
 		/// ウィンドウ破棄フラグ

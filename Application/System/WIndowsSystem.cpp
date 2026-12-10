@@ -219,6 +219,14 @@ namespace App
             is_focus = false;
             break;
         }
+        case EVENT_SYSTEM_MOVESIZESTART: {
+            is_moving = true;
+            break;
+        }
+        case EVENT_SYSTEM_MOVESIZEEND: {
+            is_moving = false;
+            break;
+        }
         default:
             break;
         }

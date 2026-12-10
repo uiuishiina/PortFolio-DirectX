@@ -332,7 +332,7 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
-    <D3DX12_COMPAT_MODE>Custom</D3DX12_COMPAT_MODE>
+    <D3DX12_COMPAT_MODE>AUTO</D3DX12_COMPAT_MODE>
   </PropertyGroup>
   <ImportGroup Label="PropertySheets">
     <Import Project="$(ProjectDir)..\My-d3dx12-helper\msbuild\Helper.Props" />

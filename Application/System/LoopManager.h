@@ -169,7 +169,7 @@ namespace App
 					}
 				}
 
-				if (foucs_) {
+				if (foucs_ && !window->get_window_moving()) {
 					system_->update_system();
 				}
 

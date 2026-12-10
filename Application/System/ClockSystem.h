@@ -28,7 +28,8 @@ namespace App
 			uint32_t fps
 		):
 			fps_{ fps },
-			period_{ Milliseconds{ 1000 / fps } }
+			period_{ Milliseconds{ 1000 / fps } },
+			max_delta_time{ period_ * 2 }
 		{
 			assert(fps && "ApplicationClock fps must not be zero");
 			ISystem::name_ = "ClockSystem";
@@ -64,6 +65,10 @@ namespace App
 			const auto now = get_now();
 
 			delta_time = std::chrono::duration_cast<Milliseconds>(now - last_time);
+			if (delta_time > max_delta_time)
+			{
+				delta_time = max_delta_time;
+			}
 
 			last_time = now;
 
@@ -163,6 +168,8 @@ namespace App
 		TimePoint last_time{};
 
 		uint32_t fps_count{};
+
+		Milliseconds max_delta_time{};
 
 		const std::chrono::steady_clock::time_point get_now() {
 			return std::chrono::steady_clock::now();
