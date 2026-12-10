@@ -134,17 +134,6 @@
     <ClInclude Include="..\DirectX\DirectXInitializer.h" />
     <ClInclude Include="..\DirectX\DirectXRenderer.h" />
     <ClInclude Include="..\DirectX\DirectXUpdater.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_barriers.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_check_feature_support.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_core.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_default.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_pipeline_state_stream.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_property_format_table.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_render_pass.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_resource_helpers.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_root_signature.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_state_object.h" />
     <ClInclude Include="..\DirectX\Helpers\CameraObjectPathDesc.h" />
     <ClInclude Include="..\DirectX\Helpers\CommandPathDesc.h" />
     <ClInclude Include="..\DirectX\Helpers\DescriptorHeapHandles.h" />
@@ -212,6 +201,7 @@
     <ClInclude Include="..\HandyItems\Tuple\TupleBase.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_barriers.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_core.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_barriers.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_check_feature_support.h" />
@@ -426,7 +416,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <SupportJustMyCode>true</SupportJustMyCode>
     </ClCompile>
     <Link>

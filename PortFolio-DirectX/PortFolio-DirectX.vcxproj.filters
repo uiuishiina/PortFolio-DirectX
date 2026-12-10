@@ -106,9 +106,6 @@
     <Filter Include="ヘッダー ファイル\DirectX\Resource">
       <UniqueIdentifier>{812a1238-c8cd-4573-9fae-7880e5103545}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\DirectX\External">
-      <UniqueIdentifier>{108ddf68-b8a5-404c-b634-03b4099f6212}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ヘッダー ファイル\DirectX\Helpers">
       <UniqueIdentifier>{942db7c8-f3c9-4ab7-8dc8-a6ad1bae79f7}</UniqueIdentifier>
     </Filter>
@@ -431,39 +428,6 @@
     <ClInclude Include="..\DirectX\ClassObject\RootSignature.h">
       <Filter>ヘッダー ファイル\DirectX\ClassObject</Filter>
     </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_barriers.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_check_feature_support.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_core.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_default.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_pipeline_state_stream.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_property_format_table.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_render_pass.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_resource_helpers.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_root_signature.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_state_object.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
     <ClInclude Include="..\DirectX\Helpers\RootSignatureHelper.h">
       <Filter>ヘッダー ファイル\DirectX\Helpers</Filter>
     </ClInclude>
@@ -772,6 +736,9 @@
     </ClInclude>
     <ClInclude Include="..\DirectX\Container\StaticResourceContainer.h">
       <Filter>ヘッダー ファイル\DirectX\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_core.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

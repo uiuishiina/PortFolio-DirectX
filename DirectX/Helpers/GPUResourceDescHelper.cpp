@@ -2,7 +2,7 @@
 /* ========== Includeファイル ========== */
 
 #include"GPUResourceDescHelper.h"
-#include"../External/d3dx12.h"
+#include<d3dx12.h>
 
 using namespace DirectX::Helper;
 
