@@ -202,6 +202,7 @@
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_barriers.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_core.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_resource_helpers.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_barriers.h" />
     <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_check_feature_support.h" />
@@ -331,7 +332,7 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
-    <D3DX12_COMPAT_MODE>AUTO</D3DX12_COMPAT_MODE>
+    <D3DX12_COMPAT_MODE>Custom</D3DX12_COMPAT_MODE>
   </PropertyGroup>
   <ImportGroup Label="PropertySheets">
     <Import Project="$(ProjectDir)..\My-d3dx12-helper\msbuild\Helper.Props" />
@@ -395,7 +396,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <SupportJustMyCode>true</SupportJustMyCode>
     </ClCompile>
     <Link>

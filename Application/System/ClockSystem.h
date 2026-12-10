@@ -52,6 +52,15 @@ namespace App
 
 		void update_system() override
 		{
+		}
+
+		void update_clock()
+		{
+			/*
+				update_systemがWindowFoucsが切れているタイミングで呼ばれないと
+				delta_timeがとても大きくなるため、いったん切り離し
+			*/
+
 			const auto now = get_now();
 
 			delta_time = std::chrono::duration_cast<Milliseconds>(now - last_time);

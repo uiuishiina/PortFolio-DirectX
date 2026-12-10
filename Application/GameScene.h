@@ -218,7 +218,7 @@ namespace App
 
                 camera_component->get_camera()->set_view_matrix(look);
 
-                transform.set_parent(player->get_component<TransformComponent>()->get_transform());
+                //transform.set_parent(player->get_component<TransformComponent>()->get_transform());
 
             }
 
