@@ -7,6 +7,53 @@
 
 namespace App
 {
+    struct NormalVector {
+        float pos[3] = {};
+    };
+
+    CreateMeshFunc::MeshDesc<NormalVector> CreateSphere(float radius, int slices, int stacks)
+    {
+        CreateMeshFunc::MeshDesc<NormalVector> mesh{};
+
+        const float PI = HandyItems::Math::MathF::PI;
+
+        // 頂点生成
+        for (int i = 0; i <= stacks; ++i)
+        {
+            float phi = PI * i / stacks;
+
+            for (int j = 0; j <= slices; ++j)
+            {
+                float theta = 2.0f * PI * j / slices;
+
+                mesh.vertex_.push_back({
+                    radius * sinf(phi) * cosf(theta),
+                    radius * cosf(phi),
+                    radius * sinf(phi) * sinf(theta)
+                    });
+            }
+        }
+
+        // インデックス生成
+        for (int i = 0; i < stacks; ++i)
+        {
+            for (int j = 0; j < slices; ++j)
+            {
+                unsigned int a = i * (slices + 1) + j;
+                unsigned int b = a + slices + 1;
+
+                mesh.index_.push_back(a);
+                mesh.index_.push_back(b);
+                mesh.index_.push_back(a + 1);
+
+                mesh.index_.push_back(a + 1);
+                mesh.index_.push_back(b);
+                mesh.index_.push_back(b + 1);
+            }
+        }
+
+        return mesh;
+    }
 
 	class GameScene : public IScene
 	{
@@ -54,10 +101,6 @@ namespace App
                     scissorRect
                 )
             );
-
-            struct NormalVector {
-                float pos[3] = {};
-            };
 
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
@@ -112,14 +155,10 @@ namespace App
                 )
             );
 
-            struct IconVector {
-                float pos[3] = {};
-            };
-
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "UISquare",
-                    CreateMeshFunc::MeshDesc<IconVector>
+                    CreateMeshFunc::MeshDesc<NormalVector>
                 {
                     .vertex_ = {
                         {   -1.0f,	-1.0f,	0.0f },
@@ -135,6 +174,15 @@ namespace App
                 )
             );
 
+
+            renderer->add_resource_func(
+                CreateMeshFunc::create_mesh_func(
+                    "SkyMesh",
+                    CreateSphere(10, 16, 16)
+                )
+            );
+
+
         };
 
     protected:
@@ -147,6 +195,7 @@ namespace App
         bool init_entity(SystemManager* system, EntityManager* entity) override
         {
             auto* player = entity->create_entity<Player>("Player");
+            auto* sky = entity->create_entity("Sky");
             auto* camera = entity->create_entity("Camera");
             auto* floar = entity->create_entity("Floar");
             auto* hpbar = entity->create_ui_entity("HPBar");
@@ -154,6 +203,7 @@ namespace App
 
             if (
                 !player ||
+                !sky ||
                 !camera ||
                 !floar  ||
                 !hpbar  ||
@@ -164,6 +214,7 @@ namespace App
             }
 
             add_erase_entity(player);
+            add_erase_entity(sky);
             add_erase_entity(camera);
             add_erase_entity(floar);
             add_erase_entity(hpbar);
@@ -259,6 +310,33 @@ namespace App
 
             }
 
+            if (sky->add_component(
+                system->create_component<RendererComponent>(sky)
+            ))
+            {
+                sky->add_component(
+                    system->create_component<MeshComponent>("SkyMesh")
+                );
+
+                auto* renderer = sky->get_component<RendererComponent>();
+                renderer->get_data().color_ = { 0,0.0f,0.3f,1 };
+                //renderer->set_active(false);
+
+                auto* transform = sky->get_component<TransformComponent>();
+                transform->get_transform().translate_world(
+                    { 0,0,0 }
+                );
+
+                transform->get_transform().set_parent(
+                    camera->get_component<CameraComponent>()->get_camera()->get_camera_transform()
+                );
+
+                transform->get_transform().scale_ = {
+                    100,100,100
+                };
+
+            }
+
             if (hpbar->add_component(
                 system->create_component<RendererComponent>(hpbar)
             ))
@@ -301,6 +379,9 @@ namespace App
 
             system->get_system<SceneManager>()->add_dont_destroy(
                 camera
+            );
+            system->get_system<SceneManager>()->add_dont_destroy(
+                sky
             );
 
             return true;
