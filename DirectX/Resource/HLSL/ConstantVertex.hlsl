@@ -1,8 +1,8 @@
 #include"StructHeader.hlsli"
 
-VS_OutPutNormal main(VS_InputNormal input)
+VS_OutPutDefault main(VS_InputDefault input)
 {
-    VS_OutPutNormal output;
+    VS_OutPutDefault output;
    
     float4 pos = float4(input.pos, 1.0f);
     

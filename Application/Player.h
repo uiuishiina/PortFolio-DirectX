@@ -35,7 +35,7 @@ namespace App
 				)
 			{
 				physics_ = p;
-				physics_->mass_ = 1.0f;
+				physics_->mass_ = 3.0f;
 			}
 			if (
 				auto* p = get_component<SphereCollider>();
@@ -120,7 +120,7 @@ namespace App
 				{
 					if(physics_ && !is_jump)
 					{
-						physics_->add_impulse({ 0,7.0f,0 });
+						physics_->add_impulse({ 0,14.0f,0 });
 						is_jump = true;
 					}
 				}

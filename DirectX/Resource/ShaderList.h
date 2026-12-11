@@ -26,19 +26,19 @@ namespace DirectX {
 				ClassObject::desc::ShaderDesc
 			>;
 
-			const UsingShader NormalVertex{
-				"NormalVertex",
+			const UsingShader DefaultVertex{
+				"DefaultVertex",
 				{
-					L"../DirectX/Resource/HLSL/NormalVertex.hlsl",
+					L"../DirectX/Resource/HLSL/DefaultVertex.hlsl",
 					"main",
 					"vs_5_0"
 				}
 			};
 
-			const UsingShader NormalPixel{
-				"NormalPixel",
+			const UsingShader DefaultPixel{
+				"DefaultPixel",
 				{
-					L"../DirectX/Resource/HLSL/NormalPixel.hlsl",
+					L"../DirectX/Resource/HLSL/DefaultPixel.hlsl",
 					"main",
 					"ps_5_0"
 				}
@@ -86,6 +86,24 @@ namespace DirectX {
 					L"../DirectX/Resource/HLSL/UIVertex.hlsl",
 					"main",
 					"vs_5_0"
+				}
+			};
+
+			const UsingShader NormalVertex{
+				"NormalVertex",
+				{
+					L"../DirectX/Resource/HLSL/NormalVertex.hlsl",
+					"main",
+					"vs_5_0"
+				}
+			};
+
+			const UsingShader NormalPixel{
+				"NormalPixel",
+				{
+					L"../DirectX/Resource/HLSL/NormalPixel.hlsl",
+					"main",
+					"ps_5_0"
 				}
 			};
 

@@ -741,7 +741,7 @@
       <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
     </ClInclude>
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_resource_helpers.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -757,16 +757,22 @@
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
     </CopyFileToFolders>
-    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
-      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </CopyFileToFolders>
-    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\DefaultVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
     </CopyFileToFolders>
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
     </CopyFileToFolders>
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\DefaultPixel.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
     </CopyFileToFolders>
   </ItemGroup>

@@ -28,9 +28,9 @@ namespace DirectX {
 				const PiplinePathDesc NormalTest{
 					"Pipline_NormalTest",
 					{
-						.root_name = "Normal",
+						.root_name = "Default",
 						.root_state = ClassModule::RootState::Graphics,
-						.pipline_name = "Normal",
+						.pipline_name = "Default",
 						.pass_names{
 							"SetView"
 						}

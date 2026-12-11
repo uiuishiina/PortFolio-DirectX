@@ -1,9 +1,9 @@
 
 #include"StructHeader.hlsli"
 
-VS_OutPutNormal main(VS_InputNormal input)
+VS_OutPutDefault main(VS_InputDefault input)
 {
-    VS_OutPutNormal output;
+    VS_OutPutDefault output;
     // 頂点をPivot基準にする
     float2 localPosition = (input.pos.xy - pivot_) * size_;
     

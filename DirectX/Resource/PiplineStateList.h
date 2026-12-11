@@ -53,8 +53,8 @@ namespace DirectX {
 				D3D12_DESCRIPTOR_RANGE_TYPE_CBV ,1,4,0,D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND
 			};
 
-			const UsingRootSignature Normal{
-				"Normal",
+			const UsingRootSignature Default{
+				"Default",
 				{
 					.flags_ = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT
 				}
@@ -117,6 +117,19 @@ namespace DirectX {
 				}
 			};
 
+
+			const UsingRootSignature Normal{
+				"Normal",
+				{
+					.parameters_ = {
+						{
+
+						}
+					},
+					.flags_ = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT
+				}
+			};
+
 		}
 		
 		/// <summary>
@@ -145,12 +158,12 @@ namespace DirectX {
 				return value;
 			}
 
-			const UsingPiplineState Normal{
-				"Normal",
+			const UsingPiplineState Default{
+				"Default",
 				{
-					.root_name = "Normal",
-					.vs_name = "NormalVertex",
-					.ps_name = "NormalPixel"
+					.root_name = "Default",
+					.vs_name = "DefaultVertex",
+					.ps_name = "DefaultPixel"
 				},
 				{
 					//	シェーダ入力設定
@@ -245,6 +258,36 @@ namespace DirectX {
 					//	シェーダ入力設定
 					.input_elements = {
 						{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 }
+					},
+
+				//	ラスタライザ設定
+				.rasterizer_desc = Override(
+					Helper::PiplineStateHelper::default_rasterizer(),
+					[](auto& desc) {
+						desc.FillMode = static_cast<D3D12_FILL_MODE>(3);
+					}),
+
+				//	ブレンド設定
+				.blend_desc = Helper::PiplineStateHelper::default_blend(),
+
+				//	デプス設定
+				.depth_stencil_desc = Helper::PiplineStateHelper::enable_depth(),
+				.dsv_format = DXGI_FORMAT_D32_FLOAT
+			}
+			};
+
+			const UsingPiplineState Normal{
+				"Normal",
+				{
+					.root_name = "Normal",
+					.vs_name = "NormalVertex",
+					.ps_name = "NormalPixel"
+				},
+				{
+					//	シェーダ入力設定
+					.input_elements = {
+						{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
+						{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 }
 					},
 
 				//	ラスタライザ設定

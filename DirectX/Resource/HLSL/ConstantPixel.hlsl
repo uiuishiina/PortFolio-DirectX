@@ -1,6 +1,6 @@
 #include"StructHeader.hlsli"
 
-PS_OutPut main(VS_OutPutNormal input)
+PS_OutPut main(VS_OutPutDefault input)
 {
     PS_OutPut output;
 	

@@ -320,6 +320,12 @@ namespace App
 			*/
 			for (auto& [renderer, mesh] : vec)
 			{
+
+				if (!renderer->get_active())
+				{
+					continue;
+				}
+
 				auto data = renderer->get_buffer();
 				data->get_current_instance()->set_constant_buffer(
 					0,
@@ -456,6 +462,11 @@ namespace App
 			{
 				auto& [renderer, mesh] = component;
 
+				if (!renderer->get_active())
+				{
+					continue;
+				}
+
 				auto transform_item = static_cast<TransformItem*>(renderer->get_transform_item());
 				transform_item->get_buffer()->get_current_instance()->set_constant_buffer(
 					1,
@@ -470,6 +481,169 @@ namespace App
 				mesh->get_mesh()->draw(list);
 			}
 		}
+	};
+
+
+	class NormalLithingPipeline final : public MeshRedererPipelineBase
+	{
+		
+	public:
+		using Vector3 = HandyItems::Math::Float3;
+
+		explicit NormalLithingPipeline(
+			const Vector3& main_light
+		) :
+			main_light{ main_light }
+		{
+		}
+
+		std::vector<CreateResourceFunc> get_resource_order() override
+		{
+			auto func = CreateStaticConstnatBufferFunc::create_static_constant_buffer_func(
+				"MainLight",
+				main_light
+			);
+
+			return { func };
+		}
+
+		bool init_pipeline(
+			DirectX::CoreContext* core,
+			DirectX::ContainerContext* container,
+			DebugSystem* debug
+		) override
+		{
+
+			const auto& vertex = DirectX::Resource::Shaders::NormalVertex;
+			const auto& pixel = DirectX::Resource::Shaders::NormalPixel;
+
+			MeshRedererPipelineBase::pipelineRef ref{ core ,container ,debug };
+
+			if (!create_shader(ref, vertex) || !create_shader(ref, pixel))
+			{
+				return false;
+			}
+
+			//	既存定義を活用
+			const auto& root_desc = DirectX::Resource::RootSignatures::Normal;
+
+			if (!create_root(ref, root_desc))
+			{
+				return false;
+			}
+
+			root_ = container->root_signature_container.get_root_signature(
+				DirectX::Container::RootSignatureKey{ root_desc.first.c_str() }
+			);
+
+			//	既存定義を活用
+			const auto& pipline_desc = DirectX::Resource::PiplineStates::Normal;
+
+			if (!create_pipline(ref, pipline_desc))
+			{
+				return false;
+			}
+
+			const auto& [name, refName, desc] = pipline_desc;
+
+			pipeline_ = container->pipline_state_container.get_pipline_state(
+				DirectX::Container::PiplineStateKey{ name.c_str() }
+			);
+
+			list_ = &core->graphic_list;
+			if (!list_) {
+				if (debug)
+				{
+					debug->debug_error_log("Get CommandList Failed : class Name = NormalLithingPipeline");
+				}
+				return false;
+			}
+			
+			if (debug)
+			{
+				debug->debug_log("Create Pipeline SUCCEEDED : Name = NormalLithingPipeline");
+			}
+
+			return true;
+		}
+
+		void execute_pipeline(
+			MainCamera* camera,
+			const std::span<Entity*> entitys
+		) override
+		{
+			std::vector<
+				std::tuple<
+				RendererComponent*,
+				MeshComponent*
+				>
+			> vec{};
+
+			for (auto& entity : entitys)
+			{
+				auto* renderer = entity->get_component<RendererComponent>();
+				auto* mesh = entity->get_component<MeshComponent>();
+				auto* transform = entity->get_component<TransformComponent>();
+				if (renderer && mesh && transform)
+				{
+					vec.push_back(
+						std::make_tuple(
+							renderer,
+							mesh
+						)
+					);
+				}
+			}
+
+			if (vec.empty())
+			{
+				return;
+			}
+
+			/*
+			LightComponentを作成して、Lightのバッファを設定などをしてもよいがMainLightのConstantBufferGroupを持ってもよい
+			*/
+
+			list_->get()->SetGraphicsRootSignature(root_->get());
+
+			list_->get()->SetPipelineState(pipeline_->get());
+
+			camera->set_view_port(list_->get());
+			camera->set_buffer(
+				0,
+				list_->get()
+			);
+			
+			auto* list = list_->get();
+
+			for (auto& component : vec)
+			{
+				auto& [renderer, mesh] = component;
+
+				if (!renderer->get_active())
+				{
+					continue;
+				}
+
+				auto transform_item = static_cast<TransformItem*>(renderer->get_transform_item());
+				transform_item->get_buffer()->get_current_instance()->set_constant_buffer(
+					1,
+					list
+				);
+
+				auto data = renderer->get_buffer();
+				data->get_current_instance()->set_constant_buffer(
+					2,
+					list
+				);
+				mesh->get_mesh()->draw(list);
+			}
+		}
+
+		private:
+
+			Vector3 main_light{};
+
 	};
 
 }
