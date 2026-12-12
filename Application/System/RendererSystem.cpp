@@ -373,6 +373,14 @@ namespace App
 				camera->get_camera()->update_camera_object();
 			}
 		}
+		{
+			auto lights = light_components.get_components();
+
+			for (auto& light : lights)
+			{
+				light->update_buffer();
+			}
+		}
 
 		auto current_resource_index = core_context->frame_resource_index->get_current_index();
 

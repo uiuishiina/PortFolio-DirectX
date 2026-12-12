@@ -186,28 +186,53 @@ namespace App
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "FloarMesh",
-                    CreateMeshFunc::MeshDesc<DefaultVector>
+                    CreateMeshFunc::MeshDesc<NormalVector>
             {
-                .vertex_ = {
-                     { -1.0f,	-1.0f,	-1.0f } ,
-                     { -1.0f,	 1.0f,	-1.0f } ,
-                     { 1.0f,	 1.0f,	-1.0f } ,
-                     { 1.0f,	-1.0f,	-1.0f } ,
+                    .vertex_ = {
+                    // 正面 (-Z)
+                    { {-1.0f, -1.0f, -1.0f}, { 0.0f,  0.0f, -1.0f} },
+                    { {-1.0f,  1.0f, -1.0f}, { 0.0f,  0.0f, -1.0f} },
+                    { { 1.0f,  1.0f, -1.0f}, { 0.0f,  0.0f, -1.0f} },
+                    { { 1.0f, -1.0f, -1.0f}, { 0.0f,  0.0f, -1.0f} },
 
-                     { -1.0f,	-1.0f,	 1.0f } ,
-                     { -1.0f,	 1.0f,	 1.0f } ,
+                    // 左面 (-X)
+                    { {-1.0f, -1.0f, -1.0f}, {-1.0f,  0.0f,  0.0f} },
+                    { {-1.0f,  1.0f, -1.0f}, {-1.0f,  0.0f,  0.0f} },
+                    { {-1.0f,  1.0f,  1.0f}, {-1.0f,  0.0f,  0.0f} },
+                    { {-1.0f, -1.0f,  1.0f}, {-1.0f,  0.0f,  0.0f} },
 
-                     { 1.0f,	-1.0f,	 1.0f } ,
-                     { 1.0f,	 1.0f,	 1.0f } 
+                    // 後面 (+Z)
+                    { { 1.0f, -1.0f,  1.0f}, { 0.0f,  0.0f,  1.0f} },
+                    { { 1.0f,  1.0f,  1.0f}, { 0.0f,  0.0f,  1.0f} },
+                    { {-1.0f,  1.0f,  1.0f}, { 0.0f,  0.0f,  1.0f} },
+                    { {-1.0f, -1.0f,  1.0f}, { 0.0f,  0.0f,  1.0f} },
+
+                    // 右面 (+X)
+                    { { 1.0f, -1.0f, -1.0f}, { 1.0f,  0.0f,  0.0f} },
+                    { { 1.0f,  1.0f, -1.0f}, { 1.0f,  0.0f,  0.0f} },
+                    { { 1.0f,  1.0f,  1.0f}, { 1.0f,  0.0f,  0.0f} },
+                    { { 1.0f, -1.0f,  1.0f}, { 1.0f,  0.0f,  0.0f} },
+
+                    // 上面 (+Y)
+                    { {-1.0f,  1.0f, -1.0f}, { 0.0f,  1.0f,  0.0f} },
+                    { {-1.0f,  1.0f,  1.0f}, { 0.0f,  1.0f,  0.0f} },
+                    { { 1.0f,  1.0f,  1.0f}, { 0.0f,  1.0f,  0.0f} },
+                    { { 1.0f,  1.0f, -1.0f}, { 0.0f,  1.0f,  0.0f} },
+
+                    // 下面 (-Y)
+                    { { 1.0f, -1.0f, -1.0f}, { 0.0f, -1.0f,  0.0f} },
+                    { { 1.0f, -1.0f,  1.0f}, { 0.0f, -1.0f,  0.0f} },
+                    { {-1.0f, -1.0f,  1.0f}, { 0.0f, -1.0f,  0.0f} },
+                    { {-1.0f, -1.0f, -1.0f}, { 0.0f, -1.0f,  0.0f} },
                 },
-                    .index_ = {
-                            0,1,2,0,2,3,	//正面
-                            4,5,1,4,1,0,	//左面
-                            6,7,5,6,5,4,	//後面
-                            3,2,7,3,7,6,	//右面
-                            1,5,7,1,7,2,	//上面
-                            3,6,4,3,4,0,	//下面
-                }
+                .index_ = {
+                        0, 1, 2, 0, 2, 3,       // 正面
+                        4, 5, 6, 4, 6, 7,       // 左面
+                        8, 9, 10, 8, 10, 11,    // 後面
+                        12, 13, 14, 12, 14, 15,// 右面
+                        16, 17, 18, 16, 18, 19,// 上面
+                        20, 21, 22, 20, 22, 23 // 下面
+                    }
             }
                 )
             );
@@ -287,7 +312,7 @@ namespace App
                 system->create_component<LightComponent>()
             ))
             {
-                light->get_data().light_vec = { 0,-1,0 };
+                light->get_data().light_vec = { -1,-1,0 };
             }
 
             if (auto* renderer = player->add_component(
@@ -307,7 +332,7 @@ namespace App
                     system->create_component<SphereCollider>(player)
                 );
 
-                auto* affected = player->add_component(
+                player->add_component(
                     system->create_component<LightAffectedComponent>(
                         directionallight->get_weak_component<LightComponent>()
                     )
@@ -340,6 +365,11 @@ namespace App
                 box->add_component(
                     system->create_component<SphereCollider>(box)
                 );
+                box->add_component(
+                    system->create_component<LightAffectedComponent>(
+                        directionallight->get_weak_component<LightComponent>()
+                    )
+                );
 
                 auto* renderer = box->get_component<RendererComponent>();
                 renderer->get_data().color_ = { 1,1,1,1 };
@@ -371,7 +401,7 @@ namespace App
 
                 auto& transform = camera_component->get_camera()->get_camera_transform();
 
-                auto look = HandyItems::Math::MathF::look_at({ 0,6,-20 }, { 0,0,5 }, { 0,1,0 });
+                auto look = HandyItems::Math::MathF::look_at({ 0,6,-10 }, { 0,0,5 }, { 0,1,0 });
 
                 camera_component->get_camera()->set_view_matrix(look);
 
@@ -388,6 +418,11 @@ namespace App
                 );
                 floar->add_component(
                     system->create_component<BoxCollider>(floar)
+                );
+                floar->add_component(
+                    system->create_component<LightAffectedComponent>(
+                        directionallight->get_weak_component<LightComponent>()
+                    )
                 );
 
                 auto* renderer = floar->get_component<RendererComponent>();

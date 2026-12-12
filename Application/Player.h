@@ -109,6 +109,15 @@ namespace App
 				{
 					move.z_ = -speed_;
 				}
+				
+				if (input_->get_action_state(
+					InputAction::keyP
+				) == ActionState::Hold)
+				{
+					transform_->get_transform().rotate_local(
+						{ 0,0.01f,0,1 }
+					);
+				}
 
 				transform_->get_transform().translate_world(
 					move
@@ -135,6 +144,7 @@ namespace App
 						collider_->is_triger = !collider_->is_triger;
 					}
 				}
+
 			}
 		}
 
