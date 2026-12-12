@@ -45,7 +45,6 @@
   <ItemGroup>
     <ClInclude Include="..\Application\Application.h" />
     <ClInclude Include="..\Application\ApplicationClock.h" />
-    <ClInclude Include="..\Application\ApplicationDataShare.h" />
     <ClInclude Include="..\Application\Component\ColliderComponent.h" />
     <ClInclude Include="..\Application\Component\Component.h" />
     <ClInclude Include="..\Application\Component\ComponentManager.h" />

@@ -23,6 +23,10 @@ namespace App
 
 	class SystemManager;
 
+
+	/*
+		システムの基盤インターフェース
+	*/
 	class ISystem : HandyItems::others::NonCopyableBase
 	{
 	public:
@@ -56,6 +60,10 @@ namespace App
 	struct TypeList
 	{};
 
+
+	/*
+		Systemの処理順を決める構造体
+	*/
 	template<typename Init,typename Update,typename Shutdown>
 	struct SystemDependency
 	{
@@ -81,7 +89,9 @@ namespace App
 		std::vector<SystemID> shutdown_before{};
 	};
 
-
+	/*
+		Entityを管理、生成、破棄など行うManager
+	*/
 	class EntityManager final : public ISystem
 	{
 	public:
@@ -223,6 +233,10 @@ namespace App
 		std::vector<std::function<void()>> delete_funcs{};
 
 	};
+
+	/*
+		Systemの全体制御を行うManager
+	*/
 
 	class SystemManager final
 	{

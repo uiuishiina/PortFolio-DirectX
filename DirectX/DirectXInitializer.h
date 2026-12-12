@@ -5,9 +5,6 @@
 //	HandyItems
 #include"Others/NonCopyableBase.h"
 
-//	App
-#include"../Application/ApplicationDataShare.h"
-
 //	DirectX
 #include"DirectXContext.h"
 

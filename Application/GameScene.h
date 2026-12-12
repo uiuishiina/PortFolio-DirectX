@@ -433,7 +433,7 @@ namespace App
                     { 0,-1,5 }
                 );
                 transform->get_transform().scale_ = {
-                    10,1,10
+                    100,1,100
                 };
 
                 auto* sphere = floar->get_component<BoxCollider>();

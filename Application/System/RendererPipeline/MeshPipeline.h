@@ -12,6 +12,11 @@
 
 namespace App
 {
+	/*
+		描画パイプライン
+
+		初期化と実行の関数を用意
+	*/
 
 	class MeshRedererPipelineBase : public IRendererPipeline
 	{

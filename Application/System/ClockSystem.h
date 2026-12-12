@@ -11,6 +11,10 @@
 namespace App
 {
 
+	/*
+		Loop速度などを制御する
+	*/
+
 	class ClockSystem final : public ISystem
 	{
 		using TimePoint = std::chrono::steady_clock::time_point;

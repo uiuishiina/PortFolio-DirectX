@@ -140,6 +140,11 @@ namespace App
 		}
 	};
 
+
+	/*
+		Keyとアクションを紐づけるManager
+	*/
+
 	template<typename Action, HandyItems::Enum::concepts::EnumHasCount... InputEnums>
 	class BindActionManager
 	{
@@ -228,6 +233,9 @@ namespace App
 		Up
 	};
 
+	/*
+		アクションの全体管理をするManager
+	*/
 
 	class ActionManager
 	{

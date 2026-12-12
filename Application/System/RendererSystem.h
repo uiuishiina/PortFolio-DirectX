@@ -86,6 +86,10 @@ namespace App
 		RendererBuffer* buffer_{};
 	};
 	
+	/*
+		DirectXをラッパして描画、および描画リソースを作成する
+	*/
+
 	class RendererSystem final : public ISystem
 	{
 	public:

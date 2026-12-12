@@ -64,6 +64,10 @@ namespace App
 		}
 	};
 
+
+	/*
+		WINAPIを扱うシステム
+	*/
 	class WindowsSystem final : public ISystem
 	{
 	public:

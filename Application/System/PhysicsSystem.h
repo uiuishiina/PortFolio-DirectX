@@ -17,6 +17,10 @@ namespace App
 		CollisionInfo info{};
 	};
 
+	/*
+		物理を扱うManager
+	*/
+
 	class PhysicsSystem final : public ISystem
 	{
 	public:

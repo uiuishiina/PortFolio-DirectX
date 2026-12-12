@@ -13,6 +13,10 @@ namespace App
 {
 	using SceneID = std::uint64_t;
 
+	/*
+		GameのベースとなるScene
+	*/
+
 	class IScene
 	{
 	public:
@@ -102,6 +106,9 @@ namespace App
 		std::unordered_set<EntityID> erase_objects{};
 	};
 
+	/*
+		Sceneを管理するManager
+	*/
 
 	class SceneManager final : public ISystem
 	{

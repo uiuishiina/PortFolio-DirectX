@@ -6,7 +6,10 @@
 
 namespace App
 {
-
+	/*
+		Transfromを扱うシステム
+		Compoennt作成の機能のみ
+	*/
 	class TransformSystem final : public ISystem
 	{
 	public:

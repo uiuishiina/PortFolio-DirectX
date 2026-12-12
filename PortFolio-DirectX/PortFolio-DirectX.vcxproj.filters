@@ -344,9 +344,6 @@
     <ClInclude Include="..\HandyItems\Container\ReferenceVector.h">
       <Filter>ヘッダー ファイル\HandyItems\Container</Filter>
     </ClInclude>
-    <ClInclude Include="..\Application\ApplicationDataShare.h">
-      <Filter>ヘッダー ファイル\Applicaton</Filter>
-    </ClInclude>
     <ClInclude Include="..\HandyItems\Tuple\TupleBase.h">
       <Filter>ヘッダー ファイル\HandyItems\Tuple</Filter>
     </ClInclude>

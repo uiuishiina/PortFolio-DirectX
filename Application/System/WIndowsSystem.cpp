@@ -4,7 +4,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include<Windows.h>
 
-#include"../Application/ApplicationDataShare.h"
 #include"./Debug/DebugLogSystem.h"
 
 using namespace HandyItems;

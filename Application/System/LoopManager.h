@@ -8,6 +8,11 @@
 
 namespace App
 {
+	/*
+	
+		SystemのLoopを制御するManager
+	*/
+
 	class LoopManager final
 	{
 	public:
