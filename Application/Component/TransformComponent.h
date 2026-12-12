@@ -46,7 +46,7 @@ namespace App
 		Vector2 position_{};
 		Vector2 size_{};
 		Vector2 pivot_{};
-		Vector2 rotation_{};
+		float rotation_{};
 
 		bool operator == (const RectTransform& other) const = default;
 

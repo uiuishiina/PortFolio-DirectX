@@ -51,6 +51,8 @@
     <ClInclude Include="..\Application\Component\ComponentManager.h" />
     <ClInclude Include="..\Application\Component\PhysicsComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\CameraComponent.h" />
+    <ClInclude Include="..\Application\Component\RendererComponent\LightAffectedComponent.h" />
+    <ClInclude Include="..\Application\Component\RendererComponent\LightComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\MeshComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\TransformItem.h" />
     <ClInclude Include="..\Application\Component\TransformComponent.h" />
@@ -61,6 +63,7 @@
     <ClInclude Include="..\Application\System\ColliderSystem.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CompileShaderFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateCameraFunc.h" />
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateConstantBufferGroupFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateMeshFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateStaticConstantBufferFunc.h" />
     <ClInclude Include="..\Application\System\DebugSystem.h" />

@@ -44,6 +44,7 @@ namespace App
 	{
 		Player,
 		Floor,
+		Enemy,
 
 		Count
 	};

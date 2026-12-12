@@ -8,6 +8,8 @@
 #include"../Component/RendererComponent/MeshComponent.h"
 #include"../Component/RendererComponent/CameraComponent.h"
 #include"../Component/RendererComponent/TransformItem.h"
+#include"../Component/RendererComponent/LightComponent.h"
+#include"../Component/RendererComponent/LightAffectedComponent.h"
 
 /// <summary>
 /// DirectX名前空間
@@ -113,7 +115,7 @@ namespace App
 		void shutdown_system() override;
 
 		template<typename Component,typename... Args>
-		std::unique_ptr<Component> create_component(
+		SharedPtr<Component> create_component(
 			Args&&... args
 		)
 		{
@@ -128,6 +130,14 @@ namespace App
 			else if constexpr (std::is_same_v<Component, CameraComponent>)
 			{
 				return create_camera_component(std::forward<Args>(args)...);
+			}
+			else if constexpr (std::is_same_v<Component, LightComponent>)
+			{
+				return create_light_component();
+			}
+			else if constexpr (std::is_same_v<Component, LightAffectedComponent>)
+			{
+				return affected_components.create_component(std::forward<Args>(args)...);
 			}
 			else
 			{
@@ -150,7 +160,7 @@ namespace App
 	private:
 
 		template<typename... Args>
-		std::unique_ptr<RendererComponent> create_renderer_component(
+		SharedPtr<RendererComponent> create_renderer_component(
 			Entity* entity,
 			Args&&... args
 		)
@@ -273,11 +283,19 @@ namespace App
 			{
 				
 			}
+			else if constexpr (std::is_same_v<Component, LightComponent>)
+			{
+				
+			}
+			else if constexpr (std::is_same_v<Component, LightAffectedComponent>)
+			{
+				
+			}
 		}
 
-		std::unique_ptr<MeshComponent> create_mesh_component(const std::string& mesh_name);
-
-		std::unique_ptr<CameraComponent> create_camera_component(const std::string& camera_name);
+		SharedPtr<MeshComponent> create_mesh_component(const std::string& mesh_name);
+		SharedPtr<CameraComponent> create_camera_component(const std::string& camera_name);
+		SharedPtr<LightComponent> create_light_component();
 
 		std::vector<Entity*> get_target_entitys()
 		{
@@ -323,8 +341,9 @@ namespace App
 		std::unordered_map<ComponentUniqueID, std::unique_ptr<RendererComponent::RendererBuffer>> datas_{};
 		
 		ComponentManager<MeshComponent> mesh_components{};
-
 		ComponentManager<CameraComponent> camera_components{};
+		ComponentManager<LightComponent> light_components{};
+		ComponentManager<LightAffectedComponent> affected_components{};
 
 		std::vector<CreateResourceFunc> create_resource_func{};
 	};
@@ -343,6 +362,18 @@ namespace App
 
 	template<>
 	struct ComponentTraits<CameraComponent>
+	{
+		using System = RendererSystem;
+	};
+
+	template<>
+	struct ComponentTraits<LightComponent>
+	{
+		using System = RendererSystem;
+	};
+
+	template<>
+	struct ComponentTraits<LightAffectedComponent>
 	{
 		using System = RendererSystem;
 	};

@@ -46,7 +46,7 @@ namespace App
 		}
 
 		template<typename Component>
-		std::unique_ptr<Component> create_component()
+		SharedPtr<Component> create_component()
 		{
 			if constexpr (std::is_same_v<Component, TransformComponent>)
 			{

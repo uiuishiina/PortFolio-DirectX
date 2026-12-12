@@ -37,7 +37,7 @@ struct VS_OutPutColor
 struct VS_OutPutNormal
 {
     float4 pos : SV_POSITION;
-    float4 normal : NORMAL;
+    float3 normal : NORMAL;
 };
 
 
@@ -45,8 +45,8 @@ struct VS_OutPutNormal
 
 cbuffer CameraBuffer : register(b0)
 {
-    row_major matrix view_;
-    row_major matrix projection_;
+    row_major matrix camera_view;
+    row_major matrix camera_projection;
 };
 
 cbuffer ObjectTransform : register(b1)
@@ -56,7 +56,7 @@ cbuffer ObjectTransform : register(b1)
 
 cbuffer RendererData : register(b2)
 {
-    float4 color_;
+    float4 color_data;
 };
 
 cbuffer ScreenData : register(b3)
@@ -66,19 +66,21 @@ cbuffer ScreenData : register(b3)
 
 cbuffer UITransform : register(b4)
 {
-    float2 position_;
-    float2 size_;
+    float2 ui_position;
+    float2 ui_size;
 
-    float2 pivot_;
-    float rotation_;
+    float2 ui_pivot;
+    float ui_rotation;
     
     
-    float padding;
+    float ui_padding;
 };
 
-cbuffer LightData : register(b5)
+cbuffer DirectionalLightData : register(b5)
 {
-    float3 main_light;
+    float3 directional_light_vec;
+    
+    float directional_light_padding;
 }
 
 /*

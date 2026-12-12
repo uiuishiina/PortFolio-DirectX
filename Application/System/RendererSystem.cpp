@@ -517,7 +517,7 @@ namespace App
 		}
 	}
 
-	std::unique_ptr<MeshComponent> RendererSystem::create_mesh_component(const std::string& mesh_name)
+	SharedPtr<MeshComponent> RendererSystem::create_mesh_component(const std::string& mesh_name)
 	{
 		auto component = mesh_components.create_component(
 			container_context->draw_object_container.get_draw_object(
@@ -527,7 +527,7 @@ namespace App
 		return component;
 	}
 
-	std::unique_ptr<CameraComponent> RendererSystem::create_camera_component(const std::string& camera_name)
+	SharedPtr<CameraComponent> RendererSystem::create_camera_component(const std::string& camera_name)
 	{
 		auto component = camera_components.create_component(
 			container_context->camera_object_container.get_camera_object(
@@ -535,6 +535,52 @@ namespace App
 			)
 		);
 		return component;
+	}
+
+	SharedPtr<LightComponent> RendererSystem::create_light_component()
+	{
+		auto component = light_components.create_component();
+		if (!component->create_buffer(
+			core_context.get(),
+			container_context.get()
+		))
+		{
+			return nullptr;
+		}
+
+		return component;
+	}
+
+	LightComponent::LightComponent(
+		const ComponentUniqueID& id,
+		RemoveFunc func
+	)
+		:
+		IComponent{ id,func }
+	{
+		buffer_ = std::make_unique<light_buffer>();
+	}
+
+	bool LightComponent::create_buffer(
+		DirectX::CoreContext* core,
+		DirectX::ContainerContext* container
+	) {
+
+		const auto hr = buffer_->create_constant_buffer_group(
+			core->device_.get(),
+			container->heap_container.get_heap_allocator(
+				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
+			),
+			core->frame_resource_index.get(),
+			data_
+		);
+
+		return FAILED(hr) ? false : true;
+	}
+
+	void LightComponent::update_buffer()
+	{
+		buffer_->update_buffer(data_);
 	}
 
 	std::unique_ptr<RendererComponent::RendererBuffer> RendererSystem::create_data()

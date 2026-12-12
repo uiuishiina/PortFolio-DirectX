@@ -7,13 +7,18 @@
 
 namespace App
 {
-    struct NormalVector {
+    struct DefaultVector {
         float pos[3] = {};
     };
 
-    CreateMeshFunc::MeshDesc<NormalVector> CreateSphere(float radius, int slices, int stacks)
+    struct NormalVector {
+        float pos[3] = {};
+        float normal[3] = {};
+    };
+
+    CreateMeshFunc::MeshDesc<DefaultVector> CreateSphere(float radius, int slices, int stacks)
     {
-        CreateMeshFunc::MeshDesc<NormalVector> mesh{};
+        CreateMeshFunc::MeshDesc<DefaultVector> mesh{};
 
         const float PI = HandyItems::Math::MathF::PI;
 
@@ -105,7 +110,7 @@ namespace App
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "PlayerMesh",
-                    CreateMeshFunc::MeshDesc<NormalVector>
+                    CreateMeshFunc::MeshDesc<DefaultVector>
                 {
                     .vertex_ = {
                         {   -1.0f,	-1.0f,	-1.0f },
@@ -125,11 +130,63 @@ namespace App
                 }
                 )
             );
+            renderer->add_resource_func(
+                CreateMeshFunc::create_mesh_func(
+                    "PlayerNormalMesh",
+                    CreateMeshFunc::MeshDesc<NormalVector>
+                {
+                    .vertex_ = {
+                    // 底面
+                    {{-1.0f, -1.0f, -1.0f}, { 0.0f, -1.0f,  0.0f}},
+                    {{ 1.0f, -1.0f, -1.0f}, { 0.0f, -1.0f,  0.0f}},
+                    {{ 1.0f, -1.0f,  1.0f}, { 0.0f, -1.0f,  0.0f}},
+                    {{-1.0f, -1.0f,  1.0f}, { 0.0f, -1.0f,  0.0f}},
+
+                    // 前面
+                    {{-1.0f, -1.0f, -1.0f}, { 0.0f,  0.4472f, -0.8944f}},
+                    {{ 0.0f,  1.0f,  0.0f}, { 0.0f,  0.4472f, -0.8944f}},
+                    {{ 1.0f, -1.0f, -1.0f}, { 0.0f,  0.4472f, -0.8944f}},
+
+                    // 左面
+                    {{-1.0f, -1.0f,  1.0f}, {-0.8944f, 0.4472f, 0.0f}},
+                    {{ 0.0f,  1.0f,  0.0f}, {-0.8944f, 0.4472f, 0.0f}},
+                    {{-1.0f, -1.0f, -1.0f}, {-0.8944f, 0.4472f, 0.0f}},
+
+                    // 右面
+                    {{ 1.0f, -1.0f, -1.0f}, { 0.8944f, 0.4472f, 0.0f}},
+                    {{ 0.0f,  1.0f,  0.0f}, { 0.8944f, 0.4472f, 0.0f}},
+                    {{ 1.0f, -1.0f,  1.0f}, { 0.8944f, 0.4472f, 0.0f}},
+
+                    // 後面
+                    {{ 1.0f, -1.0f,  1.0f}, { 0.0f,  0.4472f, 0.8944f}},
+                    {{ 0.0f,  1.0f,  0.0f}, { 0.0f,  0.4472f, 0.8944f}},
+                    {{-1.0f, -1.0f,  1.0f}, { 0.0f,  0.4472f, 0.8944f}},
+                    },
+                    .index_ = {
+                        // 底面
+                        0, 2, 1,
+                        0, 3, 2,
+
+                        // 前面
+                        4, 5, 6,
+
+                        // 左面
+                        7, 8, 9,
+
+                        // 右面
+                        10, 11, 12,
+
+                        // 後面
+                        13, 14, 15
+                    }
+                    }
+                )
+            );
 
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "FloarMesh",
-                    CreateMeshFunc::MeshDesc<NormalVector>
+                    CreateMeshFunc::MeshDesc<DefaultVector>
             {
                 .vertex_ = {
                      { -1.0f,	-1.0f,	-1.0f } ,
@@ -158,7 +215,7 @@ namespace App
             renderer->add_resource_func(
                 CreateMeshFunc::create_mesh_func(
                     "UISquare",
-                    CreateMeshFunc::MeshDesc<NormalVector>
+                    CreateMeshFunc::MeshDesc<DefaultVector>
                 {
                     .vertex_ = {
                         {   -1.0f,	-1.0f,	0.0f },
@@ -195,6 +252,8 @@ namespace App
         bool init_entity(SystemManager* system, EntityManager* entity) override
         {
             auto* player = entity->create_entity<Player>("Player");
+            auto* box = entity->create_entity("Box");
+            auto* directionallight = entity->create_entity("Light");
             auto* sky = entity->create_entity("Sky");
             auto* camera = entity->create_entity("Camera");
             auto* floar = entity->create_entity("Floar");
@@ -203,7 +262,9 @@ namespace App
 
             if (
                 !player ||
-                !sky ||
+                !box    ||
+                !directionallight ||
+                !sky    ||
                 !camera ||
                 !floar  ||
                 !hpbar  ||
@@ -214,18 +275,27 @@ namespace App
             }
 
             add_erase_entity(player);
+            add_erase_entity(box);
+            add_erase_entity(directionallight);
             add_erase_entity(sky);
             add_erase_entity(camera);
             add_erase_entity(floar);
             add_erase_entity(hpbar);
             add_erase_entity(menu);
 
-            if (player->add_component(
+            if (auto* light = directionallight->add_component(
+                system->create_component<LightComponent>()
+            ))
+            {
+                light->get_data().light_vec = { 0,-1,0 };
+            }
+
+            if (auto* renderer = player->add_component(
                 system->create_component<RendererComponent>(player)
             ))
             {
                 player->add_component(
-                    system->create_component<MeshComponent>("PlayerMesh")
+                    system->create_component<MeshComponent>("PlayerNormalMesh")
                 );
                 player->add_component(
                     system->create_component<InputComponent>()
@@ -233,11 +303,16 @@ namespace App
                 player->add_component(
                     system->create_component<PhysicsComponent>(player)
                 );
-                player->add_component(
+                auto* sphere = player->add_component(
                     system->create_component<SphereCollider>(player)
                 );
 
-                auto* renderer = player->get_component<RendererComponent>();
+                auto* affected = player->add_component(
+                    system->create_component<LightAffectedComponent>(
+                        directionallight->get_weak_component<LightComponent>()
+                    )
+                );
+
                 renderer->get_data().color_ = { 1,0,0,1 };
 
                 auto* transform = player->get_component<TransformComponent>();
@@ -246,9 +321,40 @@ namespace App
                 );
                 transform->get_transform().scale_ *= 0.5f;
 
-                auto* sphere = player->get_component<SphereCollider>();
                 sphere->layer_.set(ColliderFlags::Player);
                 sphere->mask_.set(ColliderFlags::Floor);
+                sphere->mask_.set(ColliderFlags::Enemy);
+
+            }
+
+            if (box->add_component(
+                system->create_component<RendererComponent>(box)
+            ))
+            {
+                box->add_component(
+                    system->create_component<MeshComponent>("PlayerMesh")
+                );
+                box->add_component(
+                    system->create_component<PhysicsComponent>(box)
+                );
+                box->add_component(
+                    system->create_component<SphereCollider>(box)
+                );
+
+                auto* renderer = box->get_component<RendererComponent>();
+                renderer->get_data().color_ = { 1,1,1,1 };
+
+                auto* transform = box->get_component<TransformComponent>();
+                transform->get_transform().translate_world(
+                    { 5,2,5 }
+                );
+                transform->get_transform().scale_ *= 0.5f;
+
+                auto* collider = box->get_component<SphereCollider>();
+                collider->layer_.set(ColliderFlags::Enemy);
+                collider->mask_.set(ColliderFlags::Floor);
+                collider->mask_.set(ColliderFlags::Player);
+
 
             }
 
@@ -298,6 +404,7 @@ namespace App
                 auto* sphere = floar->get_component<BoxCollider>();
                 sphere->layer_.set(ColliderFlags::Floor);
                 sphere->mask_.set(ColliderFlags::Player);
+                sphere->mask_.set(ColliderFlags::Enemy);
 
                 sphere->on_trigger_enter = [&, floar, system](const CollisionInfo& info) {
 
@@ -305,6 +412,10 @@ namespace App
                     {
                         system->get_system<EntityManager>()->delete_entity(floar->get_id());
                         system->get_system<SceneManager>()->register_load_scene("Game2Scene");
+                    }
+                    else if (info.other_->get_entity()->get_name() == "Box")
+                    {
+                        system->get_system<DebugSystem>()->debug_log("Collition Box");
                     }
                 };
 

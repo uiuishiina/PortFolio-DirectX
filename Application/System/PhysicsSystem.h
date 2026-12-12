@@ -217,14 +217,14 @@ namespace App
 		}
 
 		template<typename Component>
-		std::unique_ptr<Component> create_component(
+		SharedPtr<Component> create_component(
 			Entity* entity
 		)
 		{
 			if constexpr (std::is_same_v<Component, PhysicsComponent>)
 			{
-				auto* transform = entity->get_component<TransformComponent>();
-				if (!transform)
+				auto transform = entity->get_weak_component<TransformComponent>();
+				if (!transform.lock())
 				{
 					return nullptr;
 				}

@@ -15,7 +15,7 @@ namespace App
 		explicit PhysicsComponent(
 			const ComponentUniqueID& id,
 			RemoveFunc func,
-			TransformComponent* component
+			WeakPtr<TransformComponent> component
 		) :
 			component_{ component },
 			IComponent{ id,func }
@@ -23,7 +23,13 @@ namespace App
 
 		void update(const ClockSystem::Milliseconds& delta_)
 		{
-			if (is_kinematic_)
+			auto transform_component = component_.lock();
+			if (!transform_component)
+			{
+				set_active(false);
+				return;
+			}
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
@@ -45,7 +51,7 @@ namespace App
 
 			const auto angular_speed = angular_velocity.length();
 
-			auto& transform = component_->get_transform();
+			auto& transform = transform_component->get_transform();
 
 			if (!HandyItems::Math::MathF::approximately(angular_speed, 0.0f, 0.001f))
 			{
@@ -70,7 +76,7 @@ namespace App
 
 		void add_force(const Vector3& force)
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
@@ -80,7 +86,7 @@ namespace App
 
 		void add_impulse(const Vector3& impulse)
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
@@ -90,7 +96,7 @@ namespace App
 
 		void add_torque(const Vector3& torque)
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
@@ -99,7 +105,7 @@ namespace App
 
 		void add_angular_impulse(const Vector3& impulse)
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
@@ -112,14 +118,19 @@ namespace App
 			const Vector3& position
 		)
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
 
 			force_ += force;
-
-			const auto& transform = component_->get_transform();
+			
+			auto transform_component = component_.lock();
+			if (!transform_component)
+			{
+				return;
+			}
+			const auto& transform = transform_component->get_transform();
 
 			const auto center = transform.translation_;
 
@@ -134,19 +145,24 @@ namespace App
 			float penetration
 		)
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return;
 			}
 
-			component_->get_transform().translate_world(
+			auto transform_component = component_.lock();
+			if (!transform_component)
+			{
+				return;
+			}
+			transform_component->get_transform().translate_world(
 				normal * penetration
 			);
 		}
 
 		float inverse_mass() const 
 		{
-			if (is_kinematic_)
+			if (is_kinematic_ || !get_active())
 			{
 				return 0;
 			}
@@ -194,7 +210,7 @@ namespace App
 
 	private:
 
-		TransformComponent* component_{};
+		WeakPtr<TransformComponent> component_{};
 
 		Vector3 linear_velocity{};
 		Vector3 angular_velocity{};

@@ -743,6 +743,15 @@
     <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_resource_helpers.h">
       <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
     </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\LightAffectedComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\LightComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateConstantBufferGroupFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">

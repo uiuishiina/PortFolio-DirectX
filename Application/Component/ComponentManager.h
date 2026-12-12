@@ -18,13 +18,13 @@ namespace App
 		}
 
 		template<typename T = Component,typename... Args>
-		std::unique_ptr<T> create_component(
+		SharedPtr<T> create_component(
 			Args&&... args
 		)
 		{
 			const auto id = ++next_id;
 
-			auto component = std::make_unique<T>(
+			auto component = std::make_shared<T>(
 				id,
 				[this, id]()
 				{

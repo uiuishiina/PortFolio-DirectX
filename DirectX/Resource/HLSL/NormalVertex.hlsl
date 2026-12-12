@@ -6,8 +6,15 @@ VS_OutPutNormal main(VS_InputNormal input)
 {
 	VS_OutPutNormal output;
 
-	output.pos = float4(input.pos, 1.0f);
-	output.normal = float4(input.normal, 1.0f);
+    float4 pos = float4(input.pos, 1.0f);
 
+    pos = mul(obj_transform, pos);
+    pos = mul(camera_view, pos);
+    pos = mul(camera_projection, pos);
+
+    output.pos = pos;
+    output.normal = normalize(
+        mul((float3x3)obj_transform, input.normal)
+    );
 	return output;
 }

@@ -392,7 +392,7 @@ namespace App
 
 		template<typename Component,typename... Args>
 		requires std::derived_from<Component,IColliderConponent>
-		std::unique_ptr<Component> create_component(
+		SharedPtr<Component> create_component(
 			Entity* entity,
 			Args&&... args
 		)

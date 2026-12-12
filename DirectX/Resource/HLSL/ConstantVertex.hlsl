@@ -7,8 +7,8 @@ VS_OutPutDefault main(VS_InputDefault input)
     float4 pos = float4(input.pos, 1.0f);
     
     pos = mul(obj_transform, pos);
-    pos = mul(view_, pos);
-    pos = mul(projection_, pos);
+    pos = mul(camera_view, pos);
+    pos = mul(camera_projection, pos);
 
     output.pos = pos;
     

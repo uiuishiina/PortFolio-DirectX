@@ -491,7 +491,7 @@ namespace App
 		using Vector3 = HandyItems::Math::Float3;
 
 		explicit NormalLithingPipeline(
-			const Vector3& main_light
+			const Vector3& main_light = {}
 		) :
 			main_light{ main_light }
 		{
@@ -575,7 +575,8 @@ namespace App
 			std::vector<
 				std::tuple<
 				RendererComponent*,
-				MeshComponent*
+				MeshComponent*,
+				LightAffectedComponent*
 				>
 			> vec{};
 
@@ -584,12 +585,19 @@ namespace App
 				auto* renderer = entity->get_component<RendererComponent>();
 				auto* mesh = entity->get_component<MeshComponent>();
 				auto* transform = entity->get_component<TransformComponent>();
-				if (renderer && mesh && transform)
+				auto* affected = entity->get_component<LightAffectedComponent>();
+				if (renderer && mesh && transform && affected)
 				{
+					if (!affected->has_light())
+					{
+						continue;
+					}
+
 					vec.push_back(
 						std::make_tuple(
 							renderer,
-							mesh
+							mesh,
+							affected
 						)
 					);
 				}
@@ -618,7 +626,7 @@ namespace App
 
 			for (auto& component : vec)
 			{
-				auto& [renderer, mesh] = component;
+				auto& [renderer, mesh, affected] = component;
 
 				if (!renderer->get_active())
 				{
@@ -636,6 +644,18 @@ namespace App
 					2,
 					list
 				);
+
+				for (auto& light : affected->get_lights())
+				{
+					if (auto value = light.lock())
+					{
+						value->get_buffer()->get_current_instance()->set_constant_buffer(
+							3,
+							list
+						);
+					}
+				}
+
 				mesh->get_mesh()->draw(list);
 			}
 		}

@@ -5,10 +5,10 @@ VS_OutPutDefault main(VS_InputDefault input)
 {
     VS_OutPutDefault output;
     // 頂点をPivot基準にする
-    float2 localPosition = (input.pos.xy - pivot_) * size_;
+    float2 localPosition = (input.pos.xy - ui_pivot) * ui_size;
     
-    float s = sin(rotation_);
-    float c = cos(rotation_);
+    float s = sin(ui_rotation);
+    float c = cos(ui_rotation);
 
     float2 rotatedPosition;
 
@@ -17,7 +17,7 @@ VS_OutPutDefault main(VS_InputDefault input)
     rotatedPosition.y = localPosition.x * s + localPosition.y * c;
 
 
-    float2 pixelPosition = rotatedPosition + position_;
+    float2 pixelPosition = rotatedPosition + ui_position;
 
     // ピクセル座標からNDCへ
     float2 ndcPosition;

@@ -53,6 +53,10 @@ namespace DirectX {
 				D3D12_DESCRIPTOR_RANGE_TYPE_CBV ,1,4,0,D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND
 			};
 
+			const D3D12_DESCRIPTOR_RANGE B5{
+				D3D12_DESCRIPTOR_RANGE_TYPE_CBV ,1,5,0,D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND
+			};
+
 			const UsingRootSignature Default{
 				"Default",
 				{
@@ -96,7 +100,7 @@ namespace DirectX {
 				"UI",
 				{
 					.parameters_ = {
-					{
+						{
 							Helper::RootSignatureHelper::add_table(
 								B2,
 								D3D12_SHADER_VISIBILITY_PIXEL
@@ -123,7 +127,25 @@ namespace DirectX {
 				{
 					.parameters_ = {
 						{
-
+							Helper::RootSignatureHelper::add_table(
+								B0,
+								D3D12_SHADER_VISIBILITY_VERTEX
+							)
+						},{
+							Helper::RootSignatureHelper::add_table(
+								B1,
+								D3D12_SHADER_VISIBILITY_VERTEX
+							)
+						},{
+							Helper::RootSignatureHelper::add_table(
+								B2,
+								D3D12_SHADER_VISIBILITY_PIXEL
+							)
+						},{
+							Helper::RootSignatureHelper::add_table(
+								B5,
+								D3D12_SHADER_VISIBILITY_PIXEL
+							)
 						}
 					},
 					.flags_ = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT
