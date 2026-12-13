@@ -293,13 +293,25 @@ namespace App
 				auto* rect = entity->get_component<RectTransformComponent>();
 				if (renderer && mesh && rect)
 				{
-					vec.push_back(
-						std::make_tuple(
-							renderer,
-							mesh
+					if (!renderer->get_active())
+					{
+						continue;
+					}
+
+					const auto flag = renderer->get_flag();
+					if (
+						flag == PipelineFlag::None ||
+						flag == PipelineFlag::UI
 						)
-					);
-				}
+					{
+						vec.push_back(
+							std::make_tuple(
+								renderer,
+								mesh
+							)
+						);
+					}	
+				}	
 			}
 
 			if (vec.empty())
@@ -325,11 +337,6 @@ namespace App
 			*/
 			for (auto& [renderer, mesh] : vec)
 			{
-
-				if (!renderer->get_active())
-				{
-					continue;
-				}
 
 				auto data = renderer->get_buffer();
 				data->get_current_instance()->set_constant_buffer(
@@ -437,12 +444,24 @@ namespace App
 				auto* transform = entity->get_component<TransformComponent>();
 				if (renderer && mesh && transform)
 				{
-					vec.push_back(
-						std::make_tuple(
-							renderer,
-							mesh
+					if (!renderer->get_active())
+					{
+						continue;
+					}
+
+					const auto flag = renderer->get_flag();
+					if (
+						flag == PipelineFlag::None ||
+						flag == PipelineFlag::UnLit
 						)
-					);
+					{
+						vec.push_back(
+							std::make_tuple(
+								renderer,
+								mesh
+							)
+						);
+					}
 				}
 			}
 
@@ -466,11 +485,6 @@ namespace App
 			for (auto& component : vec)
 			{
 				auto& [renderer, mesh] = component;
-
-				if (!renderer->get_active())
-				{
-					continue;
-				}
 
 				auto transform_item = static_cast<TransformItem*>(renderer->get_transform_item());
 				transform_item->get_buffer()->get_current_instance()->set_constant_buffer(
@@ -593,18 +607,30 @@ namespace App
 				auto* affected = entity->get_component<LightAffectedComponent>();
 				if (renderer && mesh && transform && affected)
 				{
+					if (!renderer->get_active())
+					{
+						continue;
+					}
+
 					if (!affected->has_light())
 					{
 						continue;
 					}
 
-					vec.push_back(
-						std::make_tuple(
-							renderer,
-							mesh,
-							affected
+					const auto flag = renderer->get_flag();
+					if (
+						flag == PipelineFlag::None ||
+						flag == PipelineFlag::Lit
 						)
-					);
+					{
+						vec.push_back(
+							std::make_tuple(
+								renderer,
+								mesh,
+								affected
+							)
+						);
+					}
 				}
 			}
 
@@ -632,11 +658,6 @@ namespace App
 			for (auto& component : vec)
 			{
 				auto& [renderer, mesh, affected] = component;
-
-				if (!renderer->get_active())
-				{
-					continue;
-				}
 
 				auto transform_item = static_cast<TransformItem*>(renderer->get_transform_item());
 				transform_item->get_buffer()->get_current_instance()->set_constant_buffer(

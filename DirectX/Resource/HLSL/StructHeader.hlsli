@@ -81,6 +81,8 @@ cbuffer DirectionalLightData : register(b5)
     float3 directional_light_vec;
     
     float directional_light_padding;
+    
+    float4 directional_light_color;
 }
 
 /*

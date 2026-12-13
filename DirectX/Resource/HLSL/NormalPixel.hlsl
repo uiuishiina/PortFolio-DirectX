@@ -19,8 +19,7 @@ PS_OutPut main(VS_OutPutNormal input)
     float3 diffuse = color_data.rgb * NdotL;
 
     // ç≈èIÉJÉâÅ[
-    float3 final_color =
-        color_data.rgb * ambient + diffuse;
+    float3 final_color = color_data.rgb * ambient + diffuse;
 
     output.color = float4(final_color, color_data.a);
 

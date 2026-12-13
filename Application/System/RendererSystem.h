@@ -26,6 +26,14 @@ namespace DirectX {
 namespace App
 {
 
+	enum PipelineFlag
+	{
+		None,
+		UI,
+		UnLit,
+		Lit
+	};
+
 	struct RendererData final
 	{
 		using Float4 = HandyItems::Math::Float4;
@@ -43,11 +51,13 @@ namespace App
 			RemoveFunc func,
 			Entity* entity,
 			ITransformItem* item,
-			RendererBuffer* data
+			RendererBuffer* data,
+			PipelineFlag flag = {}
 		) :
 			entity_{ entity },
 			item_{ item },
 			buffer_{ data },
+			flag_{ flag },
 			IComponent{ id,func }
 		{}
 
@@ -76,9 +86,21 @@ namespace App
 			return data_;
 		}
 
+		void set_flag(PipelineFlag flag)
+		{
+			flag_ = flag;
+		}
+
+		PipelineFlag get_flag()const
+		{
+			return flag_;
+		}
+
 		void update();
 
 	private:
+
+		PipelineFlag flag_{};
 		RendererData data_{};
 
 		Entity* entity_{};

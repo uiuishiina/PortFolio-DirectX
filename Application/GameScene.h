@@ -313,10 +313,11 @@ namespace App
             ))
             {
                 light->get_data().light_vec = { -1,-1,0 };
+                light->get_data().light_color = { 1,1,0,1 };
             }
 
             if (auto* renderer = player->add_component(
-                system->create_component<RendererComponent>(player)
+                system->create_component<RendererComponent>(player, PipelineFlag::Lit)
             ))
             {
                 player->add_component(
@@ -352,8 +353,8 @@ namespace App
 
             }
 
-            if (box->add_component(
-                system->create_component<RendererComponent>(box)
+            if (auto* renderer = box->add_component(
+                system->create_component<RendererComponent>(box, PipelineFlag::UnLit)
             ))
             {
                 box->add_component(
@@ -365,13 +366,12 @@ namespace App
                 box->add_component(
                     system->create_component<SphereCollider>(box)
                 );
-                box->add_component(
-                    system->create_component<LightAffectedComponent>(
-                        directionallight->get_weak_component<LightComponent>()
-                    )
-                );
+                //box->add_component(
+                //    system->create_component<LightAffectedComponent>(
+                //        directionallight->get_weak_component<LightComponent>()
+                //    )
+                //);
 
-                auto* renderer = box->get_component<RendererComponent>();
                 renderer->get_data().color_ = { 1,1,1,1 };
 
                 auto* transform = box->get_component<TransformComponent>();
@@ -410,7 +410,7 @@ namespace App
             }
 
             if (floar->add_component(
-                system->create_component<RendererComponent>(floar)
+                system->create_component<RendererComponent>(floar, PipelineFlag::Lit)
             ))
             {
                 floar->add_component(
@@ -457,7 +457,7 @@ namespace App
             }
 
             if (sky->add_component(
-                system->create_component<RendererComponent>(sky)
+                system->create_component<RendererComponent>(sky, PipelineFlag::UnLit)
             ))
             {
                 sky->add_component(
@@ -484,7 +484,7 @@ namespace App
             }
 
             if (hpbar->add_component(
-                system->create_component<RendererComponent>(hpbar)
+                system->create_component<RendererComponent>(hpbar, PipelineFlag::UI)
             ))
             {
                 hpbar->add_component(
@@ -504,7 +504,7 @@ namespace App
             }
 
             if (menu->add_component(
-                system->create_component<RendererComponent>(menu)
+                system->create_component<RendererComponent>(menu, PipelineFlag::UI)
             ))
             {
                 menu->add_component(

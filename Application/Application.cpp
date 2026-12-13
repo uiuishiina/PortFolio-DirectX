@@ -33,7 +33,7 @@ Application::Application() {
     auto* renderer = system_.get_system<RendererSystem>();
 
     renderer->add_pipeline<RectTransformMeshPipeline>(RectTransformMeshPipeline::ScreenData{});
-    //renderer->add_pipeline<TransformMeshPipeline>();
+    renderer->add_pipeline<TransformMeshPipeline>();
     renderer->add_pipeline<NormalLithingPipeline>();
 
     auto* scene = system_.get_system<SceneManager>();

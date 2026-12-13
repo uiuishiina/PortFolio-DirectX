@@ -3,6 +3,7 @@
 
 #include"../Component.h"
 #include"../TransformComponent.h"
+#include"Math/BaseStruct/Float4.h"
 
 #include<memory>
 
@@ -31,9 +32,10 @@ namespace App
 	struct DirectionalLight
 	{
 		using Vector3 = TransformComponent::Vector3;
+		using Vector4 = HandyItems::Math::Float4;
 
 		Vector3 light_vec{};
-
+		Vector4 light_color{};
 	};
 
 	class LightComponent final : public IComponent
