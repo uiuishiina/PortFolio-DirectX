@@ -39,6 +39,7 @@ namespace App
 		using Float4 = HandyItems::Math::Float4;
 
 		Float4 color_ = { 1,1,1,1 };
+
 	};
 
 	class RendererComponent final : public IComponent
@@ -98,7 +99,11 @@ namespace App
 
 		void update();
 
+
+
 	private:
+
+
 
 		PipelineFlag flag_{};
 		RendererData data_{};

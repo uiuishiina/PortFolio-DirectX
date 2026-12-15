@@ -65,6 +65,7 @@
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateConstantBufferGroupFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateMeshFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateStaticConstantBufferFunc.h" />
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateTextureFunc.h" />
     <ClInclude Include="..\Application\System\DebugSystem.h" />
     <ClInclude Include="..\Application\System\Entity.h" />
     <ClInclude Include="..\Application\System\InputSystem.h" />
@@ -115,6 +116,7 @@
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\ResourceBarrier.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticConstantBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticResourceBase.h" />
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticTexture.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\UploadResourceBase.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\VertexBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\PiplineState.h" />

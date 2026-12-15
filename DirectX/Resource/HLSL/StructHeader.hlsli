@@ -85,6 +85,10 @@ cbuffer DirectionalLightData : register(b5)
     float4 directional_light_color;
 }
 
+/* == sampler == */
+
+SamplerState LinnerSampler : register(s0);
+
 /*
     Pixel
 */

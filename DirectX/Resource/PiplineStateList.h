@@ -148,6 +148,12 @@ namespace DirectX {
 							)
 						}
 					},
+					.samplers_ = {
+						Helper::RootSignatureHelper::add_liner_sampler(
+							0,
+							1
+						)
+					},
 					.flags_ = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT
 				}
 			};

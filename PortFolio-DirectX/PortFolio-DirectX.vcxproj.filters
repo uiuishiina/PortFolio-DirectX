@@ -749,6 +749,12 @@
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateConstantBufferGroupFunc.h">
       <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
     </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateTextureFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticTexture.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassObject\GPUResource</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
