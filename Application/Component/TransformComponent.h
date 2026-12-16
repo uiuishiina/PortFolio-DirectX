@@ -39,13 +39,19 @@ namespace App
 		Transform transform_;
 	};
 
+	struct RectVector2
+	{
+		int x_{};
+		int y_{};
+
+		bool operator == (const RectVector2& other) const = default;
+	};
+
 	struct RectTransform
 	{
-		using Vector2 = HandyItems::Math::Float2;
-
-		Vector2 position_{};
-		Vector2 size_{};
-		Vector2 pivot_{};
+		RectVector2 position_{};
+		RectVector2 size_{};
+		RectVector2 pivot_{};
 		float rotation_{};
 
 		bool operator == (const RectTransform& other) const = default;

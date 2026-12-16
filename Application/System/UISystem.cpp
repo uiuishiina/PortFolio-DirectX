@@ -1,0 +1,50 @@
+#include "UISystem.h"
+
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include<Windows.h>
+#include<Windowsx.h>
+
+
+namespace App
+{
+	WindowsSystem::SystemProc App::UISystem::ui_proc()
+	{
+		return [&](unsigned int msg, uintptr_t wParam, intptr_t lParam) {
+
+			switch (msg)
+			{
+				case WM_LBUTTONDOWN:
+				{
+					// クリック座標を取得
+					int x = GET_X_LPARAM(lParam);
+					int y = GET_Y_LPARAM(lParam);
+
+					// 押されているキーを取得
+					bool shift = (wParam & MK_SHIFT) != 0;
+					bool ctrl = (wParam & MK_CONTROL) != 0;
+
+					click_pos = { x,y };
+					debug_->debug_log("X = ", x, "Y = ", y);
+					break;
+				}
+				case WM_RBUTTONDOWN:
+				{
+					int x = GET_X_LPARAM(lParam);
+					int y = GET_Y_LPARAM(lParam);
+
+					break;
+				}
+				case WM_MOUSEMOVE:
+				{
+					int x = GET_X_LPARAM(lParam);
+					int y = GET_Y_LPARAM(lParam);
+
+					mouse_pos = { x,y };
+
+					break;
+				}
+			}
+		};
+	}
+}

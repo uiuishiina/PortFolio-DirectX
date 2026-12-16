@@ -66,10 +66,10 @@ cbuffer ScreenData : register(b3)
 
 cbuffer UITransform : register(b4)
 {
-    float2 ui_position;
-    float2 ui_size;
+    int2 ui_position;
+    int2 ui_size;
 
-    float2 ui_pivot;
+    int2 ui_pivot;
     float ui_rotation;
     
     
