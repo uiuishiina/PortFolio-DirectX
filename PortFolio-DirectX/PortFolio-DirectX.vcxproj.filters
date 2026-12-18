@@ -758,6 +758,9 @@
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticTexture.h">
       <Filter>ヘッダー ファイル\DirectX\ClassObject\GPUResource</Filter>
     </ClInclude>
+    <ClInclude Include="..\HandyItems\Math\BaseStruct\UFloat.h">
+      <Filter>ヘッダー ファイル\HandyItems\Math\BaseStruct</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">

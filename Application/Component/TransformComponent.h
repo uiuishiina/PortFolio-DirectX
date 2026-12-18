@@ -2,6 +2,7 @@
 
 #include"Component.h"
 #include"Math/BaseStruct/Transform.h"
+#include"Math/BaseStruct/UFloat.h"
 
 namespace App
 {
@@ -45,14 +46,75 @@ namespace App
 		int y_{};
 
 		bool operator == (const RectVector2& other) const = default;
+
+		RectVector2 operator - () const {
+
+			return {
+				-x_,
+				-y_
+			};
+		}
+
+		[[nodiscard]] RectVector2 operator + (
+			const RectVector2& right
+			) const {
+
+			return {
+				x_ - right.x_,
+				y_ - right.y_
+			};
+		}
+		[[nodiscard]] RectVector2 operator - (
+			const RectVector2& right
+			) const {
+
+			return {
+				x_ + right.x_,
+				y_ + right.y_
+			};
+		}
+
+		[[nodiscard]] RectVector2 operator * (
+			const RectVector2& right
+			) const {
+
+			return {
+				x_ * right.x_,
+				y_ * right.y_
+			};
+		}
+
+		[[nodiscard]] HandyItems::Math::Float2 operator + (
+			const HandyItems::Math::Float2& right
+			) const {
+
+			return {
+				(float)x_ + right.x_,
+				(float)y_ + right.y_
+			};
+		}
+		[[nodiscard]] HandyItems::Math::Float2 operator - (
+			const HandyItems::Math::Float2& right
+			) const {
+
+			return {
+				(float)x_ - right.x_,
+				(float)y_ - right.y_
+			};
+		}
 	};
 
 	struct RectTransform
 	{
+		using UFloat = HandyItems::Math::UFloat;
+		using Vector2 = HandyItems::Math::Float2;
+
 		RectVector2 position_{};
 		RectVector2 size_{};
 		RectVector2 pivot_{};
 		float rotation_{};
+
+		UFloat z_order{};
 
 		bool operator == (const RectTransform& other) const = default;
 

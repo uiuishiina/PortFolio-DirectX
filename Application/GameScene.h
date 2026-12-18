@@ -510,17 +510,24 @@ namespace App
                 menu->add_component(
                     system->create_component<MeshComponent>("UISquare")
                 );
+                menu->add_component(
+                    system->create_component<UIButton>(menu)
+                );
 
                 auto* renderer = menu->get_component<RendererComponent>();
                 renderer->get_data().color_ = { 0.8f,0.2f,0.8f,1 };
 
                 auto* rect = menu->get_component<RectTransformComponent>();
                 rect->get_transform().size_ = {
-                    200,150
+                    400,150
+                };
+                rect->get_transform().pivot_ = {
+                    -200,0
                 };
                 rect->get_transform().position_ = {
-                    1030,-520
+                    600,200
                 };
+                rect->get_transform().rotation_ = HandyItems::Math::MathF::deg_to_rad(90);
             }
 
             system->get_system<SceneManager>()->add_dont_destroy(

@@ -194,6 +194,7 @@
     <ClInclude Include="..\HandyItems\Math\BaseStruct\Matrix.h" />
     <ClInclude Include="..\HandyItems\Math\BaseStruct\Quaternion.h" />
     <ClInclude Include="..\HandyItems\Math\BaseStruct\Transform.h" />
+    <ClInclude Include="..\HandyItems\Math\BaseStruct\UFloat.h" />
     <ClInclude Include="..\HandyItems\Math\Function\MathF.h" />
     <ClInclude Include="..\HandyItems\Math\Function\MathFFloat2.h" />
     <ClInclude Include="..\HandyItems\Math\Function\MathFFloat3.h" />

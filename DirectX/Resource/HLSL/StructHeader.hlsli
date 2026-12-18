@@ -72,8 +72,7 @@ cbuffer UITransform : register(b4)
     int2 ui_pivot;
     float ui_rotation;
     
-    
-    float ui_padding;
+    float z_order;
 };
 
 cbuffer DirectionalLightData : register(b5)

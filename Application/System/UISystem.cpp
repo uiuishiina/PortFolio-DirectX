@@ -26,6 +26,16 @@ namespace App
 
 					click_pos = { x,y };
 					debug_->debug_log("X = ", x, "Y = ", y);
+
+					for (auto& obj : ui_obj_chasu)
+					{
+						if (obj->in_valid_range(click_pos))
+						{
+							obj->on_mouse_down(click_pos);
+							break;
+						}
+					}
+
 					break;
 				}
 				case WM_RBUTTONDOWN:
