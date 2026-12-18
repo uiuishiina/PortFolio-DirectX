@@ -16,13 +16,13 @@ VS_OutPutDefault main(VS_InputDefault input)
     rotatedPosition.y = localPosition.x * s + localPosition.y * c;
 
     float2 pixelPosition = rotatedPosition + ui_position + ui_pivot;
-
+    
     // ピクセル座標からNDCへ
     float2 ndcPosition;
 
-    ndcPosition.x = (pixelPosition.x / screen_size.x);
+    ndcPosition.x = (pixelPosition.x * 2 / screen_size.x);
 
-    ndcPosition.y = (pixelPosition.y / screen_size.y);
+    ndcPosition.y = (pixelPosition.y * 2 / screen_size.y);
 
     output.pos = float4(
         ndcPosition,

@@ -496,10 +496,10 @@ namespace App
 
                 auto* rect = hpbar->get_component<RectTransformComponent>();
                 rect->get_transform().size_ = {
-                    400,100
+                    200,50
                 };
                 rect->get_transform().position_ = {
-                    -800,600
+                    -400,300
                 };
             }
 
@@ -510,7 +510,7 @@ namespace App
                 menu->add_component(
                     system->create_component<MeshComponent>("UISquare")
                 );
-                menu->add_component(
+                auto* button = menu->add_component(
                     system->create_component<UIButton>(menu)
                 );
 
@@ -519,15 +519,21 @@ namespace App
 
                 auto* rect = menu->get_component<RectTransformComponent>();
                 rect->get_transform().size_ = {
-                    400,150
+                    50,50
                 };
                 rect->get_transform().pivot_ = {
-                    -200,0
+                    0,0
                 };
                 rect->get_transform().position_ = {
-                    600,200
+                    -600,200
                 };
+                rect->get_transform().z_order = 0.1f;
                 rect->get_transform().rotation_ = HandyItems::Math::MathF::deg_to_rad(90);
+
+                button->onclick = [&, rect]() {
+                    rect->get_transform().position_.x_ += 10;
+                    system->get_system<DebugSystem>()->debug_log("OnClick");
+                    };
             }
 
             system->get_system<SceneManager>()->add_dont_destroy(

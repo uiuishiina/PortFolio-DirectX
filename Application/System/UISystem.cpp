@@ -24,9 +24,11 @@ namespace App
 					bool shift = (wParam & MK_SHIFT) != 0;
 					bool ctrl = (wParam & MK_CONTROL) != 0;
 
-					click_pos = { x,y };
-					debug_->debug_log("X = ", x, "Y = ", y);
+					auto halfsize = RectVector2{ (int)(size_.width_ * 0.5f),(int)(size_.height_ * 0.5f) };
 
+					//	反転
+					click_pos = { x - halfsize.x_, halfsize.y_ - y };
+					
 					for (auto& obj : ui_obj_chasu)
 					{
 						if (obj->in_valid_range(click_pos))

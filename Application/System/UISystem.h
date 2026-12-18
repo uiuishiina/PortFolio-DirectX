@@ -51,29 +51,24 @@ namespace App
 		{
 			if (auto rect = rect_.lock())
 			{
-				auto transform = rect->get_transform();
+				const auto& transform = rect->get_transform();
 
 				const auto s = HandyItems::Math::MathF::sin(transform.rotation_);
 				const auto c = HandyItems::Math::MathF::cos(transform.rotation_);
 
-				auto localPosition = pos - transform.pivot_;
+				auto localPosition = pos - transform.position_ - transform.pivot_;
 
 				HandyItems::Math::Float2 rotatedPosition{};
 
 				rotatedPosition.x_ = localPosition.x_ * c + localPosition.y_ * s;
-
 				rotatedPosition.y_ = -localPosition.x_ * s + localPosition.y_ * c;
-
-				// Buttonのローカル座標に変換
-				rotatedPosition =  -transform.position_ + rotatedPosition;
 
 				// 矩形内部か判定
 				return
-					rotatedPosition.x_ >= transform .position_.x_ -transform.size_.x_ &&
-					rotatedPosition.y_ >= transform.position_.y_ -transform.size_.y_ &&
+					rotatedPosition.x_ >= -transform.size_.x_ &&
+					rotatedPosition.y_ >= -transform.size_.y_ &&
 					rotatedPosition.x_ <= transform.size_.x_ &&
 					rotatedPosition.y_ <= transform.size_.y_;
-
 			}
 
 			return false;
@@ -83,9 +78,14 @@ namespace App
 		{
 			if (auto rect = rect_.lock())
 			{
-				rect->get_transform().position_.x_ -= 10;
+				if (onclick)
+				{
+					onclick();
+				}
 			}
 		}
+
+		std::function<void()> onclick{};
 
 	};
 
@@ -124,6 +124,8 @@ namespace App
 			window_->add_system_proc<UISystem>(
 				ui_proc()
 			);
+
+			size_ = window_->get_window_size();
 
 			is_init = true;
 
@@ -195,6 +197,8 @@ namespace App
 
 		RectVector2 click_pos{};
 		RectVector2 mouse_pos{};
+
+		WindowSize size_{};
 
 		EntityManager* entity_{};
 		DebugSystem* debug_{};

@@ -60,8 +60,8 @@ namespace App
 			) const {
 
 			return {
-				x_ - right.x_,
-				y_ - right.y_
+				x_ + right.x_,
+				y_ + right.y_
 			};
 		}
 		[[nodiscard]] RectVector2 operator - (
@@ -69,8 +69,8 @@ namespace App
 			) const {
 
 			return {
-				x_ + right.x_,
-				y_ + right.y_
+				x_ - right.x_,
+				y_ - right.y_
 			};
 		}
 
