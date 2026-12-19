@@ -1,6 +1,6 @@
 #pragma once
 #include"../RendererSystem.h"
-
+#include<DirectXTex.h>
 
 namespace App
 {
