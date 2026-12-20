@@ -29,6 +29,7 @@ Application::Application() {
     system_.register_system<RendererSystem>();
     system_.register_system<PhysicsSystem>();
     system_.register_system<ColliderSystem>();
+    system_.register_system<ThreadSystem>(3,2);
     system_.register_system<UISystem>();
 
     auto* renderer = system_.get_system<RendererSystem>();

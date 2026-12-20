@@ -10,6 +10,7 @@
 #include"System/SceneManager.h"
 #include"System/TransformSystem.h"
 #include"System/UISystem.h"
+#include"System/ThreadSystem.h"
 
 namespace App
 {
@@ -20,6 +21,15 @@ namespace App
 		TypeList<EntityManager>,
 		TypeList<>,
 		TypeList<EntityManager>
+		>
+	{};
+
+	template<>
+	struct SystemTraits<ThreadSystem> :
+		SystemDependency<
+		TypeList<>,
+		TypeList<>,
+		TypeList<>
 		>
 	{};
 

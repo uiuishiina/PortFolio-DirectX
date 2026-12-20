@@ -761,6 +761,9 @@
     <ClInclude Include="..\HandyItems\Math\BaseStruct\UFloat.h">
       <Filter>ヘッダー ファイル\HandyItems\Math\BaseStruct</Filter>
     </ClInclude>
+    <ClInclude Include="..\Application\System\ThreadSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
