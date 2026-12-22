@@ -17,7 +17,7 @@ using namespace App;
 /// </summary>
 Application::Application() {
 
-    const std::uint32_t FPS = 60;    //  ミリ秒換算
+    const std::uint32_t FPS = 100;    //  ミリ秒換算
     const std::uint32_t width = 1280;
     const std::uint32_t height = 720;
 

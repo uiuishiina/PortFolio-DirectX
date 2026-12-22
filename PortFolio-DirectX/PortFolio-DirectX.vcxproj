@@ -28,6 +28,7 @@
     <ClCompile Include="..\Application\System\WIndowsSystem.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\Device.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\DXGI.cpp" />
+    <ClCompile Include="..\DirectX\ClassObject\GPUResource\StaticTexture.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\ShaderCompiler.cpp" />
     <ClCompile Include="..\DirectX\DirectXContext.cpp" />
     <ClCompile Include="..\DirectX\DirectXRenderer.cpp" />
@@ -102,6 +103,7 @@
     <ClInclude Include="..\DirectX\ClassModule\FrameResource.h" />
     <ClInclude Include="..\DirectX\ClassModule\FrameResourceIndex.h" />
     <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticConstantBufferResource.h" />
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticTextureResource.h" />
     <ClInclude Include="..\DirectX\ClassModule\UploadResources.h" />
     <ClInclude Include="..\DirectX\ClassObject\CommandAllocator.h" />
     <ClInclude Include="..\DirectX\ClassObject\CommandList.h" />
@@ -428,7 +430,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2022/x64/Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2026/x64/Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -451,7 +453,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2022/x64/Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2026/x64/Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>

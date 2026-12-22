@@ -4,6 +4,7 @@
 #include"System/CreateResourceFunc/CompileShaderFunc.h"
 #include"System/CreateResourceFunc/CreateMeshFunc.h"
 #include"System/CreateResourceFunc/CreateCameraFunc.h"
+#include"System/CreateResourceFunc/CreateTextureFunc.h"
 
 namespace App
 {

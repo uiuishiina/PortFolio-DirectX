@@ -245,8 +245,9 @@ namespace App
 		auto* entity = manager.get_system<EntityManager>();
 		auto* window = manager.get_system<WindowsSystem>();
 		auto* debug = manager.get_system<DebugSystem>();
+		auto* thread = manager.get_system<ThreadSystem>();
 
-		if (!entity ||!window || !debug)
+		if (!entity || !window || !debug || !thread)
 		{
 			return false;
 		}
@@ -262,6 +263,7 @@ namespace App
 		entity_ = entity;
 		main_window = window;
 		debug_ = debug;
+		thread_ = thread;
 
 		container_context = std::make_unique<ContainerContext>();
 		core_context = std::make_unique<CoreContext>();
@@ -307,7 +309,6 @@ namespace App
 			}
 		}
 
-		//	リソース初期化
 		if (!create_resource_func.empty())
 		{
 			for (auto& func : create_resource_func)
@@ -320,6 +321,7 @@ namespace App
 			}
 			create_resource_func.clear();
 		}
+
 
 		//	ここでpipeline初期化
 		pipelines_.erase(
@@ -359,28 +361,27 @@ namespace App
 		//	このUpdateで利用するインデックスに変更する
 		core_context->back_buffer_index->update_index();
 		core_context->frame_resource_index->update_index();
-		{
+		
+		auto component_task = thread_->submit([&]() {
 			for (auto& component : target_components.get_components())
 			{
 				component->update();
 			}
-		}
-		{
-			auto cameras = camera_components.get_components();
+			});
 
-			for (auto& camera : cameras)
+		auto camera_task = thread_->submit([&]() {
+			for (auto& camera : camera_components.get_components())
 			{
 				camera->get_camera()->update_camera_object();
 			}
-		}
-		{
-			auto lights = light_components.get_components();
-
-			for (auto& light : lights)
+			});
+		
+		auto lights_task = thread_->submit([&]() {
+			for (auto& light : light_components.get_components())
 			{
 				light->update_buffer();
 			}
-		}
+			});
 
 		auto current_resource_index = core_context->frame_resource_index->get_current_index();
 
@@ -390,6 +391,19 @@ namespace App
 
 		//	使えるまで待機
 		core_context->fence_.wait_to_completed_value(wait);
+
+		if (component_task.has_value())
+		{
+			component_task.value().wait();
+		}
+		if (camera_task.has_value())
+		{
+			camera_task.value().wait();
+		}
+		if (lights_task.has_value())
+		{
+			lights_task.value().wait();
+		}
 
 		//	フレームリソースリセット
 		core_context->frame_resources[current_resource_index]->reset_frame_resource();
@@ -411,18 +425,20 @@ namespace App
 				D3D12_RESOURCE_STATE_RENDER_TARGET
 			);
 
-			if (!create_resource_func.empty())
-			{
-				for (auto& func : create_resource_func)
+			auto create_task = thread_->submit([&]() {
+				if (!create_resource_func.empty())
 				{
-					func(
-						core_context.get(),
-						container_context.get(),
-						debug_
-					);
+					for (auto& func : create_resource_func)
+					{
+						func(
+							core_context.get(),
+							container_context.get(),
+							debug_
+						);
+					}
+					create_resource_func.clear();
 				}
-				create_resource_func.clear();
-			}
+				});
 
 			float color[4] = { 0,0,0,1 };
 			list->ClearRenderTargetView(
@@ -459,12 +475,16 @@ namespace App
 
 			list->SetDescriptorHeaps(1, p);
 
+			if (create_task.has_value())
+			{
+				create_task.value().wait();
+			}
+
 			if (main_camera)
 			{
 				if (!target_chasu.empty())
 				{
-					for (auto& pipeline : pipelines_)
-					{
+					for (auto& pipeline : pipelines_) {
 						pipeline->execute_pipeline(
 							main_camera,
 							target_chasu

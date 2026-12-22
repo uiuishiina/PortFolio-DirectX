@@ -231,6 +231,9 @@
     <ClCompile Include="..\DirectX\Helpers\TextureLoadHelper.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="..\DirectX\ClassObject\GPUResource\StaticTexture.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Application\Application.h">
@@ -769,6 +772,9 @@
     </ClInclude>
     <ClInclude Include="..\DirectX\Helpers\TextureLoadHelper.h">
       <Filter>ヘッダー ファイル\DirectX\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticTextureResource.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassModule\StaticDescriptor</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -2,10 +2,13 @@
 
 /* ========== Includeファイル ========== */
 
+#include<memory>
+
 //	DirectX
 #include"StaticResourceBase.h"
 
 #include"../../Helpers/TextureLoadHelper.h"
+#include"../../Helpers/DescriptorHeapHandles.h"
 
 /// <summary>
 /// DirectX名前空間
@@ -17,37 +20,44 @@ namespace DirectX {
 	/// </summary>
 	namespace ClassObject {
 
-		class StaticTexture final : public StaticResourceBase
+		class StaticTexture : public StaticResourceBase
 		{
+		public:
+			StaticTexture();
+			~StaticTexture();
 
 			[[nodiscard]] HRESULT create_texture(
 				ID3D12Device* device_,
 				ID3D12GraphicsCommandList* list_,
+				Helper::DescriptorHeapHandles handles,
 				Microsoft::WRL::ComPtr<ID3D12Resource>& upload_resource,
 				const std::wstring& path
-			)
+			);
+
+			[[nodiscard]] Helper::TextureLoadHelper::ScratchImage* get_image()const
 			{
-				auto image = Helper::TextureLoadHelper::load_texture(path);
-				if (!image.has_value())
-				{
-					return E_INVALIDARG;
-				}
+				return image_.get();
+			}
 
-				desc::StaticResourceDesc desc{};
+			[[nodiscard]] Helper::DescriptorHeapHandles get_handles() const noexcept {
 
-				desc.resource_desc = Helper::TextureLoadHelper::create_texture2D_desc(
-					image.value()
-				);
-
-				desc.final_state = D3D12_RESOURCE_STATE_GENERIC_READ;
+				return handles_;
 			}
 		private:
 
+			/// <summary>
+			/// ディスクリプターハンドル補助構造体
+			/// </summary>
+			Helper::DescriptorHeapHandles handles_{};
+
+			std::unique_ptr<Helper::TextureLoadHelper::ScratchImage> image_{};
+
+			DXGI_FORMAT format_{};
+			UINT mip_levels{};
+
 			[[nodiscard]] HRESULT create_resource_object(
 				ID3D12Device* device_
-			) override {
-
-			}
+			) override;
 		};
 
 	}

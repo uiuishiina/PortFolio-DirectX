@@ -3,6 +3,7 @@
 #include"System.h"
 #include"DebugSystem.h"
 #include"WindowsSystem.h"
+#include"ThreadSystem.h"
 #include"../Component/ComponentManager.h"
 #include"RendererPipeline/IRendererPipeline.h"
 #include"../Component/RendererComponent/MeshComponent.h"
@@ -344,6 +345,7 @@ namespace App
 		EntityManager* entity_{};
 		WindowsSystem* main_window{};
 		DebugSystem* debug_{};
+		ThreadSystem* thread_{};
 
 		CameraComponent::Camera* main_camera{};
 

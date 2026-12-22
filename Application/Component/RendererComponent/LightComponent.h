@@ -1,5 +1,4 @@
 #pragma once
-
 #include"../Component.h"
 #include"../TransformComponent.h"
 #include"Math/BaseStruct/Float4.h"

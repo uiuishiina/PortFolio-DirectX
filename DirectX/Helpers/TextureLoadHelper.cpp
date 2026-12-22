@@ -13,7 +13,7 @@ std::optional<DirectX::ScratchImage> TextureLoadHelper::load_texture(
     const std::wstring& path
 )
 {
-    const auto ext = std::filesystem::path(path).extension().wstring();
+    auto ext = std::filesystem::path(path).extension().wstring();
 
     std::transform(
         ext.begin(),
@@ -73,6 +73,7 @@ D3D12_RESOURCE_DESC TextureLoadHelper::create_texture2D_desc(
     const ScratchImage& image
 )
 {
+
     const auto& meta = image.GetMetadata();
 
     return GPUResourceDescHelper::get_tex2D_desc(
@@ -82,4 +83,27 @@ D3D12_RESOURCE_DESC TextureLoadHelper::create_texture2D_desc(
         meta.arraySize,
         meta.mipLevels
     );
+}
+
+std::vector<D3D12_SUBRESOURCE_DATA> TextureLoadHelper::prepare_upload(
+    ID3D12Device* device_,
+    const ScratchImage& image
+)
+{
+    std::vector<D3D12_SUBRESOURCE_DATA> subresources;
+
+    const auto hr = PrepareUpload(
+        device_,
+        image.GetImages(),
+        image.GetImageCount(),
+        image.GetMetadata(),
+        subresources
+    );
+
+    if (FAILED(hr))
+    {
+        return {};
+    }
+
+    return subresources;
 }
