@@ -532,7 +532,7 @@ namespace App
 
                 button->onclick = [&, rect]() {
                     rect->get_transform().position_.x_ += 10;
-                    system->get_system<DebugSystem>()->debug_log("OnClick");
+                   // system->get_system<DebugSystem>()->debug_log("OnClick");
                     };
             }
 

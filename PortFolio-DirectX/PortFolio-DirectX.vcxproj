@@ -35,6 +35,7 @@
     <ClCompile Include="..\DirectX\Helpers\GPUResourceDescHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\GPUResourceHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\PiplineStateHelper.cpp" />
+    <ClCompile Include="..\DirectX\Helpers\TextureLoadHelper.cpp" />
     <ClCompile Include="..\DirectX\Initializer\InitializeCore.cpp" />
     <ClCompile Include="..\DirectX\Initializer\InitializeLog.cpp" />
     <ClCompile Include="..\Entry\Entry.cpp" />
@@ -151,6 +152,7 @@
     <ClInclude Include="..\DirectX\Helpers\PiplineStateReference.h" />
     <ClInclude Include="..\DirectX\Helpers\PiplineStateHelper.h" />
     <ClInclude Include="..\DirectX\Helpers\RootSignatureHelper.h" />
+    <ClInclude Include="..\DirectX\Helpers\TextureLoadHelper.h" />
     <ClInclude Include="..\DirectX\Initializer\InitializeCore.h" />
     <ClInclude Include="..\DirectX\Initializer\InitializeLog.h" />
     <ClInclude Include="..\DirectX\Initializer\InitializePath.h" />
