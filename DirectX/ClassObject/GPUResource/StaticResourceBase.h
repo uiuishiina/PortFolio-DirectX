@@ -55,7 +55,7 @@ namespace DirectX {
 				///		LONG_PTR	SlicePitch;	= データ全体のメモリサイズ
 				/// }
 				/// </details>
-				std::vector<D3D12_SUBRESOURCE_DATA> data_{};
+				std::vector<D3D12_SUBRESOURCE_DATA> buffer_{};
 
 				/* ========== Publicメンバー関数 ========== */
 
@@ -71,7 +71,7 @@ namespace DirectX {
 					UINT64 size
 				) {
 
-					data_.push_back({
+					buffer_.push_back({
 						data,
 						static_cast<LONG_PTR>(size),
 						static_cast<LONG_PTR>(size)
@@ -88,7 +88,7 @@ namespace DirectX {
 					std::span<const T> span
 				) {
 
-					data_.push_back({
+					buffer_.push_back({
 						span.data(),
 						static_cast<LONG_PTR>(span.size_bytes()),
 						static_cast<LONG_PTR>(span.size_bytes())
@@ -109,7 +109,7 @@ namespace DirectX {
 					LONG_PTR slice_pitch
 				) {
 
-					data_.push_back({
+					buffer_.push_back({
 						data,
 						row_pitch,
 						slice_pitch
@@ -140,6 +140,11 @@ namespace DirectX {
 			/// </summary>
 			ResourceBarrier barrier_{ D3D12_RESOURCE_STATE_COPY_DEST };
 
+			/// <summary>
+			/// バッファデータメモリサイズ
+			/// </summary>
+			UINT64 buffer_size{};
+
 			/* ========== Protectedメンバー関数 ========== */
 
 			/* ===== 初期化関数 ===== */
@@ -160,7 +165,7 @@ namespace DirectX {
 			) {
 
 				//	データがないなら作成しない
-				if (desc.data_.empty()) {
+				if (desc.buffer_.empty()) {
 					return E_INVALIDARG;
 				}
 
@@ -175,7 +180,7 @@ namespace DirectX {
 				}
 
 				//	サイズ計算
-				const auto num_subresources = static_cast<UINT>(desc.data_.size());
+				const auto num_subresources = static_cast<UINT>(desc.buffer_.size());
 				const auto upload_size = Helper::GPUResourceHelper::get_required_intermediate_size(
 					resource_.Get(),
 					0,
@@ -201,7 +206,7 @@ namespace DirectX {
 					0,
 					0,
 					num_subresources,
-					desc.data_.data()
+					desc.buffer_.data()
 				)) {
 
 					return E_FAIL;

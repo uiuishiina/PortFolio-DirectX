@@ -6,7 +6,6 @@
 #include<Windows.h>
 
 #include"Window.h"
-#include"../Application/ApplicationDataShare.h"
 #include"./Debug/DebugLogSystem.h"
 
 using namespace Windows;

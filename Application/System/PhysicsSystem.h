@@ -17,6 +17,10 @@ namespace App
 		CollisionInfo info{};
 	};
 
+	/*
+		物理を扱うManager
+	*/
+
 	class PhysicsSystem final : public ISystem
 	{
 	public:
@@ -81,11 +85,11 @@ namespace App
 
 				const auto velocityA = info.a_physics
 					? info.a_physics->get_linear_velocity()
-					: TransformItem::Vector3{};
+					: TransformComponent::Vector3{};
 
 				const auto velocityB = info.b_physics
 					? info.b_physics->get_linear_velocity()
-					: TransformItem::Vector3{};
+					: TransformComponent::Vector3{};
 
 				// 相対速度
 				const auto relative_velocity = velocityB - velocityA;
@@ -156,7 +160,7 @@ namespace App
 								dynamicA * dynamicB
 							);
 
-						TransformItem::Vector3 friction_impulse{};
+						TransformComponent::Vector3 friction_impulse{};
 
 						// 静止摩擦 or 動摩擦
 						if (HandyItems::Math::MathF::abs(jt)
@@ -217,14 +221,14 @@ namespace App
 		}
 
 		template<typename Component>
-		std::unique_ptr<Component> create_component(
+		SharedPtr<Component> create_component(
 			Entity* entity
 		)
 		{
 			if constexpr (std::is_same_v<Component, PhysicsComponent>)
 			{
-				auto* transform = entity->get_component<TransformComponent>();
-				if (!transform)
+				auto transform = entity->get_weak_component<TransformComponent>();
+				if (!transform.lock())
 				{
 					return nullptr;
 				}
@@ -234,11 +238,6 @@ namespace App
 			{
 				return nullptr;
 			}
-		}
-
-		void unlink_component(ComponentUniqueID id)
-		{
-			physics_components.unlink_component(id);
 		}
 
 		void add_collision_info(const CollisionInfo& info)
@@ -284,6 +283,7 @@ namespace App
 
 		ComponentManager<PhysicsComponent> physics_components{};
 		std::vector<CollisionPhysicsInfo> infos_{};
+		
 	};
 
 	template<>

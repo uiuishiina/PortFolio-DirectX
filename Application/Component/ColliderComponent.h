@@ -3,7 +3,7 @@
 #include"Component.h"
 #include<functional>
 #include<variant>
-#include"RendererComponent/TransformComponent.h"
+#include"../System/TransformSystem.h"
 
 #include"Bit/BitFlag.h"
 
@@ -23,15 +23,15 @@ namespace App
 	template<>
 	struct ColliderInfo<SphereCollider>
 	{
-		TransformItem::Transform transform_{};
+		TransformComponent::Transform transform_{};
 		float radius_{};
 	};
 
 	template<>
 	struct ColliderInfo<BoxCollider>
 	{
-		TransformItem::Transform transform_{};
-		TransformItem::Vector3 half_size{};
+		TransformComponent::Transform transform_{};
+		TransformComponent::Vector3 half_size{};
 	};
 
 	using ColliderVariant = std::variant<
@@ -44,6 +44,7 @@ namespace App
 	{
 		Player,
 		Floor,
+		Enemy,
 
 		Count
 	};
@@ -66,8 +67,8 @@ namespace App
 		IColliderConponent* self_{};
 		IColliderConponent* other_{};
 
-		TransformItem::Vector3 normal_{};
-		TransformItem::Vector3 contact_point{};
+		TransformComponent::Vector3 normal_{};
+		TransformComponent::Vector3 contact_point{};
 
 		float penetration_depth{};
 	};
@@ -171,7 +172,20 @@ namespace App
 					}
 			};
 
-			if (is_triger)
+			if (state == App::CollisionState::Exit)
+			{
+				if (is_triger)
+				{
+					func(on_trigger_exit, info);
+				}
+				else
+				{
+					func(on_collition_exit, info);
+				}
+				return;
+			}
+
+			if (is_triger || info.other_->is_triger)
 			{
 				switch (state)
 				{
@@ -181,13 +195,9 @@ namespace App
 				case App::CollisionState::Stay:
 					func(on_trigger_stay, info);
 					break;
-				case App::CollisionState::Exit:
-					func(on_trigger_exit, info);
-					break;
 				default:
 					break;
 				}
-
 			}
 			else
 			{
@@ -198,9 +208,6 @@ namespace App
 					break;
 				case App::CollisionState::Stay:
 					func(on_collition_stay, info);
-					break;
-				case App::CollisionState::Exit:
-					func(on_collition_exit, info);
 					break;
 				default:
 					break;
@@ -271,7 +278,7 @@ namespace App
 			};
 		}
 
-		TransformItem::Vector3 size_{ 1,1,1 };
+		TransformComponent::Vector3 size_{ 1,1,1 };
 
 	};
 

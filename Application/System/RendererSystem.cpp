@@ -245,8 +245,9 @@ namespace App
 		auto* entity = manager.get_system<EntityManager>();
 		auto* window = manager.get_system<WindowsSystem>();
 		auto* debug = manager.get_system<DebugSystem>();
+		auto* thread = manager.get_system<ThreadSystem>();
 
-		if (!entity ||!window || !debug)
+		if (!entity || !window || !debug || !thread)
 		{
 			return false;
 		}
@@ -262,6 +263,7 @@ namespace App
 		entity_ = entity;
 		main_window = window;
 		debug_ = debug;
+		thread_ = thread;
 
 		container_context = std::make_unique<ContainerContext>();
 		core_context = std::make_unique<CoreContext>();
@@ -276,7 +278,7 @@ namespace App
 			{
 				{ 0, 1, 0, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, D3D12_DESCRIPTOR_HEAP_FLAG_NONE },
 				{ 0, 1, 0, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, D3D12_DESCRIPTOR_HEAP_FLAG_NONE },
-				{ 0, 0, 20, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE }
+				{ 10, 0, 20, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE }
 			}
 		))
 		{
@@ -298,7 +300,15 @@ namespace App
 		//	コマンドリストリセット
 		core_context->graphic_list.reset_list(allocator.get());
 
-		//	リソース初期化
+		for (auto& pipeline : pipelines_)
+		{
+			auto func_vec = pipeline->get_resource_order();
+			for (auto& func : func_vec)
+			{
+				create_resource_func.push_back(func);
+			}
+		}
+
 		if (!create_resource_func.empty())
 		{
 			for (auto& func : create_resource_func)
@@ -310,17 +320,34 @@ namespace App
 				);
 			}
 			create_resource_func.clear();
+
+			for (auto& back : callback_func)
+			{
+				back();
+			}
+			callback_func.clear();
 		}
 
+
 		//	ここでpipeline初期化
-		for (auto& pipeline : pipelines_)
-		{
-			pipeline->init_pipeline(
-				core_context.get(),
-				container_context.get(),
-				debug_
-			);
-		}
+		pipelines_.erase(
+			std::remove_if(
+				pipelines_.begin(),
+				pipelines_.end(),
+				[&](auto& pipeline)
+				{
+					return !pipeline->init_pipeline(
+						core_context.get(),
+						container_context.get(),
+						debug_
+					);
+				}
+			),
+			pipelines_.end()
+		);
+
+
+		
 
 		//	コマンドリストをクローズ
 		core_context->graphic_list->Close();
@@ -340,22 +367,27 @@ namespace App
 		//	このUpdateで利用するインデックスに変更する
 		core_context->back_buffer_index->update_index();
 		core_context->frame_resource_index->update_index();
-		{
-			auto transforms = transform_components.get_components();
-
-			for (auto& data : transforms)
+		
+		auto component_task = thread_->submit([&]() {
+			for (auto& component : target_components.get_components())
 			{
-				data->get_transform_item()->update_buffer();
+				component->update();
 			}
-		}
-		{
-			auto cameras = camera_components.get_components();
+			});
 
-			for (auto& camera : cameras)
+		auto camera_task = thread_->submit([&]() {
+			for (auto& camera : camera_components.get_components())
 			{
 				camera->get_camera()->update_camera_object();
 			}
-		}
+			});
+		
+		auto lights_task = thread_->submit([&]() {
+			for (auto& light : light_components.get_components())
+			{
+				light->update_buffer();
+			}
+			});
 
 		auto current_resource_index = core_context->frame_resource_index->get_current_index();
 
@@ -365,6 +397,19 @@ namespace App
 
 		//	使えるまで待機
 		core_context->fence_.wait_to_completed_value(wait);
+
+		if (component_task.has_value())
+		{
+			component_task.value().wait();
+		}
+		if (camera_task.has_value())
+		{
+			camera_task.value().wait();
+		}
+		if (lights_task.has_value())
+		{
+			lights_task.value().wait();
+		}
 
 		//	フレームリソースリセット
 		core_context->frame_resources[current_resource_index]->reset_frame_resource();
@@ -386,18 +431,26 @@ namespace App
 				D3D12_RESOURCE_STATE_RENDER_TARGET
 			);
 
-			if (!create_resource_func.empty())
-			{
-				for (auto& func : create_resource_func)
+			auto create_task = thread_->submit([&]() {
+				if (!create_resource_func.empty())
 				{
-					func(
-						core_context.get(),
-						container_context.get(),
-						debug_
-					);
+					for (auto& func : create_resource_func)
+					{
+						func(
+							core_context.get(),
+							container_context.get(),
+							debug_
+						);
+					}
+					create_resource_func.clear();
+
+					for (auto& back : callback_func)
+					{
+						back();
+					}
+					callback_func.clear();
 				}
-				create_resource_func.clear();
-			}
+				});
 
 			float color[4] = { 0,0,0,1 };
 			list->ClearRenderTargetView(
@@ -434,12 +487,16 @@ namespace App
 
 			list->SetDescriptorHeaps(1, p);
 
+			if (create_task.has_value())
+			{
+				create_task.value().wait();
+			}
+
 			if (main_camera)
 			{
 				if (!target_chasu.empty())
 				{
-					for (auto& pipeline : pipelines_)
-					{
+					for (auto& pipeline : pipelines_) {
 						pipeline->execute_pipeline(
 							main_camera,
 							target_chasu
@@ -500,7 +557,7 @@ namespace App
 		}
 	}
 
-	std::unique_ptr<MeshComponent> RendererSystem::create_mesh_component(const std::string& mesh_name)
+	SharedPtr<MeshComponent> RendererSystem::create_mesh_component(const std::string& mesh_name)
 	{
 		auto component = mesh_components.create_component(
 			container_context->draw_object_container.get_draw_object(
@@ -510,7 +567,7 @@ namespace App
 		return component;
 	}
 
-	std::unique_ptr<CameraComponent> RendererSystem::create_camera_component(const std::string& camera_name)
+	SharedPtr<CameraComponent> RendererSystem::create_camera_component(const std::string& camera_name)
 	{
 		auto component = camera_components.create_component(
 			container_context->camera_object_container.get_camera_object(
@@ -520,42 +577,110 @@ namespace App
 		return component;
 	}
 
-	TransformItem::TransformItem()
+	SharedPtr<LightComponent> RendererSystem::create_light_component()
 	{
-		buffer_ = std::make_unique<TransformItem::transform_buffer>();
-	}
-	TransformItem::~TransformItem() = default;
+		auto component = light_components.create_component();
+		if (!component->create_buffer(
+			core_context.get(),
+			container_context.get()
+		))
+		{
+			return nullptr;
+		}
 
-	bool TransformItem::create_transform_item(
+		return component;
+	}
+
+	LightComponent::LightComponent(
+		const ComponentUniqueID& id,
+		RemoveFunc func
+	)
+		:
+		IComponent{ id,func }
+	{
+		buffer_ = std::make_unique<light_buffer>();
+	}
+
+	bool LightComponent::create_buffer(
 		DirectX::CoreContext* core,
 		DirectX::ContainerContext* container
-	)
-	{
+	) {
+
 		const auto hr = buffer_->create_constant_buffer_group(
 			core->device_.get(),
 			container->heap_container.get_heap_allocator(
 				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
 			),
 			core->frame_resource_index.get(),
-			transform_.get_matrix()
+			data_
 		);
 
-		previous_transform = transform_;
+		return FAILED(hr) ? false : true;
+	}
+
+	void LightComponent::update_buffer()
+	{
+		buffer_->update_buffer(data_);
+	}
+
+	std::unique_ptr<RendererComponent::RendererBuffer> RendererSystem::create_data()
+	{
+		auto data = std::make_unique<RendererComponent::RendererBuffer>();
+
+		const auto hr = data->create_constant_buffer_group(
+			core_context->device_.get(),
+			container_context->heap_container.get_heap_allocator(
+				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
+			),
+			core_context->frame_resource_index.get(),
+			RendererData{}
+		);
+		if (FAILED(hr))
+		{
+			return nullptr;
+		}
+
+		return data;
+	}
+
+	TransformItem::TransformItem(
+		TransformComponent* component
+	) :
+		component_{ component }
+	{
+		buffer_ = std::make_unique<TransformItem::transform_buffer>();
+	}
+
+	TransformItem::~TransformItem() = default;
+
+	bool TransformItem::create_item(
+		DirectX::CoreContext* core,
+		DirectX::ContainerContext* container
+	)
+	{
+		const auto& transform = component_->get_transform();
+
+		const auto hr = buffer_->create_constant_buffer_group(
+			core->device_.get(),
+			container->heap_container.get_heap_allocator(
+				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
+			),
+			core->frame_resource_index.get(),
+			transform.get_matrix()
+		);
+
+		previous_transform = transform;
 		index_size = core->frame_resource_index->get_size();
 
 		return FAILED(hr) ? false : true;
 	}
 
-	TransformItem::transform_buffer* TransformItem::get_buffer() const noexcept
-	{
-		return buffer_.get();
-	}
-
 	void TransformItem::update_buffer()
 	{
-		if (transform_ != previous_transform)
+		const auto transform = component_->get_transform();
+		if (transform != previous_transform)
 		{
-			previous_transform = transform_;
+			previous_transform = transform;
 			dirty_size = index_size;
 		}
 
@@ -565,10 +690,70 @@ namespace App
 		}
 
 		buffer_->update_buffer(
-			transform_.get_matrix()
+			transform.get_matrix()
 		);
 
 		--dirty_size;
+	}
+
+	RectTransformItem::RectTransformItem(
+		RectTransformComponent* component
+	):
+		component_{component}
+	{
+		buffer_ = std::make_unique<RectTransformItem::rect_buffer>();
+	}
+
+	RectTransformItem::~RectTransformItem() = default;
+
+
+	bool RectTransformItem::create_item(
+		DirectX::CoreContext* core,
+		DirectX::ContainerContext* container
+	)
+	{
+		const auto rect = component_->get_transform();
+
+		const auto hr = buffer_->create_constant_buffer_group(
+			core->device_.get(),
+			container->heap_container.get_heap_allocator(
+				Container::DescriptorHeapKey{ D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV }
+			),
+			core->frame_resource_index.get(),
+			rect
+		);
+
+		previous_transform = rect;
+		index_size = core->frame_resource_index->get_size();
+
+		return FAILED(hr) ? false : true;
+	}
+
+	void RectTransformItem::update_buffer()
+	{
+		const auto rect = component_->get_transform();
+		if (rect != previous_transform)
+		{
+			previous_transform = rect;
+			dirty_size = index_size;
+		}
+
+		if (dirty_size <= 0)
+		{
+			return;
+		}
+
+		buffer_->update_buffer(
+			rect
+		);
+
+		--dirty_size;
+	}
+
+	void RendererComponent::update()
+	{
+		item_->update_buffer();
+		buffer_->update_buffer(renderer_data);
 	}
 
 }

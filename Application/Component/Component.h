@@ -5,6 +5,7 @@
 #include<typeinfo>
 #include<functional>
 
+#include<memory>
 #include"Others/NonCopyableBase.h"
 
 /// <summary>
@@ -73,6 +74,12 @@ namespace App
 		RemoveFunc func_{};
 
 	};
+
+	template<typename T>
+	using SharedPtr = std::shared_ptr<T>;
+
+	template<typename T>
+	using WeakPtr = std::weak_ptr<T>;
 
 	template<typename T>
 	struct ComponentTraits;

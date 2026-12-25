@@ -35,6 +35,7 @@ namespace App
 				)
 			{
 				physics_ = p;
+				physics_->mass_ = 3.0f;
 			}
 			if (
 				auto* p = get_component<SphereCollider>();
@@ -54,18 +55,20 @@ namespace App
 
 					if (info.other_->get_entity()->get_name() == "Floar")
 					{
-						if (transform_)
-						{
-							transform_->get_transform().translation_ = {
-								0,5,0
-							};
-						}
-						if (physics_)
-						{
-							physics_->set_linear_velocity({
-								0,0,0
-							});
-						}
+						//if (transform_)
+						//{
+						//	transform_->get_transform().translation_ = {
+						//		0,5,0
+						//	};
+						//}
+						//if (physics_)
+						//{
+						//	physics_->set_linear_velocity({
+						//		0,0,0
+						//	});
+						//}
+
+
 					}
 				};
 			}
@@ -106,6 +109,15 @@ namespace App
 				{
 					move.z_ = -speed_;
 				}
+				
+				if (input_->get_action_state(
+					InputAction::keyP
+				) == ActionState::Hold)
+				{
+					transform_->get_transform().rotate_local(
+						{ 0,0.01f,0,1 }
+					);
+				}
 
 				transform_->get_transform().translate_world(
 					move
@@ -117,7 +129,7 @@ namespace App
 				{
 					if(physics_ && !is_jump)
 					{
-						physics_->add_impulse({ 0,0.1f,0 });
+						physics_->add_impulse({ 0,14.0f,0 });
 						is_jump = true;
 					}
 				}
@@ -132,6 +144,7 @@ namespace App
 						collider_->is_triger = !collider_->is_triger;
 					}
 				}
+
 			}
 		}
 
@@ -149,8 +162,6 @@ namespace App
 		TransformComponent* transform_{};
 		PhysicsComponent*	physics_{};
 		IColliderConponent*	collider_{};
-
-
 
 	};
 }

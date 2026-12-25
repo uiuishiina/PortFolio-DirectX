@@ -113,11 +113,11 @@ DirectXRenderer::~DirectXRenderer() = default;
 
     desc_.shader_.emplace(
         make_shader_desc(
-            Resource::Shaders::NormalVertex
+            Resource::Shaders::DefaultVertex
         ));
     desc_.shader_.emplace(
         make_shader_desc(
-            Resource::Shaders::NormalPixel
+            Resource::Shaders::DefaultPixel
         ));
 
     /* -- Color -- */
@@ -142,7 +142,7 @@ DirectXRenderer::~DirectXRenderer() = default;
 
     desc_.pipline_.emplace_root(
         make_root_desc(
-            Resource::RootSignatures::Normal
+            Resource::RootSignatures::Default
         ));
     desc_.pipline_.emplace_root(
         make_root_desc(
@@ -158,7 +158,7 @@ DirectXRenderer::~DirectXRenderer() = default;
 
     desc_.pipline_.emplace_pipline(
         make_pipline_desc(
-            Resource::PiplineStates::Normal
+            Resource::PiplineStates::Default
         ));
     desc_.pipline_.emplace_pipline(
         make_pipline_desc(

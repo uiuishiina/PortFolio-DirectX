@@ -24,17 +24,16 @@
     <ClCompile Include="..\Application\System\InputSystem.cpp" />
     <ClCompile Include="..\Application\System\RendererSystem.cpp" />
     <ClCompile Include="..\Application\System\System.cpp" />
+    <ClCompile Include="..\Application\System\UISystem.cpp" />
+    <ClCompile Include="..\Application\System\WIndowsSystem.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\Device.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\DXGI.cpp" />
+    <ClCompile Include="..\DirectX\ClassObject\GPUResource\StaticTexture.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\ShaderCompiler.cpp" />
-    <ClCompile Include="..\DirectX\DirectXContext.cpp" />
-    <ClCompile Include="..\DirectX\DirectXRenderer.cpp" />
-    <ClCompile Include="..\DirectX\DirectXUpdater.cpp" />
     <ClCompile Include="..\DirectX\Helpers\GPUResourceDescHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\GPUResourceHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\PiplineStateHelper.cpp" />
-    <ClCompile Include="..\DirectX\Initializer\InitializeCore.cpp" />
-    <ClCompile Include="..\DirectX\Initializer\InitializeLog.cpp" />
+    <ClCompile Include="..\DirectX\Helpers\TextureLoadHelper.cpp" />
     <ClCompile Include="..\Entry\Entry.cpp" />
     <ClCompile Include="..\HandyItems\Debug\ConvertString.cpp" />
     <ClCompile Include="..\HandyItems\Debug\DebugLogOutPut.cpp" />
@@ -43,22 +42,27 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Application\Application.h" />
-    <ClInclude Include="..\Application\ApplicationClock.h" />
-    <ClInclude Include="..\Application\ApplicationDataShare.h" />
     <ClInclude Include="..\Application\Component\ColliderComponent.h" />
     <ClInclude Include="..\Application\Component\Component.h" />
     <ClInclude Include="..\Application\Component\ComponentManager.h" />
     <ClInclude Include="..\Application\Component\PhysicsComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\CameraComponent.h" />
+    <ClInclude Include="..\Application\Component\RendererComponent\LightAffectedComponent.h" />
+    <ClInclude Include="..\Application\Component\RendererComponent\LightComponent.h" />
     <ClInclude Include="..\Application\Component\RendererComponent\MeshComponent.h" />
-    <ClInclude Include="..\Application\Component\RendererComponent\TransformComponent.h" />
+    <ClInclude Include="..\Application\Component\RendererComponent\TransformItem.h" />
+    <ClInclude Include="..\Application\Component\TransformComponent.h" />
+    <ClInclude Include="..\Application\GameScene.h" />
     <ClInclude Include="..\Application\Player.h" />
     <ClInclude Include="..\Application\SystemComfig.h" />
     <ClInclude Include="..\Application\System\ClockSystem.h" />
     <ClInclude Include="..\Application\System\ColliderSystem.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CompileShaderFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateCameraFunc.h" />
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateConstantBufferGroupFunc.h" />
     <ClInclude Include="..\Application\System\CreateResourceFunc\CreateMeshFunc.h" />
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateStaticConstantBufferFunc.h" />
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateTextureFunc.h" />
     <ClInclude Include="..\Application\System\DebugSystem.h" />
     <ClInclude Include="..\Application\System\Entity.h" />
     <ClInclude Include="..\Application\System\InputSystem.h" />
@@ -67,8 +71,11 @@
     <ClInclude Include="..\Application\System\RendererPipeline\IRendererPipeline.h" />
     <ClInclude Include="..\Application\System\RendererPipeline\MeshPipeline.h" />
     <ClInclude Include="..\Application\System\RendererSystem.h" />
+    <ClInclude Include="..\Application\System\SceneManager.h" />
     <ClInclude Include="..\Application\System\System.h" />
-    <ClInclude Include="..\Application\System\TransformComponentSystem.h" />
+    <ClInclude Include="..\Application\System\ThreadSystem.h" />
+    <ClInclude Include="..\Application\System\TransformSystem.h" />
+    <ClInclude Include="..\Application\System\UISystem.h" />
     <ClInclude Include="..\Application\System\WindowsSystem.h" />
     <ClInclude Include="..\DirectX\ClassModule\BackBufferIndex.h" />
     <ClInclude Include="..\DirectX\ClassModule\CurrentIndexBase.h" />
@@ -89,6 +96,8 @@
     <ClInclude Include="..\DirectX\ClassModule\FrameContext.h" />
     <ClInclude Include="..\DirectX\ClassModule\FrameResource.h" />
     <ClInclude Include="..\DirectX\ClassModule\FrameResourceIndex.h" />
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticConstantBufferResource.h" />
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticTextureResource.h" />
     <ClInclude Include="..\DirectX\ClassModule\UploadResources.h" />
     <ClInclude Include="..\DirectX\ClassObject\CommandAllocator.h" />
     <ClInclude Include="..\DirectX\ClassObject\CommandList.h" />
@@ -104,7 +113,9 @@
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\RenderTarget.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\RenderTarget\BackBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\ResourceBarrier.h" />
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticConstantBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticResourceBase.h" />
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticTexture.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\UploadResourceBase.h" />
     <ClInclude Include="..\DirectX\ClassObject\GPUResource\VertexBuffer.h" />
     <ClInclude Include="..\DirectX\ClassObject\PiplineState.h" />
@@ -119,23 +130,8 @@
     <ClInclude Include="..\DirectX\Container\PiplineStateContainer.h" />
     <ClInclude Include="..\DirectX\Container\RootSignatureContainer.h" />
     <ClInclude Include="..\DirectX\Container\ShaderContainer.h" />
+    <ClInclude Include="..\DirectX\Container\StaticResourceContainer.h" />
     <ClInclude Include="..\DirectX\CoreContext.h" />
-    <ClInclude Include="..\DirectX\DirectXContext.h" />
-    <ClInclude Include="..\DirectX\DirectXEnder.h" />
-    <ClInclude Include="..\DirectX\DirectXInitializer.h" />
-    <ClInclude Include="..\DirectX\DirectXRenderer.h" />
-    <ClInclude Include="..\DirectX\DirectXUpdater.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_barriers.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_check_feature_support.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_core.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_default.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_pipeline_state_stream.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_property_format_table.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_render_pass.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_resource_helpers.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_root_signature.h" />
-    <ClInclude Include="..\DirectX\External\d3dx12_state_object.h" />
     <ClInclude Include="..\DirectX\Helpers\CameraObjectPathDesc.h" />
     <ClInclude Include="..\DirectX\Helpers\CommandPathDesc.h" />
     <ClInclude Include="..\DirectX\Helpers\DescriptorHeapHandles.h" />
@@ -147,6 +143,7 @@
     <ClInclude Include="..\DirectX\Helpers\PiplineStateReference.h" />
     <ClInclude Include="..\DirectX\Helpers\PiplineStateHelper.h" />
     <ClInclude Include="..\DirectX\Helpers\RootSignatureHelper.h" />
+    <ClInclude Include="..\DirectX\Helpers\TextureLoadHelper.h" />
     <ClInclude Include="..\DirectX\Initializer\InitializeCore.h" />
     <ClInclude Include="..\DirectX\Initializer\InitializeLog.h" />
     <ClInclude Include="..\DirectX\Initializer\InitializePath.h" />
@@ -191,6 +188,7 @@
     <ClInclude Include="..\HandyItems\Math\BaseStruct\Matrix.h" />
     <ClInclude Include="..\HandyItems\Math\BaseStruct\Quaternion.h" />
     <ClInclude Include="..\HandyItems\Math\BaseStruct\Transform.h" />
+    <ClInclude Include="..\HandyItems\Math\BaseStruct\UFloat.h" />
     <ClInclude Include="..\HandyItems\Math\Function\MathF.h" />
     <ClInclude Include="..\HandyItems\Math\Function\MathFFloat2.h" />
     <ClInclude Include="..\HandyItems\Math\Function\MathFFloat3.h" />
@@ -201,53 +199,119 @@
     <ClInclude Include="..\HandyItems\Others\NonCopyableBase.h" />
     <ClInclude Include="..\HandyItems\Others\UniquePtr.h" />
     <ClInclude Include="..\HandyItems\Tuple\TupleBase.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_barriers.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_core.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_resource_helpers.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_barriers.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_check_feature_support.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_core.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_default.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_pipeline_state_stream.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_property_format_table.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_render_pass.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_resource_helpers.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_root_signature.h" />
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_state_object.h" />
     <ClInclude Include="..\Windows\Window.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </None>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ColorVertex.hlsl">
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
-      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorVertex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantPixel.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </FxCompile>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\DefaultVertex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\DefaultPixel.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -260,30 +324,36 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <D3DX12_COMPAT_MODE>Custom</D3DX12_COMPAT_MODE>
+  </PropertyGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(ProjectDir)..\My-d3dx12-helper\msbuild\Helper.Props" />
+  </ImportGroup>
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <ImportGroup Label="Shared">
@@ -339,15 +409,18 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;SUBSYSTEM_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems;$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SupportJustMyCode>true</SupportJustMyCode>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2026/x64/Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -359,15 +432,18 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;SUBSYSTEM_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)../HandyItems;$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SupportJustMyCode>true</SupportJustMyCode>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2026/x64/Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>

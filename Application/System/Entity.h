@@ -28,28 +28,30 @@ namespace App
 		};
 
 		template<typename Component>
-		bool add_component(
-			std::unique_ptr<Component> component
+		Component* add_component(
+			SharedPtr<Component> component
 		)
 		{
 			if (!component)
 			{
-				return false;
+				return nullptr;
 			}
 
 			const auto id = get_component_id<Component>();
 
 			if (components_.contains(id))
 			{
-				return false;
+				return nullptr;
 			}
+
+			auto* p = component.get();
 
 			components_.emplace(
 				id,
 				std::move(component)
 			);
 
-			return true;
+			return p;
 		}
 
 		template<typename Component>
@@ -65,6 +67,21 @@ namespace App
 			return static_cast<Component*>(
 				it->second.get()
 				);
+		}
+
+		template<typename Component>
+		WeakPtr<Component> get_weak_component()
+		{
+			const auto it = components_.find(get_component_id<Component>());
+
+			if (it == components_.end())
+			{
+				return {};
+			}
+
+			auto derived = std::dynamic_pointer_cast<Component>(it->second);
+
+			return derived;
 		}
 
 		template<typename Component>
@@ -99,7 +116,7 @@ namespace App
 
 		EntityName name_{};
 
-		std::unordered_map<ComponentID, std::unique_ptr<IComponent>> components_{};
+		std::unordered_map<ComponentID, SharedPtr<IComponent>> components_{};
 
 	};
 }

@@ -6,6 +6,7 @@
 #include"Container/PiplineStateContainer.h"
 #include"Container/DrawObjectConteiner.h"
 #include"Container/CameraObjectContainer.h"
+#include"Container/StaticResourceContainer.h"
 
 namespace DirectX {
 
@@ -40,6 +41,11 @@ namespace DirectX {
 		/// カメラオブジェクトコンテナインスタンス
 		/// </summary>
 		Container::CameraObjectContainer camera_object_container{};
+
+		/// <summary>
+		/// 静的リソースコンテナインスタンス
+		/// </summary>
+		Container::StaticResourceContainer static_resource_container{};
 
 	};
 }

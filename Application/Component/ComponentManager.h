@@ -10,14 +10,21 @@ namespace App
 	{
 	public:
 
+		explicit ComponentManager(
+			const std::function<void(const ComponentUniqueID&)>& func = {}
+		):
+			on_erase_func{ func }
+		{
+		}
+
 		template<typename T = Component,typename... Args>
-		std::unique_ptr<T> create_component(
+		SharedPtr<T> create_component(
 			Args&&... args
 		)
 		{
 			const auto id = ++next_id;
 
-			auto component = std::make_unique<T>(
+			auto component = std::make_shared<T>(
 				id,
 				[this, id]()
 				{
@@ -35,9 +42,19 @@ namespace App
 
 		void unlink_component(ComponentUniqueID id)
 		{
-			if (components_.contains(id))
+			auto it = components_.find(id);
+			if (it != components_.end())
 			{
+				/*
+					UnlinkにSystemのUnlinkがが入っている
+					入れ替えると再起するため抜けれない
+					しかし、
+				*/
 				components_.erase(id);
+				if (on_erase_func)
+				{
+					on_erase_func(id);
+				}
 			}
 		}
 
@@ -65,6 +82,8 @@ namespace App
 	private:
 
 		ComponentID next_id{};
+
+		std::function<void(const ComponentUniqueID&)> on_erase_func{};
 
 		std::unordered_map<ComponentUniqueID, Component*> components_{};
 

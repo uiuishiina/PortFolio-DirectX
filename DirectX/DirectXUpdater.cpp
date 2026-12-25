@@ -4,8 +4,6 @@
 #include"DirectXUpdater.h"
 #include"ClassModule/FrameContext.h"
 
-#include"../Application/ApplicationDataShare.h"
-
 using namespace DirectX;
 
 /* ========== Publicメンバー関数 ========== */

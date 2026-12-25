@@ -272,33 +272,7 @@ namespace HandyItems {
 
 			/* ===== 比較 ===== */
 
-			/// <summary>
-			/// 等値比較演算子
-			/// </summary>
-			/// <param name="right">右辺値</param>
-			/// <returns>比較結果</returns>
-			[[nodiscard]] bool operator == (
-				const Float2& right
-				) const {
-
-				return (
-					x_ == right.x_ && 
-					y_ == right.y_
-					);
-			}
-
-			/// <summary>
-			/// 非等値比較演算子
-			/// </summary>
-			/// <param name="right">右辺値</param>
-			/// <returns>比較結果</returns>
-			[[nodiscard]] bool operator != (
-				const Float2& right
-				) const {
-
-				return !(*this == right);
-			}
-			
+			bool operator == (const Float2&) const = default;
 
 			/* ===== その他 ===== */
 

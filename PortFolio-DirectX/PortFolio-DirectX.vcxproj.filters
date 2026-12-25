@@ -106,9 +106,6 @@
     <Filter Include="ヘッダー ファイル\DirectX\Resource">
       <UniqueIdentifier>{812a1238-c8cd-4573-9fae-7880e5103545}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\DirectX\External">
-      <UniqueIdentifier>{108ddf68-b8a5-404c-b634-03b4099f6212}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ヘッダー ファイル\DirectX\Helpers">
       <UniqueIdentifier>{942db7c8-f3c9-4ab7-8dc8-a6ad1bae79f7}</UniqueIdentifier>
     </Filter>
@@ -145,6 +142,21 @@
     <Filter Include="ヘッダー ファイル\Applicaton\System\CreateResourceFunc">
       <UniqueIdentifier>{abc89930-52e1-4d14-8d99-00d8bf1c1fc1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper">
+      <UniqueIdentifier>{6d2522ca-e783-4e27-ba83-5995d5b4b075}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include">
+      <UniqueIdentifier>{5a6bf74b-bf2c-4111-b54d-5130fa228061}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include\Custom">
+      <UniqueIdentifier>{31a14769-ed92-4d8a-96b1-8454d3c8c405}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\My-d3dx12-Helper\Include\Official">
+      <UniqueIdentifier>{b3e09466-5688-42c1-abbc-da28a41b8da5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\DirectX\ClassModule\StaticDescriptor">
+      <UniqueIdentifier>{038accf4-93ce-4c3a-878b-6eb37b51ff16}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Entry\Entry.cpp">
@@ -162,26 +174,14 @@
     <ClCompile Include="..\HandyItems\Debug\DebugLogSystem.cpp">
       <Filter>ソース ファイル\HandyItems\Debug</Filter>
     </ClCompile>
-    <ClCompile Include="..\DirectX\DirectXRenderer.cpp">
-      <Filter>ソース ファイル\DirectX</Filter>
-    </ClCompile>
     <ClCompile Include="..\DirectX\ClassObject\DXGI.cpp">
       <Filter>ソース ファイル\DirectX\ClassObject</Filter>
     </ClCompile>
     <ClCompile Include="..\DirectX\ClassObject\Device.cpp">
       <Filter>ソース ファイル\DirectX\ClassObject</Filter>
     </ClCompile>
-    <ClCompile Include="..\DirectX\Initializer\InitializeCore.cpp">
-      <Filter>ソース ファイル\DirectX\Initializer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\DirectX\DirectXUpdater.cpp">
-      <Filter>ソース ファイル\DirectX</Filter>
-    </ClCompile>
     <ClCompile Include="..\DirectX\ClassObject\ShaderCompiler.cpp">
       <Filter>ソース ファイル\DirectX\ClassObject</Filter>
-    </ClCompile>
-    <ClCompile Include="..\DirectX\DirectXContext.cpp">
-      <Filter>ソース ファイル\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="..\DirectX\Helpers\PiplineStateHelper.cpp">
       <Filter>ソース ファイル\DirectX\Heplers</Filter>
@@ -195,9 +195,6 @@
     <ClCompile Include="..\DirectX\Helpers\GPUResourceHelper.cpp">
       <Filter>ソース ファイル\DirectX\Heplers</Filter>
     </ClCompile>
-    <ClCompile Include="..\DirectX\Initializer\InitializeLog.cpp">
-      <Filter>ソース ファイル\DirectX\Initializer</Filter>
-    </ClCompile>
     <ClCompile Include="..\Application\System\InputSystem.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
@@ -208,6 +205,18 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="..\Application\System\System.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Application\System\WIndowsSystem.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Application\System\UISystem.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\DirectX\Helpers\TextureLoadHelper.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\DirectX\ClassObject\GPUResource\StaticTexture.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -329,20 +338,8 @@
     <ClInclude Include="..\HandyItems\Container\ReferenceVector.h">
       <Filter>ヘッダー ファイル\HandyItems\Container</Filter>
     </ClInclude>
-    <ClInclude Include="..\Application\ApplicationDataShare.h">
-      <Filter>ヘッダー ファイル\Applicaton</Filter>
-    </ClInclude>
     <ClInclude Include="..\HandyItems\Tuple\TupleBase.h">
       <Filter>ヘッダー ファイル\HandyItems\Tuple</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXRenderer.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXContext.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXInitializer.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="..\DirectX\ClassObject\DXGI.h">
       <Filter>ヘッダー ファイル\DirectX\ClassObject</Filter>
@@ -389,12 +386,6 @@
     <ClInclude Include="..\DirectX\ClassModule\FrameResource.h">
       <Filter>ヘッダー ファイル\DirectX\ClassModule</Filter>
     </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXUpdater.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXEnder.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
     <ClInclude Include="..\DirectX\ClassModule\FrameContext.h">
       <Filter>ヘッダー ファイル\DirectX\ClassModule</Filter>
     </ClInclude>
@@ -412,39 +403,6 @@
     </ClInclude>
     <ClInclude Include="..\DirectX\ClassObject\RootSignature.h">
       <Filter>ヘッダー ファイル\DirectX\ClassObject</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_barriers.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_check_feature_support.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_core.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_default.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_pipeline_state_stream.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_property_format_table.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_render_pass.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_resource_helpers.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_root_signature.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\External\d3dx12_state_object.h">
-      <Filter>ヘッダー ファイル\DirectX\External</Filter>
     </ClInclude>
     <ClInclude Include="..\DirectX\Helpers\RootSignatureHelper.h">
       <Filter>ヘッダー ファイル\DirectX\Helpers</Filter>
@@ -608,16 +566,10 @@
     <ClInclude Include="..\DirectX\ClassModule\DrawPath\PiplinePath.h">
       <Filter>ヘッダー ファイル\DirectX\ClassModule\DrawPath</Filter>
     </ClInclude>
-    <ClInclude Include="..\Application\ApplicationClock.h">
-      <Filter>ヘッダー ファイル\Applicaton</Filter>
-    </ClInclude>
     <ClInclude Include="..\Application\System\Entity.h">
       <Filter>ヘッダー ファイル\Applicaton\System</Filter>
     </ClInclude>
     <ClInclude Include="..\Application\System\System.h">
-      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Application\System\TransformComponentSystem.h">
       <Filter>ヘッダー ファイル\Applicaton\System</Filter>
     </ClInclude>
     <ClInclude Include="..\Application\Component\Component.h">
@@ -680,7 +632,7 @@
     <ClInclude Include="..\Application\System\PhysicsSystem.h">
       <Filter>ヘッダー ファイル\Applicaton\System</Filter>
     </ClInclude>
-    <ClInclude Include="..\Application\Component\RendererComponent\TransformComponent.h">
+    <ClInclude Include="..\Application\Component\RendererComponent\TransformItem.h">
       <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
     </ClInclude>
     <ClInclude Include="..\Application\Component\PhysicsComponent.h">
@@ -692,27 +644,136 @@
     <ClInclude Include="..\Application\Component\ColliderComponent.h">
       <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
     </ClInclude>
+    <ClInclude Include="..\Application\System\SceneManager.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\GameScene.h">
+      <Filter>ヘッダー ファイル\Applicaton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\UISystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\TransformSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\TransformComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_barriers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_barriers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_check_feature_support.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_core.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_default.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_pipeline_state_stream.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_property_format_table.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_render_pass.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_resource_helpers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_root_signature.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Official\d3dx12_state_object.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Official</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticConstantBuffer.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassObject\GPUResource</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticConstantBufferResource.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassModule\StaticDescriptor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateStaticConstantBufferFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\Container\StaticResourceContainer.h">
+      <Filter>ヘッダー ファイル\DirectX\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_core.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
+    </ClInclude>
+    <ClInclude Include="..\My-d3dx12-Helper\Include\Custom\d3dx12_resource_helpers.h">
+      <Filter>ヘッダー ファイル\My-d3dx12-Helper\Include\Custom</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\LightAffectedComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\Component\RendererComponent\LightComponent.h">
+      <Filter>ヘッダー ファイル\Applicaton\Component\RendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateConstantBufferGroupFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\CreateResourceFunc\CreateTextureFunc.h">
+      <Filter>ヘッダー ファイル\Applicaton\System\CreateResourceFunc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassObject\GPUResource\StaticTexture.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassObject\GPUResource</Filter>
+    </ClInclude>
+    <ClInclude Include="..\HandyItems\Math\BaseStruct\UFloat.h">
+      <Filter>ヘッダー ファイル\HandyItems\Math\BaseStruct</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Application\System\ThreadSystem.h">
+      <Filter>ヘッダー ファイル\Applicaton\System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\Helpers\TextureLoadHelper.h">
+      <Filter>ヘッダー ファイル\DirectX\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\DirectX\ClassModule\StaticDescriptor\StaticTextureResource.h">
+      <Filter>ヘッダー ファイル\DirectX\ClassModule\StaticDescriptor</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <FxCompile Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ColorVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantPixel.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ColorVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ColorPixel.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\DefaultVertex.hlsl">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
-    <FxCompile Include="..\DirectX\Resource\HLSL\ConstantVertex.hlsl">
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\StructHeader.hlsli">
       <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
-    </FxCompile>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\UIVertex.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\DefaultPixel.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalPixel.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="..\DirectX\Resource\HLSL\NormalVertex.hlsl">
+      <Filter>ヘッダー ファイル\DirectX\Resource\HLSL</Filter>
+    </CopyFileToFolders>
   </ItemGroup>
 </Project>

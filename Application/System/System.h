@@ -1,6 +1,7 @@
 #pragma once
 
 #include"../Component/Component.h"
+#include"../Component/TransformComponent.h"
 #include"Entity.h"
 
 #include<queue>
@@ -22,6 +23,10 @@ namespace App
 
 	class SystemManager;
 
+
+	/*
+		システムの基盤インターフェース
+	*/
 	class ISystem : HandyItems::others::NonCopyableBase
 	{
 	public:
@@ -41,13 +46,13 @@ namespace App
 
 		const char* get_name() const noexcept
 		{
-			return name_;
+			return name_.c_str();
 		}
 
 	protected:
 
 		bool is_init = false;
-		const char* name_{};
+		std::string name_{};
 
 	};
 
@@ -55,6 +60,10 @@ namespace App
 	struct TypeList
 	{};
 
+
+	/*
+		Systemの処理順を決める構造体
+	*/
 	template<typename Init,typename Update,typename Shutdown>
 	struct SystemDependency
 	{
@@ -80,7 +89,9 @@ namespace App
 		std::vector<SystemID> shutdown_before{};
 	};
 
-
+	/*
+		Entityを管理、生成、破棄など行うManager
+	*/
 	class EntityManager final : public ISystem
 	{
 	public:
@@ -90,8 +101,10 @@ namespace App
 			ISystem::name_ = "EntityManager";
 		}
 
-		bool init_system(SystemManager& manager) override 
-		{ 
+		bool init_system(SystemManager& manager) override
+		{
+			manager_ = &manager;
+
 			is_init = true;
 			return is_init;
 		}
@@ -99,32 +112,12 @@ namespace App
 		template<typename T = Entity>
 		T* create_entity(
 			const std::string& name
-		)
-		{
-			const auto id = ++next_id;
-			auto entity = std::make_unique<T>(
-				id,
-				name
-			);
+		);
 
-			if (entitys_.try_emplace(
-				id,
-				std::move(entity)
-			).second)
-			{
-				entity_names.emplace(
-					name,
-					id
-				);
-
-				auto* pEntity = entitys_[id].get();
-				new_entitys.push_back(pEntity);
-
-				return static_cast<T*>(pEntity);
-			}
-
-			return nullptr;
-		}
+		template<typename T = Entity>
+		T* create_ui_entity(
+			const std::string& name
+		);
 
 		Entity* get_entity(
 			const EntityID& id
@@ -147,14 +140,17 @@ namespace App
 			const EntityID& id
 		)
 		{
-			if (entitys_.contains(id))
-			{
-				auto it = entitys_.find(id);
+			auto func = [&, id]() {
+				if (entitys_.contains(id))
+				{
+					auto it = entitys_.find(id);
 
-				it->second->ondestroy();
+					it->second->ondestroy();
 
-				entitys_.erase(id);
-			}
+					entitys_.erase(id);
+				}
+			};
+			delete_funcs.push_back(func);
 		}
 
 		void delete_entity(
@@ -190,6 +186,15 @@ namespace App
 			{
 				entity->update();
 			}
+
+			if (!delete_funcs.empty())
+			{
+				for (auto& func : delete_funcs)
+				{
+					func();
+				}
+				delete_funcs.clear();
+			}
 		}
 
 		void clear_entitys()
@@ -219,11 +224,19 @@ namespace App
 
 		EntityID next_id{};
 
+		SystemManager* manager_{};
+
 		std::unordered_map<EntityName, EntityID> entity_names{};
 		std::unordered_map<EntityID, std::unique_ptr<Entity>> entitys_{};
 		std::vector<Entity*> new_entitys{};
 
+		std::vector<std::function<void()>> delete_funcs{};
+
 	};
+
+	/*
+		Systemの全体制御を行うManager
+	*/
 
 	class SystemManager final
 	{
@@ -330,7 +343,7 @@ namespace App
 		}
 
 		template<typename Component, typename... Args>
-		std::unique_ptr<Component> create_component(
+		SharedPtr<Component> create_component(
 			Args&&... args
 		)
 		{
@@ -497,4 +510,79 @@ namespace App
 		std::vector<SystemID> shutdown_order{};
 
 	};
+
+
+
+
+	template<typename T>
+	T* EntityManager::create_entity(
+		const std::string& name
+	)
+	{
+		const auto id = ++next_id;
+		auto entity = std::make_unique<T>(
+			id,
+			name
+		);
+
+		if (entitys_.try_emplace(
+			id,
+			std::move(entity)
+		).second)
+		{
+			entity_names.emplace(
+				name,
+				id
+			);
+
+			auto* pEntity = entitys_[id].get();
+			new_entitys.push_back(pEntity);
+
+			if (pEntity->add_component(
+				manager_->create_component<TransformComponent>()
+			))
+			{
+				return static_cast<T*>(pEntity);
+			}
+		}
+
+		return nullptr;
+	}
+
+	template<typename T>
+	T* EntityManager::create_ui_entity(
+		const std::string& name
+	)
+	{
+		const auto id = ++next_id;
+		auto entity = std::make_unique<T>(
+			id,
+			name
+		);
+
+		if (entitys_.try_emplace(
+			id,
+			std::move(entity)
+		).second)
+		{
+			entity_names.emplace(
+				name,
+				id
+			);
+
+			auto* pEntity = entitys_[id].get();
+			new_entitys.push_back(pEntity);
+
+			if (pEntity->add_component(
+				manager_->create_component<RectTransformComponent>()
+			))
+			{
+				return static_cast<T*>(pEntity);
+			}
+		}
+
+		return nullptr;
+	}
+
+
 }

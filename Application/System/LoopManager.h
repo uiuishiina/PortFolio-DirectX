@@ -8,6 +8,11 @@
 
 namespace App
 {
+	/*
+	
+		SystemのLoopを制御するManager
+	*/
+
 	class LoopManager final
 	{
 	public:
@@ -143,11 +148,14 @@ namespace App
 
 				if (foucs_ != foucs) {
 					foucs_ = foucs;
+					debug->debug_log("LoopManager Foucs = ", foucs_);
 				}
 				
 				if (clock)
 				{
+					clock->update_clock();
 					const auto& delta_time = clock->get_delta_time();
+
 					loop_time += delta_time;
 					clock->wait_fixed_to_skip(5);
 
@@ -165,7 +173,7 @@ namespace App
 					}
 				}
 
-				if (foucs_) {
+				if (foucs_ && !window->get_window_moving()) {
 					system_->update_system();
 				}
 

@@ -140,6 +140,11 @@ namespace App
 		}
 	};
 
+
+	/*
+		Keyとアクションを紐づけるManager
+	*/
+
 	template<typename Action, HandyItems::Enum::concepts::EnumHasCount... InputEnums>
 	class BindActionManager
 	{
@@ -228,6 +233,9 @@ namespace App
 		Up
 	};
 
+	/*
+		アクションの全体管理をするManager
+	*/
 
 	class ActionManager
 	{
@@ -370,7 +378,7 @@ namespace App
 		}
 
 		template<typename Component>
-		std::unique_ptr<Component> create_component()
+		SharedPtr<Component> create_component()
 		{
 			if constexpr (std::is_same_v<Component, InputComponent>)
 			{
@@ -411,7 +419,12 @@ namespace App
 
 		ActionManager action_Manager{ &device_ };
 
-		ComponentManager<InputComponent> components_{};
+		ComponentManager<InputComponent> components_{
+			[this](const ComponentUniqueID& id)
+			{
+				unlink_component(id);
+			}
+		};
 	};
 
 

@@ -2,6 +2,7 @@
 #include"System.h"
 #include"DebugSystem.h"
 #include"PhysicsSystem.h"
+#include"ThreadSystem.h"
 #include"../Component/ColliderComponent.h"
 #include"../Component/ComponentManager.h"
 
@@ -53,7 +54,7 @@ namespace App
 			info.is_collition = true;
 			info.info_.penetration_depth = HandyItems::Math::MathF::sqrt(radius_ - length);
 			info.info_.normal_ = distance > 0.0f
-				? length_vec / distance : TransformItem::Vector3{ 1.0f, 0.0f, 0.0f };
+				? length_vec / distance : TransformComponent::Vector3{ 1.0f, 0.0f, 0.0f };
 
 
 			return info;
@@ -62,7 +63,7 @@ namespace App
 
 	class OBB final
 	{
-		using Vector3 = TransformItem::Vector3;
+		using Vector3 = TransformComponent::Vector3;
 	public:
 		struct OBBData
 		{
@@ -156,7 +157,7 @@ namespace App
 	{
 		using Sphere = ColliderInfo<SphereCollider>;
 		using Box = ColliderInfo<BoxCollider>;
-		using Vector3 = TransformItem::Vector3;
+		using Vector3 = TransformComponent::Vector3;
 	public:
 
 		static CollitionAlgorithmInfo check(
@@ -288,8 +289,9 @@ namespace App
 			auto* entity = manager.get_system<EntityManager>();
 			auto* debug = manager.get_system<DebugSystem>();
 			auto* physics = manager.get_system<PhysicsSystem>();
+			auto* thread = manager.get_system<ThreadSystem>();
 
-			if (!debug || !entity || !physics)
+			if (!debug || !entity || !physics || !thread)
 			{
 				return false;
 			}
@@ -297,6 +299,7 @@ namespace App
 			entity_ = entity;
 			debug_ = debug;
 			physics_ = physics;
+			thread_ = thread;
 
 			is_init = true;
 
@@ -305,12 +308,16 @@ namespace App
 
 		void update_system() override
 		{
-			std::vector<CollitionAlgorithmInfo> algorithm_infos{};
 
 			for (auto& collider : collider_chasu)
 			{
 				collider->update();
 			}
+			
+			using CollisionTask = WorkerManager::WorkResult<std::function<CollitionAlgorithmInfo()>>;
+
+			std::vector<CollitionAlgorithmInfo> algorithm_infos{};
+			std::vector<CollisionTask> collitiojn_{};
 
 			//	数が多くない読みで簡易
 			for (int i = 0; i < collider_chasu.size(); i++)
@@ -319,31 +326,50 @@ namespace App
 				{
 					auto* a = collider_chasu[i];
 					auto* b = collider_chasu[j];
-
+					
 					if (collision_enable(a, b))
 					{
+
 						auto infoA = a->get_collider_info();
 						auto infoB = b->get_collider_info();
 
-						auto result = std::visit(
-							[](const auto& lhs, const auto& rhs)
+						auto task = thread_->submit([a, b, infoA, infoB]()
 							{
-								using T = std::decay_t<decltype(lhs)>;
-								using U = std::decay_t<decltype(rhs)>;
+								auto result = std::visit(
+									[](const auto& lhs, const auto& rhs)
+									{
+										using T = std::decay_t<decltype(lhs)>;
+										using U = std::decay_t<decltype(rhs)>;
 
-								return CollitionAlgorithm<T, U>::check(lhs, rhs);
-							},
-							infoA,
-							infoB
-						);
-						if (result.is_collition)
+										return CollitionAlgorithm<T, U>::check(lhs, rhs);
+									},
+									infoA,
+									infoB
+								);
+
+								if (result.is_collition)
+								{
+									result.a_collider = a;
+									result.b_collider = b;
+								}
+
+								return result;
+							});
+
+						if (task.has_value())
 						{
-							result.a_collider = a;
-							result.b_collider = b;
-							algorithm_infos.push_back(std::move(result));
+							collitiojn_.push_back(std::move(task.value()));
 						}
-
 					}
+				}
+			}
+
+			for (auto& future : collitiojn_)
+			{
+				auto result = future.get();
+				if (result.is_collition)
+				{
+					algorithm_infos.push_back(std::move(result));
 				}
 			}
 
@@ -354,10 +380,6 @@ namespace App
 
 			for (auto& algorithm_info : algorithm_infos)
 			{
-				if (!algorithm_info.is_collition)
-				{
-					continue;
-				}
 
 				auto info = algorithm_info.info_;
 
@@ -392,7 +414,7 @@ namespace App
 
 		template<typename Component,typename... Args>
 		requires std::derived_from<Component,IColliderConponent>
-		std::unique_ptr<Component> create_component(
+		SharedPtr<Component> create_component(
 			Entity* entity,
 			Args&&... args
 		)
@@ -414,13 +436,12 @@ namespace App
 			return component;
 		}
 
-		void unlink_component(ComponentUniqueID id)
+	private:
+
+		void unlink_component(const ComponentUniqueID& id)
 		{
-			collider_components.unlink_component(id);
 			collider_chasu = collider_components.get_components();
 		}
-
-	private:
 
 		bool collision_enable(IColliderConponent* a, IColliderConponent* b) const
 		{
@@ -451,11 +472,18 @@ namespace App
 		EntityManager* entity_{};
 		DebugSystem* debug_{};
 		PhysicsSystem* physics_{};
+		ThreadSystem* thread_{};
 
 		CollisionFilterMode filter_mode{};
 
-		ComponentManager<IColliderConponent> collider_components{};
 		std::vector<IColliderConponent*> collider_chasu{};
+		ComponentManager<IColliderConponent> collider_components{ 
+			[this](const ComponentUniqueID& id) 
+			{
+				unlink_component(id);
+			}
+		};
+
 	};
 
 	template<>

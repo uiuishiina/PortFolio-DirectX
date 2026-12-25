@@ -28,6 +28,12 @@ namespace App
 	/* ========== 前方宣言 ========== */
 
 	class DebugSystem;
+	class RendererSystem;
+	using CreateResourceFunc = std::function<void(
+		DirectX::CoreContext*,
+		DirectX::ContainerContext*,
+		DebugSystem*
+		)>;
 
 	class IRendererPipeline
 	{
@@ -35,6 +41,8 @@ namespace App
 		using MainCamera = DirectX::ClassModule::DescriptorGroup::CameraObject;
 
 		virtual ~IRendererPipeline() = default;
+
+		virtual std::vector<CreateResourceFunc> get_resource_order() { return {}; };
 
 		virtual bool init_pipeline(
 			DirectX::CoreContext*,

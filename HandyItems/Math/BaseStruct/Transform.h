@@ -1,5 +1,6 @@
 #pragma once
 
+#include"../Function/MathFFloat2.h"
 #include"../Function/MathFFloat3.h"
 #include"../Function/MathFQuaternion.h"
 #include"../Function/MathFMatrix.h"

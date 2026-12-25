@@ -128,5 +128,109 @@ namespace DirectX {
 				}
 			}
 		};
+
+		class StaticDescriptorResource : HandyItems::others::NonCopyableBase
+		{
+		public:
+			/* ========== Publicメンバー関数 ========== */
+
+			/// <summary>
+			/// デストラクタ
+			/// </summary>
+			virtual ~StaticDescriptorResource() {
+				return_index();
+			}
+
+			/* ===== 取得関数 ===== */
+
+			/// <summary>
+			/// ディスクリプターヒープ参照取得関数
+			/// </summary>
+			/// <returns>取得したディスクリプターヒープ参照</returns>
+			[[nodiscard]] ID3D12DescriptorHeap* get_heap() const noexcept {
+				return allocator_->get_heap()->get();
+			}
+
+			/// <summary>
+			/// ディスクリプターハンドル補助構造体取得関数
+			/// </summary>
+			/// <param name="index">取得するインデックス</param>
+			/// <returns>取得したディスクリプターハンドル補助構造体... ないなら[ std::nullopt ]</returns>
+			[[nodiscard]] Helper::DescriptorHeapHandles get_handles() const noexcept {
+
+				return handles_;
+			}
+
+		protected:
+			/* ========== Protectedメンバー関数 ========== */
+
+			/// <summary>
+			/// リソース初期化関数
+			/// </summary>
+			/// <param name="allocator">ディスクリプターヒープアロケーター参照</param>
+			/// <returns>初期化の成否</returns>
+			[[nodiscard]] HRESULT initialize_resource(
+				DescriptorHeapAllocator* allocator
+			) {
+
+				if (allocator == nullptr) {
+					return E_INVALIDARG;
+				}
+
+				return_index();
+
+				allocator_ = allocator;
+
+				const auto index = allocator->allocate_index();
+				if (!index.has_value()) {
+
+					return_index();
+					return E_OUTOFMEMORY;
+				}
+
+				index_ = index.value();
+
+				handles_ = allocator_->get_heap()->get_handles(index.value());
+
+				already_allocate = true;
+
+				return S_OK;
+			}
+
+		private:
+			/* ========== Privateメンバー変数 ========== */
+
+			/// <summary>
+			/// 確保したインデックス
+			/// </summary>
+			std::size_t index_{};
+
+			/// <summary>
+			/// アロケーター参照
+			/// </summary>
+			DescriptorHeapAllocator* allocator_{};
+
+			/// <summary>
+			/// ディスクリプターハンドル補助構造体
+			/// </summary>
+			Helper::DescriptorHeapHandles handles_{};
+
+			bool already_allocate = false;
+
+			/// <summary>
+			/// インデックス返還関数
+			/// </summary>
+			void return_index() {
+
+				if (!already_allocate)
+				{
+					return;
+				}
+
+				allocator_->return_index(index_);
+
+				already_allocate = false;
+			}
+		};
 	}
 }

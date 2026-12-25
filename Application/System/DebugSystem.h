@@ -9,6 +9,10 @@
 
 namespace App
 {
+
+	/*
+		デバッグログを出すクラス
+	*/
 	class DebugSystem final : public ISystem
 	{
 		using HRESULT = long;
