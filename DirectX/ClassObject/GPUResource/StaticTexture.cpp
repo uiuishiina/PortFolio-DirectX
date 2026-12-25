@@ -25,8 +25,7 @@ HRESULT StaticTexture::create_texture(
 	handles_ = handles;
 
 	desc::StaticResourceDesc desc{};
-
-	image_ = std::unique_ptr<Helper::TextureLoadHelper::ScratchImage>(&image.value());
+	image_ = std::make_unique<Helper::TextureLoadHelper::ScratchImage>(std::move(image.value()));
 
 	desc.resource_desc = Helper::TextureLoadHelper::create_texture2D_desc(
 		image.value()

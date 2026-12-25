@@ -34,6 +34,17 @@ namespace DirectX {
 				const std::wstring& path
 			);
 
+			void set_texture(
+				UINT register_index,
+				ID3D12GraphicsCommandList* list_
+			) const {
+
+				list_->SetGraphicsRootDescriptorTable(
+					register_index,
+					handles_.gpu_handle
+				);
+			}
+
 			[[nodiscard]] Helper::TextureLoadHelper::ScratchImage* get_image()const
 			{
 				return image_.get();

@@ -30,15 +30,10 @@
     <ClCompile Include="..\DirectX\ClassObject\DXGI.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\GPUResource\StaticTexture.cpp" />
     <ClCompile Include="..\DirectX\ClassObject\ShaderCompiler.cpp" />
-    <ClCompile Include="..\DirectX\DirectXContext.cpp" />
-    <ClCompile Include="..\DirectX\DirectXRenderer.cpp" />
-    <ClCompile Include="..\DirectX\DirectXUpdater.cpp" />
     <ClCompile Include="..\DirectX\Helpers\GPUResourceDescHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\GPUResourceHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\PiplineStateHelper.cpp" />
     <ClCompile Include="..\DirectX\Helpers\TextureLoadHelper.cpp" />
-    <ClCompile Include="..\DirectX\Initializer\InitializeCore.cpp" />
-    <ClCompile Include="..\DirectX\Initializer\InitializeLog.cpp" />
     <ClCompile Include="..\Entry\Entry.cpp" />
     <ClCompile Include="..\HandyItems\Debug\ConvertString.cpp" />
     <ClCompile Include="..\HandyItems\Debug\DebugLogOutPut.cpp" />
@@ -47,7 +42,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Application\Application.h" />
-    <ClInclude Include="..\Application\ApplicationClock.h" />
     <ClInclude Include="..\Application\Component\ColliderComponent.h" />
     <ClInclude Include="..\Application\Component\Component.h" />
     <ClInclude Include="..\Application\Component\ComponentManager.h" />
@@ -138,11 +132,6 @@
     <ClInclude Include="..\DirectX\Container\ShaderContainer.h" />
     <ClInclude Include="..\DirectX\Container\StaticResourceContainer.h" />
     <ClInclude Include="..\DirectX\CoreContext.h" />
-    <ClInclude Include="..\DirectX\DirectXContext.h" />
-    <ClInclude Include="..\DirectX\DirectXEnder.h" />
-    <ClInclude Include="..\DirectX\DirectXInitializer.h" />
-    <ClInclude Include="..\DirectX\DirectXRenderer.h" />
-    <ClInclude Include="..\DirectX\DirectXUpdater.h" />
     <ClInclude Include="..\DirectX\Helpers\CameraObjectPathDesc.h" />
     <ClInclude Include="..\DirectX\Helpers\CommandPathDesc.h" />
     <ClInclude Include="..\DirectX\Helpers\DescriptorHeapHandles.h" />
@@ -420,7 +409,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;SUBSYSTEM_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -443,7 +432,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;SUBSYSTEM_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -451,7 +440,7 @@
       <SupportJustMyCode>true</SupportJustMyCode>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(ProjectDir)../My-d3dx12-Helper/Include/DirectXTex/Bin/Desktop_2026/x64/Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>DirectXTex.lib;%(AdditionalDependencies)</AdditionalDependencies>

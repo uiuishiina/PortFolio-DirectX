@@ -22,6 +22,10 @@ namespace DirectX {
 	struct CoreContext;
 	struct ContainerContext;
 
+	namespace ClassModule
+	{
+		class StaticTextureResource;
+	}
 }
 
 namespace App
@@ -41,6 +45,11 @@ namespace App
 
 		Float4 color_ = { 1,1,1,1 };
 
+	};
+
+	struct TextureData
+	{
+		DirectX::ClassModule::StaticTextureResource* color_texture{};
 	};
 
 	class RendererComponent final : public IComponent
@@ -78,14 +87,24 @@ namespace App
 			return buffer_;
 		}
 
-		RendererData& get_data()
+		RendererData& get_renderer_data()
 		{
-			return data_;
+			return renderer_data;
 		}
 
-		const RendererData& get_data() const
+		const RendererData& get_renderer_data() const
 		{
-			return data_;
+			return renderer_data;
+		}
+
+		TextureData& get_texture_data()
+		{
+			return texture_data;
+		}
+
+		const TextureData& get_texture_data() const
+		{
+			return texture_data;
 		}
 
 		void set_flag(PipelineFlag flag)
@@ -104,10 +123,9 @@ namespace App
 
 	private:
 
-
-
 		PipelineFlag flag_{};
-		RendererData data_{};
+		RendererData renderer_data{};
+		TextureData texture_data{};
 
 		Entity* entity_{};
 		ITransformItem* item_{};
@@ -126,6 +144,8 @@ namespace App
 			DirectX::ContainerContext*,
 			DebugSystem*
 			)>;
+
+		using CreateResourceCallBackFunc = std::function<void()>;
 
 		RendererSystem();
 		~RendererSystem();
@@ -178,10 +198,15 @@ namespace App
 		}
 
 		void add_resource_func(
-			const CreateResourceFunc& func
+			const CreateResourceFunc& func,
+			const CreateResourceCallBackFunc& callback = {}
 		)
 		{
 			create_resource_func.push_back(func);
+			if (callback)
+			{
+				callback_func.push_back(callback);
+			}
 		}
 
 		void set_main_camera(CameraComponent::Camera* camera)
@@ -379,6 +404,8 @@ namespace App
 		ComponentManager<LightAffectedComponent> affected_components{};
 
 		std::vector<CreateResourceFunc> create_resource_func{};
+		std::vector<CreateResourceCallBackFunc> callback_func{};
+
 	};
 
 	template<>

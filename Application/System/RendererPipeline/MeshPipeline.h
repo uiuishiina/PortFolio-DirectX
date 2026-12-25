@@ -8,6 +8,8 @@
 #include"../../../DirectX/Resource/PiplineStateList.h"
 
 #include"../CreateResourceFunc/CreateStaticConstantBufferFunc.h"
+#include"../CreateResourceFunc/CreateTextureFunc.h"
+
 #include"../DebugSystem.h"
 
 namespace App
@@ -189,9 +191,10 @@ namespace App
 
 		explicit RectTransformMeshPipeline(
 			const ScreenData& data
-		) :
-			data_{ data }
+		)
 		{
+			//	中央を０とするため端のサイズは半分になる
+			data_ = { data.screen_size / 2 };
 		}
 
 		std::vector<CreateResourceFunc> get_resource_order() override

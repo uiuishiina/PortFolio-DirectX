@@ -7,13 +7,13 @@
 
 #include<memory>
 
+struct HINSTANCE__;
+using HINSTANCE = HINSTANCE__*;
+
 /// <summary>
 /// アプリケーション名前空間
 /// </summary>
 namespace App {
-
-	//	前方宣言
-	class ApplicationClock;
 
 	/// <summary>
 	/// アプリケーションクラス
@@ -26,7 +26,7 @@ namespace App {
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
-		Application();
+		Application(HINSTANCE hinstance = nullptr);
 
 		/// <summary>
 		/// デストラクタ

@@ -320,6 +320,12 @@ namespace App
 				);
 			}
 			create_resource_func.clear();
+
+			for (auto& back : callback_func)
+			{
+				back();
+			}
+			callback_func.clear();
 		}
 
 
@@ -437,6 +443,12 @@ namespace App
 						);
 					}
 					create_resource_func.clear();
+
+					for (auto& back : callback_func)
+					{
+						back();
+					}
+					callback_func.clear();
 				}
 				});
 
@@ -741,7 +753,7 @@ namespace App
 	void RendererComponent::update()
 	{
 		item_->update_buffer();
-		buffer_->update_buffer(data_);
+		buffer_->update_buffer(renderer_data);
 	}
 
 }

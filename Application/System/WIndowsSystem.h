@@ -75,12 +75,9 @@ namespace App
 		using SystemProc = std::function<void(unsigned int, uintptr_t, intptr_t)>;
 
 		explicit WindowsSystem(
-			const WindowSize& size
-		) :
-			size_{ size } 
-		{
-			ISystem::name_ = "WindowsSystem";
-		}
+			const WindowSize& size,
+			HINSTANCE hinstance = nullptr
+		);
 
 		bool init_system(SystemManager& manager) override;
 

@@ -45,7 +45,7 @@ int App::InputDevice::convert_key(InputKeyBoard key)
 	case App::InputKeyBoard::Space:
 		return VK_SPACE;
 	case App::InputKeyBoard::Enter:
-		return VK_EXECUTE;
+		return VK_RETURN;
 	case App::InputKeyBoard::Esc:
 		return VK_ESCAPE;
 	case App::InputKeyBoard::Shift:

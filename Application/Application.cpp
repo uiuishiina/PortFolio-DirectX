@@ -15,7 +15,7 @@ using namespace App;
 /// <summary>
 /// コンストラクタ
 /// </summary>
-Application::Application() {
+Application::Application(HINSTANCE hinstance) {
 
     const std::uint32_t FPS = 100;    //  ミリ秒換算
     const std::uint32_t width = 1280;
@@ -25,7 +25,7 @@ Application::Application() {
 
     system_.register_systems<EntityManager, InputSystem, DebugSystem, SceneManager, TransformSystem>();
     system_.register_system<ClockSystem>(FPS);
-    system_.register_system<WindowsSystem>(size);
+    system_.register_system<WindowsSystem>(size, hinstance);
     system_.register_system<RendererSystem>();
     system_.register_system<PhysicsSystem>();
     system_.register_system<ColliderSystem>();

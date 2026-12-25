@@ -99,16 +99,32 @@ namespace {
 
 namespace App
 {
+    WindowsSystem::WindowsSystem(
+        const WindowSize& size, 
+        HINSTANCE hinstance
+    ) : size_{ size }
+    {
+        ISystem::name_ = "WindowsSystem";
+
+        if (hinstance)
+        {
+            hInstance_ = hinstance;
+        }
+        else
+        {
+            hInstance_ = GetModuleHandle(nullptr);
+        }
+    }
 
     bool WindowsSystem::init_system(SystemManager& manager)
     {
-        //  すでにインスタンスがあるなら作成せず失敗を返す
-        if (hInstance_) {
+        if (
+            is_init ||
+            !hInstance_
+            )
+        {
             return false;
         }
-
-        //  ウィンドウインスタンスを [ WindowsOS ] から取得
-        hInstance_ = GetModuleHandle(nullptr);
 
         //  補助関数経由で画面サイズ取得
         auto adjust = adjust_window_size(size_, style_);
@@ -126,11 +142,14 @@ namespace App
             return false;
         }
 
+        auto style = style_ & ~WS_THICKFRAME;
+        style &= ~WS_MAXIMIZEBOX;
+
         //  ウィンドウ作成
         hwnd_ = CreateWindow(
             wc.lpszClassName,
             window_name,
-            style_,
+            style,
             CW_USEDEFAULT, CW_USEDEFAULT,
             adjust.width_,
             adjust.height_,
@@ -154,6 +173,7 @@ namespace App
         SetForegroundWindow(hwnd_);
         SetFocus(hwnd_);
 
+        size_ = adjust;
         is_init = true;
 
         return true;
@@ -218,11 +238,11 @@ namespace App
             is_focus = false;
             break;
         }
-        case EVENT_SYSTEM_MOVESIZESTART: {
+        case WM_ENTERSIZEMOVE: {
             is_moving = true;
             break;
         }
-        case EVENT_SYSTEM_MOVESIZEEND: {
+        case WM_EXITSIZEMOVE: {
             is_moving = false;
             break;
         }

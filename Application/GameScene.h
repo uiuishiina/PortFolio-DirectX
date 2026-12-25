@@ -340,7 +340,7 @@ namespace App
                     )
                 );
 
-                renderer->get_data().color_ = { 1,0,0,1 };
+                renderer->get_renderer_data().color_ = { 1,0,0,1 };
 
                 auto* transform = player->get_component<TransformComponent>();
                 transform->get_transform().translate_world(
@@ -373,7 +373,7 @@ namespace App
                 //    )
                 //);
 
-                renderer->get_data().color_ = { 1,1,1,1 };
+                renderer->get_renderer_data().color_ = { 1,1,1,1 };
 
                 auto* transform = box->get_component<TransformComponent>();
                 transform->get_transform().translate_world(
@@ -427,7 +427,7 @@ namespace App
                 );
 
                 auto* renderer = floar->get_component<RendererComponent>();
-                renderer->get_data().color_ = { 0,0.9f,0.3f,1 };
+                renderer->get_renderer_data().color_ = { 0,0.9f,0.3f,1 };
 
                 auto* transform = floar->get_component<TransformComponent>();
                 transform->get_transform().translate_world(
@@ -466,7 +466,7 @@ namespace App
                 );
 
                 auto* renderer = sky->get_component<RendererComponent>();
-                renderer->get_data().color_ = { 0,0.0f,0.3f,1 };
+                renderer->get_renderer_data().color_ = { 0,0.0f,0.3f,1 };
                 //renderer->set_active(false);
 
                 auto* transform = sky->get_component<TransformComponent>();
@@ -493,7 +493,7 @@ namespace App
                 );
 
                 auto* renderer = hpbar->get_component<RendererComponent>();
-                renderer->get_data().color_ = { 0.5f,0.5f,1.0f,1 };
+                renderer->get_renderer_data().color_ = { 0.5f,0.5f,1.0f,1 };
 
                 auto* rect = hpbar->get_component<RectTransformComponent>();
                 rect->get_transform().size_ = {
@@ -516,7 +516,7 @@ namespace App
                 );
 
                 auto* renderer = menu->get_component<RendererComponent>();
-                renderer->get_data().color_ = { 0.8f,0.2f,0.8f,1 };
+                renderer->get_renderer_data().color_ = { 0.8f,0.2f,0.8f,1 };
 
                 auto* rect = menu->get_component<RectTransformComponent>();
                 rect->get_transform().size_ = {

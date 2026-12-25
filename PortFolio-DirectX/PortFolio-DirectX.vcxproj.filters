@@ -174,26 +174,14 @@
     <ClCompile Include="..\HandyItems\Debug\DebugLogSystem.cpp">
       <Filter>ソース ファイル\HandyItems\Debug</Filter>
     </ClCompile>
-    <ClCompile Include="..\DirectX\DirectXRenderer.cpp">
-      <Filter>ソース ファイル\DirectX</Filter>
-    </ClCompile>
     <ClCompile Include="..\DirectX\ClassObject\DXGI.cpp">
       <Filter>ソース ファイル\DirectX\ClassObject</Filter>
     </ClCompile>
     <ClCompile Include="..\DirectX\ClassObject\Device.cpp">
       <Filter>ソース ファイル\DirectX\ClassObject</Filter>
     </ClCompile>
-    <ClCompile Include="..\DirectX\Initializer\InitializeCore.cpp">
-      <Filter>ソース ファイル\DirectX\Initializer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\DirectX\DirectXUpdater.cpp">
-      <Filter>ソース ファイル\DirectX</Filter>
-    </ClCompile>
     <ClCompile Include="..\DirectX\ClassObject\ShaderCompiler.cpp">
       <Filter>ソース ファイル\DirectX\ClassObject</Filter>
-    </ClCompile>
-    <ClCompile Include="..\DirectX\DirectXContext.cpp">
-      <Filter>ソース ファイル\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="..\DirectX\Helpers\PiplineStateHelper.cpp">
       <Filter>ソース ファイル\DirectX\Heplers</Filter>
@@ -206,9 +194,6 @@
     </ClCompile>
     <ClCompile Include="..\DirectX\Helpers\GPUResourceHelper.cpp">
       <Filter>ソース ファイル\DirectX\Heplers</Filter>
-    </ClCompile>
-    <ClCompile Include="..\DirectX\Initializer\InitializeLog.cpp">
-      <Filter>ソース ファイル\DirectX\Initializer</Filter>
     </ClCompile>
     <ClCompile Include="..\Application\System\InputSystem.cpp">
       <Filter>ソース ファイル</Filter>
@@ -356,15 +341,6 @@
     <ClInclude Include="..\HandyItems\Tuple\TupleBase.h">
       <Filter>ヘッダー ファイル\HandyItems\Tuple</Filter>
     </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXRenderer.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXContext.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXInitializer.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
     <ClInclude Include="..\DirectX\ClassObject\DXGI.h">
       <Filter>ヘッダー ファイル\DirectX\ClassObject</Filter>
     </ClInclude>
@@ -409,12 +385,6 @@
     </ClInclude>
     <ClInclude Include="..\DirectX\ClassModule\FrameResource.h">
       <Filter>ヘッダー ファイル\DirectX\ClassModule</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXUpdater.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
-    </ClInclude>
-    <ClInclude Include="..\DirectX\DirectXEnder.h">
-      <Filter>ヘッダー ファイル\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="..\DirectX\ClassModule\FrameContext.h">
       <Filter>ヘッダー ファイル\DirectX\ClassModule</Filter>
@@ -595,9 +565,6 @@
     </ClInclude>
     <ClInclude Include="..\DirectX\ClassModule\DrawPath\PiplinePath.h">
       <Filter>ヘッダー ファイル\DirectX\ClassModule\DrawPath</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Application\ApplicationClock.h">
-      <Filter>ヘッダー ファイル\Applicaton</Filter>
     </ClInclude>
     <ClInclude Include="..\Application\System\Entity.h">
       <Filter>ヘッダー ファイル\Applicaton\System</Filter>
